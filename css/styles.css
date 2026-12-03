@@ -256,6 +256,10 @@ pre code { background: none; border: none; padding: 0; color: inherit; font-size
   width: 100%;
   margin: 0 auto;
 }
+.content.content-wide {
+  max-width: none;
+  padding: 14px 18px 18px;
+}
 .loading-box {
   padding: 40px;
   text-align: center;

@@ -25,6 +25,7 @@
     "sections": [
       {
         "heading": "1. Sơ đồ khối & Chức năng các thành phần",
+        "slideRef": { "file": "01_HeMTCB - Copy.pdf", "pageNum": 7, "label": "Slide 6–8" },
         "bullets": [
           "CPU (ALU + CU + Thanh ghi): nhận mã lệnh từ bộ nhớ, giải mã thành xung điều khiển và thực hiện phép toán số học/logic.",
           "Bộ nhớ chính (ROM, RAM): lưu trữ mã chương trình và dữ liệu dưới dạng bit nhị phân; ROM lưu chương trình khởi động/BIOS, RAM lưu HĐH và ứng dụng.",
@@ -34,6 +35,7 @@
       },
       {
         "heading": "2. Đặc trưng và hạn chế của kiến trúc Von Neumann",
+        "slideRef": { "file": "01_HeMTCB - Copy.pdf", "pageNum": 17, "label": "Slide 17" },
         "bullets": [
           "Chương trình và dữ liệu lưu chung trong một bộ nhớ và truyền chung qua một hệ thống Bus.",
           "Ưu điểm: đơn giản, kinh tế, linh hoạt khi lập trình.",
@@ -105,6 +107,7 @@
     "sections": [
       {
         "heading": "1. Cấu trúc bên trong EU/BIU & Xử lý đường ống",
+        "slideRef": { "file": "02_8086 Time.pdf", "pageNum": 10, "label": "Slide 9–15" },
         "bullets": [
           "BIU (Bus Interface Unit): tính địa chỉ 20-bit, quản lý bus ngoài và đọc trước lệnh vào Hàng đợi lệnh FIFO (6 byte ở 8086, 4 byte ở 8088).",
           "EU (Execution Unit): gồm ALU, tập thanh ghi đa năng/con trỏ, thanh ghi cờ và khối điều khiển; lấy lệnh từ hàng đợi lệnh để giải mã và thực thi.",
@@ -113,6 +116,7 @@
       },
       {
         "heading": "2. Phân đoạn bộ nhớ & Địa chỉ vật lý 20-bit",
+        "slideRef": { "file": "02_8086 Time.pdf", "pageNum": 38, "label": "Slide 38–44" },
         "bullets": [
           "Địa chỉ vật lý (20-bit): PA = Segment × 16 + Offset (dịch trái thanh ghi đoạn 4 bit rồi cộng Offset 16-bit).",
           "Mỗi đoạn dài tối đa 64 KB (2^16 byte), hai đoạn kế tiếp cách nhau 16 byte → một ô vật lý có tối đa 4096 địa chỉ logic và tối thiểu 1 (tại 00000h–0000Fh nếu không tính wrap-around).",
@@ -121,6 +125,7 @@
       },
       {
         "heading": "3. Thanh ghi cờ FLAGS (6 cờ trạng thái + 3 cờ điều khiển)",
+        "slideRef": { "file": "02_8086 Time.pdf", "pageNum": 47, "label": "Slide 47–52" },
         "bullets": [
           "6 cờ trạng thái: CF (nhớ/mượn MSB), PF (số bit 1 byte thấp chẵn), AF (nhớ/mượn nibble thấp bit 3→4), ZF (kết quả = 0), SF (bit dấu MSB), OF (tràn số bù 2 có dấu).",
           "3 cờ điều khiển: TF (bẫy chạy từng bước), IF (cho phép ngắt cứng INTR — CLI/STI), DF (hướng xử lý chuỗi — CLD/STD)."
@@ -214,6 +219,7 @@
     "sections": [
       {
         "heading": "1. Ghép nối Bus 8088 chế độ cực đại (PC/XT) & Tách địa chỉ/dữ liệu",
+        "slideRef": { "file": "4.HOTROBUS_2.pdf", "pageNum": 2, "label": "Slide 2–10" },
         "bullets": [
           "8284: tạo xung CLK, RESET, đồng bộ READY.",
           "8288: giải mã S0–S2 tạo bus điều khiển (MEMR, MEMW, IOR, IOW, INTA, ALE, /DEN, DT/R).",
@@ -223,6 +229,7 @@
       },
       {
         "heading": "2. Chu kỳ Bus đọc/ghi 4T & Trạng thái chờ TW",
+        "slideRef": { "file": "02_8086 Time.pdf", "pageNum": 86, "label": "Slide 85–91" },
         "bullets": [
           "Mỗi chu kỳ đọc hoặc ghi chuẩn gồm 4 chu kỳ đồng hồ T1, T2, T3, T4 → T_bus = 4 × T_CLK = 4 / f.",
           "T1: phát địa chỉ + xung ALE; T2: phát /RD hoặc /WR và /DEN; T3: truyền/ổn định dữ liệu và thăm dò chân READY (nếu READY=0 chèn thêm TW); T4: đọc dữ liệu và kết thúc.",
@@ -231,6 +238,7 @@
       },
       {
         "heading": "3. Dải thông Bus & Kiến trúc Chipset (Cầu Bắc – Cầu Nam)",
+        "slideRef": { "file": "8_Bus_MT - Time.pdf", "pageNum": 36, "label": "Slide 34–42" },
         "bullets": [
           "Dải thông Bus (MB/s) phụ thuộc 3 yếu tố: Tần số bus, Độ rộng bus dữ liệu và Giao thức bus.",
           "Cùng tần số truyền: bus song song 8-bit có dải thông gấp 8 lần bus nối tiếp 1-bit.",
@@ -319,6 +327,7 @@
     "sections": [
       {
         "heading": "1. Bản đồ bộ nhớ 1 MB của IBM PC/XT (00000h–FFFFFh)",
+        "slideRef": { "file": "5-6_Bonho - Time_2.pdf", "pageNum": 12, "label": "Slide 11–16" },
         "bullets": [
           "Bộ nhớ quy ước (00000h–9FFFFh, 640 KB DRAM): 1 KB đầu (00000h–003FFh) chứa Bảng Vector Ngắt; 00400h–004FFh dữ liệu BIOS; 00500h–005FFh dữ liệu DOS; phần còn lại chứa HĐH & ứng dụng.",
           "Bộ nhớ hiển thị Video RAM (A0000h–BFFFFh, 128 KB): A0000h đồ họa VGA, B0000h MDA, B8000h văn bản màu CGA/VGA.",
@@ -327,6 +336,7 @@
       },
       {
         "heading": "2. So sánh DRAM và SRAM & Bit Parity phát hiện lỗi RAM",
+        "slideRef": { "file": "5-6.bonho.pdf", "pageNum": 12, "label": "Slide 12–19" },
         "bullets": [
           "DRAM (1 tụ + 1 transistor): mật độ cao, giá rẻ, ít tốn điện → làm RAM chính; nhưng chậm hơn và phải làm tươi (Refresh) định kỳ do tụ tự phóng điện (qua 8253 kênh 1 + DMA 0).",
           "SRAM (Flip-Flop 6 transistor): rất nhanh, không cần làm tươi → làm Cache; nhưng đắt và dung lượng nhỏ.",
@@ -335,6 +345,7 @@
       },
       {
         "heading": "3. Nguyên tắc giải mã địa chỉ chọn chip nhớ",
+        "slideRef": { "file": "5-6.bonho.pdf", "pageNum": 28, "label": "Slide 28–31" },
         "bullets": [
           "Chip dung lượng 2^k × 8 bit cần k đường địa chỉ thấp A0..A(k-1) để chọn ô nhớ bên trong chip.",
           "Các đường địa chỉ cao còn lại A(k)..A19 đưa qua bộ giải mã (như 74LS138 3→8) để kích chân /CS chọn đúng 1 chip nhớ.",
@@ -408,6 +419,7 @@
     "sections": [
       {
         "heading": "1. Khung chương trình .COM chuẩn dùng cho 18 bài tập Phần 3",
+        "slideRef": { "file": "05_Lap trinh hop ngu.pdf", "pageNum": 4, "label": "Slide 4–10" },
         "bullets": [
           "Toàn bộ mã lệnh, dữ liệu và ngăn xếp nằm chung 1 đoạn 64 KB: CS = DS = SS = ES.",
           "Bắt buộc có chỉ thị `ORG 100h` (256 byte đầu `0000h–00FFh` là PSP); khi chạy ban đầu `IP = 0100h`, `SP = FFFEh`.",
@@ -416,6 +428,7 @@
       },
       {
         "heading": "2. Các chế độ định địa chỉ toán hạng bộ nhớ",
+        "slideRef": { "file": "05_Lap trinh hop ngu.pdf", "pageNum": 14, "label": "Slide 14–22" },
         "bullets": [
           "Trực tiếp: `MOV AL, [0200h]` hoặc `MOV AL, BIEN`.",
           "Gián tiếp qua thanh ghi: chỉ dùng `BX, BP, SI, DI`, VD `MOV AL, [BX]`.",
@@ -487,6 +500,7 @@
     "sections": [
       {
         "heading": "1. Truy cập cổng I/O trong 8086",
+        "slideRef": { "file": "9.IO_8255 s1 - Time.pdf", "pageNum": 6, "label": "Slide 6–9" },
         "bullets": [
           "Lệnh IN/OUT: trực tiếp 8-bit (00h–FFh → 256 cổng) và gián tiếp qua DX 16-bit (0000h–FFFFh → 65,536 cổng).",
           "Tín hiệu điều khiển không gian riêng: /IOR (đọc), /IOW (ghi), đều tích cực mức thấp.",
@@ -496,6 +510,7 @@
       },
       {
         "heading": "2. Vi mạch vào/ra song song 8255A",
+        "slideRef": { "file": "9.IO_8255 s1 - Time.pdf", "pageNum": 59, "label": "Slide 14–18, 59" },
         "bullets": [
           "3 cổng 8-bit (PA, PB, PC = PCU + PCL) + 1 thanh ghi điều khiển; 4 chế độ: Mode 0, Mode 1, Mode 2 và BSR (D7=0).",
           "Trên PC/XT: địa chỉ 60h (PA), 61h (PB), 62h (PC), 63h (ĐK); khởi tạo Mode 0 (PA vào, PB ra, PC vào) → CW = 99h.",
@@ -504,6 +519,7 @@
       },
       {
         "heading": "3. Vi mạch định thời 8253",
+        "slideRef": { "file": "10_Dinhthoi_8253 - Time.pdf", "pageNum": 9, "label": "Slide 6–16, 38" },
         "bullets": [
           "3 bộ đếm giảm 16-bit (C0, C1, C2) + 1 thanh ghi ĐK; 6 chế độ Mode 0–5 (Mode 2: xung tỷ lệ; Mode 3: xung vuông).",
           "Trên PC/XT: địa chỉ 40h–43h, CLK = 1.19318 MHz: C0 (Mode 3, 18.2 Hz → IRQ0), C1 (Mode 2, 66.278 kHz → DMA0 làm tươi DRAM), C2 (Mode 3 → loa).",
@@ -584,6 +600,7 @@
     "sections": [
       {
         "heading": "1. Bảng Vector Ngắt (IVT) & Quy trình xử lý ngắt",
+        "slideRef": { "file": "11.ngat8259 - Time.pdf", "pageNum": 10, "label": "Slide 10–20" },
         "bullets": [
           "8086 quản lý 256 ngắt (00h–FFh). IVT nằm ở 0000:0000h–0000:03FFh (1 KB), mỗi vector 4 byte: 2 byte thấp = IP (Offset), 2 byte cao = CS (Segment).",
           "Địa chỉ bắt đầu của INT n trong IVT là 4 × n (VD: INT 36h → 000D8h; INT 27h → 0009Ch; INT 50h → 00140h; INT 60h → 00180h).",
@@ -592,6 +609,7 @@
       },
       {
         "heading": "2. Vi mạch điều khiển ngắt 8259A (20h / 21h trên PC/XT)",
+        "slideRef": { "file": "11.ngat8259 - Time.pdf", "pageNum": 41, "label": "Slide 40–53" },
         "bullets": [
           "Cổng chẵn (A0=0, 20h): ghi ICW1, OCW2, OCW3. Cổng lẻ (A0=1, 21h): ghi ICW2, ICW3 (chỉ khi nối tầng), ICW4, OCW1 (mặt nạ ngắt: 0=mở, 1=che).",
           "Trên IBM PC/XT, chân /CS của 8259A nối với ngõ ra Y1 của bộ giải mã 74LS138 (khi AEN=0, A9A8=00, A7A6A5=001 → Y1=0), còn chân A0 của bus hệ thống nối vào A0 của 8259A tạo ra cặp địa chỉ 20h và 21h (11.ngat8259, slide 51–52).",
@@ -678,6 +696,7 @@
     "sections": [
       {
         "heading": "1. Card Video & Các hàm ngắt BIOS INT 10h trọng tâm",
+        "slideRef": { "file": "13 video - Time.pdf", "pageNum": 35, "label": "Slide 15–44" },
         "bullets": [
           "Chế độ văn bản (00h/02h/03h): mỗi ký tự = 2 byte (chẵn = ASCII, lẻ = Byte thuộc tính [BL R_n G_n B_n | I R_c G_c B_c]). Công thức Offset (từ dòng 0, cột 0): (dòng × số_cột + cột) × 2.",
           "Chế độ đồ họa 13h: 320×200, 256 màu; vẽ điểm ảnh dùng AH=0Ch (CX=cột X, DX=hàng Y, AL=màu, BH=0).",
@@ -686,6 +705,7 @@
       },
       {
         "heading": "2. Bàn phím & Bộ đệm bàn phím",
+        "slideRef": { "file": "13 ban phim - Time.pdf", "pageNum": 12, "label": "Slide Bàn phím" },
         "bullets": [
           "Phím bấm sinh 1 mã quét (Scan code) qua cổng 60h → kích INT 09h.",
           "INT 09h tra 2 byte trạng thái tại 0040:0017h và 0040:0018h (Shift, CapsLock, Ctrl, Alt) để phân biệt 'a' (61h) và 'A' (41h), rồi lưu vào bộ đệm 32 byte (0041Eh–0043Dh) cho INT 16h đọc."
@@ -693,6 +713,7 @@
       },
       {
         "heading": "3. Truy cập bộ nhớ trực tiếp DMA 8237",
+        "slideRef": { "file": "p3.pdf", "pageNum": 15, "label": "Tài liệu DMA (p3)" },
         "bullets": [
           "Truyền trực tiếp ngoại vi ↔ RAM không qua CPU (4–10T/byte so với 39T/byte của 8088) thông qua bắt tay DREQ → HRQ/HOLD → HLDA → DACK.",
           "Thanh ghi địa chỉ & đếm của 8237 rộng 16 bit (2^16 = 65,536 lần): kênh 8-bit truyền tối đa 64 KB; kênh 16-bit (chuyển 2 byte/lần) truyền tối đa 128 KB."
@@ -775,6 +796,7 @@
     "sections": [
       {
         "heading": "1. Chuẩn RS-232 & Ghép nối DTE / DCE",
+        "slideRef": { "file": "14_TTNOiTIEP.pdf", "pageNum": 15, "label": "Slide 15–28" },
         "bullets": [
           "Điện áp RS-232 (logic âm): Logic 1 = -3V..-25V (-12V), Logic 0 = +3V..+25V (+12V), chuyển đổi sang TTL (0V/+5V) bằng MAX232 hoặc MC1488/MC1489.",
           "Khung không đồng bộ: 1 Start (0) + 5–8 Data (LSB trước) + 0/1 Parity + 1/1.5/2 Stop (1).",
@@ -783,6 +805,7 @@
       },
       {
         "heading": "2. Lập trình COM1 bằng INT 14h và trực tiếp UART 8250 (3F8h)",
+        "slideRef": { "file": "14_TTNOiTIEP.pdf", "pageNum": 43, "label": "Slide 33–56" },
         "bullets": [
           "INT 14h (DX=0 cho COM1): AH=00h khởi tạo (9600-N-8-1 → AL=E3h), AH=01h phát, AH=02h thu, AH=03h đọc trạng thái vào AH (D0=01h thu sẵn sàng, D6=40h phát rỗng).",
           "UART 8250 (3F8h, Xin = 1.8432 MHz): N = 1,843,200 / (16 × Baud) = 115,200 / Baud (9600→12=000Ch; 4800→24=0018h; 2400→48=0030h).",
@@ -791,6 +814,7 @@
       },
       {
         "heading": "3. Giao diện USB",
+        "slideRef": { "file": "14_USB s2 - Time.pdf", "pageNum": 23, "label": "Slide 5–25" },
         "bullets": [
           "Truyền nối tiếp, cắm nóng Hot Plug & Play, cấp nguồn +5V/0.5A; tốc độ 1.5 / 12 Mbps (USB 1.1) và 480 Mbps (USB 2.0).",
           "Tô-pô hình sao dạng cây chủ–tớ (tối đa 5 tầng), quản lý tối đa 127 thiết bị (địa chỉ 7 bit).",

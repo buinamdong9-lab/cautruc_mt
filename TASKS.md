@@ -19,3 +19,4 @@
 - Khởi tạo dự án, kiểm kê 45 tệp tài liệu trong `tailieu/`, giải mã thành công 5 đề thi đáp án `p1.pdf`–`p5.pdf`, trích xuất 7 ảnh chụp màn hình EMU8086 & ảnh cổng USB, và hoàn thành 10 tài liệu thiết kế.
 - Bổ sung trang mô phỏng mạch giải mã `74LS138` (`js/core/decoder138-engine.js`, `js/views/sim-decoder-view.js`) ghép nối `8237`/`8259A`/`8253`/`8255A` và công cụ tính toán chân địa chỉ theo slide & P3-11/P3-18.
 - Nâng cấp bộ mô phỏng 8086 (`js/core/sim8086-engine.js`) hỗ trợ `MUL/IMUL/DIV/IDIV/CBW/CWD`, `ROL/ROR/RCL/RCR/SAR`, khai báo `DB/DW/EQU`, `INT 21h/09h`, log cổng I/O có chú thích chip và nạp 15 bài mẫu ASM từ slide & đề cương.
+- Bổ sung chế độ **Chia đôi màn hình Lý thuyết | Slide PDF** (`js/views/pdf-pane.js`, `js/views/theory.js`) với trình xem PDF.js cuộn liên tục, thanh kéo chỉnh tỷ lệ hai khung và 24 nút nhảy đối chiếu đúng trang slide cho toàn bộ 9 chuyên đề lý thuyết.
