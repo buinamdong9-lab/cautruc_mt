@@ -1,4 +1,5 @@
 import { escapeHtml, normalizeVi } from '../core/render-utils.js';
+import { loadCachedPdf } from '../core/pdf-cache.js';
 
 export function renderLibrary(container, data, params) {
   let tab = 'pdfs'; // pdfs | images | asm
@@ -45,13 +46,8 @@ export function renderLibrary(container, data, params) {
     }
 
     try {
-      window.pdfjsLib.GlobalWorkerOptions.workerSrc =
-        'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
-      const loadingTask = window.pdfjsLib.getDocument({
-        url: encodeURI(pdfItem.path),
-        password: password || undefined
-      });
-      pdfDoc = await loadingTask.promise;
+      const result = await loadCachedPdf(pdfItem.path, { password });
+      pdfDoc = result.doc;
       pdfStatus = '';
       render();
       await renderPdfPage(activePage);

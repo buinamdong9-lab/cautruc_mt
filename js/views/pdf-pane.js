@@ -1,12 +1,12 @@
 import { escapeHtml } from '../core/render-utils.js';
-
-const PDF_WORKER_SRC = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+import { loadCachedPdf, prefetchPdfInBackground } from '../core/pdf-cache.js';
 
 /**
- * Mounts an interactive continuous-scroll PDF.js slide viewer inside `mountEl`.
- * Supports lazy canvas rendering via IntersectionObserver, Fit-Width & Zoom,
- * instant scroll-to-page, switching between topic PDFs & all library PDFs,
- * password-protected PDFs, and iframe fallback when offline.
+ * High-speed continuous-scroll PDF.js slide viewer:
+ * - Uses shared RAM + browser Cache API (instant re-open even after F5).
+ * - Scrolls to target slide BEFORE attaching IntersectionObserver so Slides 1..3
+ *   never block rendering when jumping directly to e.g. Slide 41 or Slide 59.
+ * - Target-first priority render queue with capped HiDPI (1.5x) for crisp, fast frames.
  */
 export function mountPdfSlidePane(mountEl, { topicSources = [], allPdfs = [], initialFile = '', initialPage = 1, onClose = null } = {}) {
   let activePdf = null;
@@ -17,11 +17,14 @@ export function mountPdfSlidePane(mountEl, { topicSources = [], allPdfs = [], in
   let basePageSize = { width: 800, height: 600 };
   let needsPassword = false;
   let statusMsg = '';
+  let progressPct = 0;
   let destroyed = false;
   let loadToken = 0;
 
   let observer = null;
-  let renderedPages = new Map(); // pageNum -> { scale, rendering }
+  let renderedPages = new Map(); // pageNum -> { scale, done }
+  let renderQueue = [];
+  let queueBusy = false;
   let scrollSyncTimer = null;
 
   const topicPdfNames = new Set(topicSources.map(s => s.file));
@@ -37,13 +40,14 @@ export function mountPdfSlidePane(mountEl, { topicSources = [], allPdfs = [], in
       observer.disconnect();
       observer = null;
     }
+    renderQueue = [];
   }
 
   function getTargetScale() {
     const area = mountEl.querySelector('#slideScrollArea');
     if (zoomMode === 'fit' && area) {
       const availW = Math.max(240, area.clientWidth - 32);
-      return Math.max(0.45, Math.min(2.2, availW / basePageSize.width));
+      return Math.max(0.45, Math.min(2.0, availW / basePageSize.width));
     }
     return manualScale;
   }
@@ -67,6 +71,42 @@ export function mountPdfSlidePane(mountEl, { topicSources = [], allPdfs = [], in
     }
   }
 
+  function enqueueRender(pageNum, token, highPriority = false) {
+    if (destroyed || token !== loadToken || !pdfDoc) return;
+    if (pageNum < 1 || pageNum > pdfDoc.numPages) return;
+    const scale = getTargetScale();
+    const prev = renderedPages.get(pageNum);
+    if (prev && Math.abs(prev.scale - scale) < 0.02) return;
+
+    const existingIdx = renderQueue.findIndex(item => item.pageNum === pageNum && item.token === token);
+    if (existingIdx !== -1) {
+      if (highPriority && existingIdx > 0) {
+        const [item] = renderQueue.splice(existingIdx, 1);
+        renderQueue.unshift(item);
+      }
+      return;
+    }
+
+    const entry = { pageNum, token };
+    if (highPriority) renderQueue.unshift(entry);
+    else renderQueue.push(entry);
+    processRenderQueue();
+  }
+
+  async function processRenderQueue() {
+    if (queueBusy || destroyed) return;
+    queueBusy = true;
+    try {
+      while (renderQueue.length > 0 && !destroyed) {
+        const { pageNum, token } = renderQueue.shift();
+        if (token !== loadToken || !pdfDoc) continue;
+        await renderSinglePage(pageNum, token);
+      }
+    } finally {
+      queueBusy = false;
+    }
+  }
+
   async function renderSinglePage(pageNum, token) {
     if (destroyed || token !== loadToken || !pdfDoc) return;
     const card = mountEl.querySelector(`.slide-page-card[data-page="${pageNum}"]`);
@@ -74,14 +114,14 @@ export function mountPdfSlidePane(mountEl, { topicSources = [], allPdfs = [], in
 
     const scale = getTargetScale();
     const prev = renderedPages.get(pageNum);
-    if (prev && (prev.rendering || Math.abs(prev.scale - scale) < 0.02)) return;
-    renderedPages.set(pageNum, { scale, rendering: true });
+    if (prev && Math.abs(prev.scale - scale) < 0.02) return;
 
     try {
       const page = await pdfDoc.getPage(pageNum);
       if (destroyed || token !== loadToken) return;
       const vp = page.getViewport({ scale });
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      // Cap DPR at 1.5x for sharp text with ~44% fewer pixels than 2x
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       const renderVp = page.getViewport({ scale: scale * dpr });
 
       card.style.width = `${Math.round(vp.width)}px`;
@@ -96,10 +136,9 @@ export function mountPdfSlidePane(mountEl, { topicSources = [], allPdfs = [], in
       canvas.width = Math.round(renderVp.width);
       canvas.height = Math.round(renderVp.height);
 
-      const ctx = canvas.getContext('2d');
-      await page.render({ canvasContext: ctx, viewport: renderVp }).promise;
+      await page.render({ canvasContext: canvas.getContext('2d'), viewport: renderVp }).promise;
       if (destroyed || token !== loadToken) return;
-      renderedPages.set(pageNum, { scale, rendering: false });
+      renderedPages.set(pageNum, { scale, done: true });
     } catch {
       renderedPages.delete(pageNum);
     }
@@ -122,21 +161,24 @@ export function mountPdfSlidePane(mountEl, { topicSources = [], allPdfs = [], in
       card.dataset.page = String(p);
       card.style.width = `${estW}px`;
       card.style.height = `${estH}px`;
-      card.innerHTML = `<span class="slide-page-label">Slide ${p}</span><span class="slide-page-placeholder">Đang tải slide ${p}...</span>`;
+      card.innerHTML = `<span class="slide-page-label">Slide ${p}</span><span class="slide-page-placeholder">Slide ${p}</span>`;
       frag.appendChild(card);
     }
     area.innerHTML = '';
     area.appendChild(frag);
 
+    // 1. Scroll directly to target page FIRST & enqueue it with highest priority
+    scrollToPage(currentPage, false);
+
+    // 2. Attach IntersectionObserver AFTER positioning scroll so Slide 1..3 aren't wasted
     observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
         const p = Number(entry.target.dataset.page);
-        renderSinglePage(p, token);
-        if (p + 1 <= pdfDoc.numPages) renderSinglePage(p + 1, token);
-        if (p - 1 >= 1) renderSinglePage(p - 1, token);
+        enqueueRender(p, token, p === currentPage);
+        if (p + 1 <= pdfDoc.numPages) enqueueRender(p + 1, token, false);
       }
-    }, { root: area, rootMargin: '320px 0px' });
+    }, { root: area, rootMargin: '220px 0px' });
 
     area.querySelectorAll('.slide-page-card').forEach(el => observer.observe(el));
 
@@ -159,7 +201,6 @@ export function mountPdfSlidePane(mountEl, { topicSources = [], allPdfs = [], in
     };
 
     updateToolbarMeta();
-    scrollToPage(currentPage, false);
   }
 
   function scrollToPage(pageNum, smooth = true) {
@@ -175,9 +216,10 @@ export function mountPdfSlidePane(mountEl, { topicSources = [], allPdfs = [], in
       card.classList.add('slide-page-target');
       area.scrollTo({ top: Math.max(0, card.offsetTop - 10), behavior: smooth ? 'smooth' : 'instant' });
       const tok = loadToken;
-      renderSinglePage(clamped, tok);
-      if (clamped + 1 <= pdfDoc.numPages) renderSinglePage(clamped + 1, tok);
-      if (clamped - 1 >= 1) renderSinglePage(clamped - 1, tok);
+      // Target slide renders FIRST; adjacent slides follow quietly after
+      enqueueRender(clamped, tok, true);
+      if (clamped + 1 <= pdfDoc.numPages) enqueueRender(clamped + 1, tok, false);
+      if (clamped - 1 >= 1) enqueueRender(clamped - 1, tok, false);
     }
   }
 
@@ -186,6 +228,20 @@ export function mountPdfSlidePane(mountEl, { topicSources = [], allPdfs = [], in
     const keepPage = currentPage;
     buildPageCards(loadToken);
     scrollToPage(keepPage, false);
+  }
+
+  function updateProgressUi(pct, loaded, total) {
+    progressPct = pct;
+    const bar = mountEl.querySelector('#slideProgressFill');
+    const txt = mountEl.querySelector('#slideProgressText');
+    if (bar) bar.style.width = `${pct}%`;
+    if (txt) {
+      const kbLoaded = Math.round(loaded / 1024);
+      const kbTotal = Math.round(total / 1024);
+      txt.textContent = total > 0
+        ? `Đang tải ${activePdf?.name || 'PDF'}... ${pct}% (${kbLoaded} / ${kbTotal} KB)`
+        : `Đang tải ${activePdf?.name || 'PDF'}... ${pct}%`;
+    }
   }
 
   function renderShell() {
@@ -216,7 +272,13 @@ export function mountPdfSlidePane(mountEl, { topicSources = [], allPdfs = [], in
         </div>
       </div>
 
-      ${statusMsg ? `<div class="alert alert-info" style="margin:8px 10px 0">${escapeHtml(statusMsg)}</div>` : ''}
+      ${statusMsg ? `
+        <div class="alert alert-info" style="margin:8px 10px 0">
+          <div id="slideProgressText">${escapeHtml(statusMsg)}</div>
+          ${!pdfDoc && !needsPassword && progressPct > 0 && progressPct < 100 ? `
+            <div class="progress-bar" style="margin-top:6px"><div class="progress-fill" id="slideProgressFill" style="width:${progressPct}%"></div></div>
+          ` : ''}
+        </div>` : ''}
 
       ${needsPassword ? `
         <div style="padding:12px 14px">
@@ -232,7 +294,7 @@ export function mountPdfSlidePane(mountEl, { topicSources = [], allPdfs = [], in
       <div class="slide-scroll-area" id="slideScrollArea">
         ${!pdfDoc && !needsPassword && activePdf && !window.pdfjsLib ? `
           <iframe src="${encodeURI(activePdf.path)}#page=${currentPage}" style="width:100%;height:100%;min-height:460px;border:none;background:#fff;border-radius:4px"></iframe>
-        ` : (!pdfDoc && !needsPassword ? `<div style="color:#cbd5e1;padding:30px;text-align:center">Đang chuẩn bị slide bài giảng...</div>` : '')}
+        ` : (!pdfDoc && !needsPassword ? `<div style="color:#cbd5e1;padding:30px;text-align:center">Đang nạp slide bài giảng (lần mở sau sẽ hiện tức thì từ bộ nhớ đệm)...</div>` : '')}
       </div>
     `;
 
@@ -273,7 +335,6 @@ export function mountPdfSlidePane(mountEl, { topicSources = [], allPdfs = [], in
       return;
     }
 
-    // If same PDF is already loaded and unlocked, just jump smoothly!
     if (activePdf && activePdf.name === item.name && pdfDoc && !password) {
       scrollToPage(targetPage, true);
       return;
@@ -284,6 +345,7 @@ export function mountPdfSlidePane(mountEl, { topicSources = [], allPdfs = [], in
     currentPage = Math.max(1, Number(targetPage) || 1);
     pdfDoc = null;
     needsPassword = false;
+    progressPct = 5;
     statusMsg = `Đang tải ${item.name}...`;
     disconnectObserver();
     renderShell();
@@ -295,23 +357,27 @@ export function mountPdfSlidePane(mountEl, { topicSources = [], allPdfs = [], in
     }
 
     try {
-      window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDF_WORKER_SRC;
-      const doc = await window.pdfjsLib.getDocument({
-        url: encodeURI(item.path),
-        password: password || undefined
-      }).promise;
+      const result = await loadCachedPdf(item.path, {
+        password,
+        onProgress: (pct, loaded, total, fromCache) => {
+          if (destroyed || token !== loadToken) return;
+          if (!fromCache) updateProgressUi(pct, loaded, total);
+        }
+      });
       if (destroyed || token !== loadToken) return;
 
-      pdfDoc = doc;
-      const firstPage = await doc.getPage(1);
-      if (destroyed || token !== loadToken) return;
-      const vp1 = firstPage.getViewport({ scale: 1 });
-      basePageSize = { width: vp1.width, height: vp1.height };
-
-      currentPage = Math.min(currentPage, doc.numPages);
+      pdfDoc = result.doc;
+      basePageSize = result.basePageSize;
+      currentPage = Math.min(currentPage, pdfDoc.numPages);
       statusMsg = '';
+      progressPct = 100;
       renderShell();
       buildPageCards(token);
+
+      // Silently pre-warm other PDFs of the same topic during idle time
+      for (const p of topicPdfs) {
+        if (p.name !== item.name && !p.protected) prefetchPdfInBackground(p.path);
+      }
     } catch (err) {
       if (destroyed || token !== loadToken) return;
       if (err && (err.name === 'PasswordException' || String(err.message).toLowerCase().includes('password'))) {
@@ -324,7 +390,6 @@ export function mountPdfSlidePane(mountEl, { topicSources = [], allPdfs = [], in
     }
   }
 
-  // Initial open
   const startPdf = findPdfByName(initialFile);
   if (startPdf) openPdf(startPdf, initialPage);
   else renderShell();
@@ -340,7 +405,7 @@ export function mountPdfSlidePane(mountEl, { topicSources = [], allPdfs = [], in
       loadToken++;
       disconnectObserver();
       if (scrollSyncTimer) clearTimeout(scrollSyncTimer);
-      pdfDoc = null;
+      pdfDoc = null; // Keep parsed doc alive in pdf-cache.js!
     }
   };
 }
