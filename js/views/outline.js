@@ -1,5 +1,5 @@
 import { loadState, toggleInList } from '../core/storage.js';
-import { escapeHtml, formatInline, normalizeVi, renderFormulaHtml, renderSourcesHtml, levelBadgeHtml, hydrateFormulas } from '../core/render-utils.js';
+import { escapeHtml, formatInline, normalizeVi, renderFormulaHtml, renderSourcesHtml, levelBadgeHtml, hydrateFormulas, renderAsmBlockHtml, bindCopyCodeButtons } from '../core/render-utils.js';
 import { getDiagramSvg } from '../core/diagrams.js';
 
 export function renderOutline(container, data, params) {
@@ -126,10 +126,12 @@ export function renderOutline(container, data, params) {
 
                     ${item.example ? `
                       <div class="q-section">
-                        <div class="q-section-title">${item.part === 3 ? '💻 Mã nguồn Hợp ngữ Assembly (.COM) đầy đủ' : '💡 Ví dụ áp dụng'}</div>
-                        ${item.part === 3 || item.example.includes('\n')
-                          ? `<pre><code>${escapeHtml(item.example)}</code></pre>`
-                          : `<p>${formatInline(item.example)}</p>`}
+                        <div class="q-section-title">${item.part === 3 ? '💻 Mã nguồn Hợp ngữ Assembly (.COM) — Chuẩn phong cách Slide' : '💡 Ví dụ áp dụng'}</div>
+                        ${item.part === 3
+                          ? renderAsmBlockHtml(item.example, `Assembly 8086 (.COM) · ${item.id}`)
+                          : (item.example.includes('\n')
+                            ? renderAsmBlockHtml(item.example, 'Đoạn mã minh họa')
+                            : `<p>${formatInline(item.example)}</p>`)}
                       </div>` : ''}
 
                     ${item.commonMistakes?.length ? `
@@ -168,6 +170,7 @@ export function renderOutline(container, data, params) {
     `;
 
     hydrateFormulas(container);
+    bindCopyCodeButtons(container);
 
     container.querySelectorAll('[data-part]').forEach(btn => {
       btn.addEventListener('click', () => { partFilter = btn.dataset.part; render(); });

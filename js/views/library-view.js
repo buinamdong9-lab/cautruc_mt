@@ -1,4 +1,4 @@
-import { escapeHtml, normalizeVi } from '../core/render-utils.js';
+import { escapeHtml, normalizeVi, renderAsmBlockHtml, bindCopyCodeButtons } from '../core/render-utils.js';
 import { loadCachedPdf } from '../core/pdf-cache.js';
 
 export function renderLibrary(container, data, params) {
@@ -177,7 +177,7 @@ export function renderLibrary(container, data, params) {
               <h3 style="margin:0">📄 ${escapeHtml(cur.name)}</h3>
               <a class="btn btn-sm btn-outline" href="${encodeURI(cur.path)}" download>⬇️ Tải file .asm</a>
             </div>
-            <pre><code>${escapeHtml(cur.code)}</code></pre>
+            ${renderAsmBlockHtml(cur.code, cur.name)}
           </div>`;
         })()}
       ` : ''}
@@ -203,6 +203,7 @@ export function renderLibrary(container, data, params) {
       if (activePdf) loadPdfDocument(activePdf, activePage, pw);
     });
     container.querySelectorAll('[data-asm]').forEach(b => b.addEventListener('click', () => { activeAsm = b.dataset.asm; render(); }));
+    bindCopyCodeButtons(container);
   };
 
   if (activePdf) {
