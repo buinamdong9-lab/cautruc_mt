@@ -1,0 +1,1245 @@
+[
+  {
+    "id": "P2-01",
+    "part": 2,
+    "number": 1,
+    "points": 3,
+    "level": "must_memorize",
+    "levelLabel": "Bắt buộc phải nhớ",
+    "topic": "Lệnh Vào/Ra cổng & Không gian địa chỉ I/O",
+    "question": "Mô tả các lệnh vào/ra cổng của bộ vi xử lý: tên lệnh, cú pháp, chức năng? So sánh sự khác nhau giữa lệnh vào/ra cổng và lệnh truy cập bộ nhớ về: tên mã lệnh, độ dài địa chỉ truy cập, dung lượng của không gian truy cập và tín hiệu điều khiển đọc/ghi? Viết các ví dụ về lệnh vào/ra dùng không gian vào/ra riêng và lệnh vào/ra dùng không gian địa chỉ bộ nhớ",
+    "quickAnswer": "CPU 8086 dùng 2 lệnh **`IN`** (đọc từ cổng vào `AL`/`AX`) và **`OUT`** (ghi từ `AL`/`AX` ra cổng), hỗ trợ chế độ trực tiếp (địa chỉ 8-bit `00h–FFh`, 256 cổng) và gián tiếp qua `DX` (địa chỉ 16-bit `0000h–FFFFh`, 65.536 cổng). Khác với truy cập bộ nhớ (`MOV`, địa chỉ 20-bit `Seg:Off`, không gian 1MB, tín hiệu `MEMR`/`MEMW`), lệnh vào/ra cổng dùng `IN`/`OUT`, địa chỉ 8/16-bit (không phân đoạn), tối đa 64K cổng, tín hiệu `IOR`/`IOW`.",
+    "detailedExplanation": [
+      "1. Mô tả các lệnh vào/ra cổng của bộ vi xử lý 8086/8088:",
+      "   • **Lệnh đọc cổng `IN`:** Đọc dữ liệu 8-bit (vào `AL`) hoặc 16-bit (vào `AX`) từ cổng vào có địa chỉ chỉ định.",
+      "     – Chế độ địa chỉ trực tiếp (8-bit, `00h–FFh`): `IN AL, port8` hoặc `IN AX, port8`.",
+      "     – Chế độ địa chỉ gián tiếp qua `DX` (16-bit, `0000h–FFFFh`): `IN AL, DX` hoặc `IN AX, DX`.",
+      "   • **Lệnh ghi cổng `OUT`:** Ghi dữ liệu 8-bit (từ `AL`) hoặc 16-bit (từ `AX`) ra cổng ra có địa chỉ chỉ định.",
+      "     – Chế độ địa chỉ trực tiếp: `OUT port8, AL` hoặc `OUT port8, AX`.",
+      "     – Chế độ địa chỉ gián tiếp qua `DX`: `OUT DX, AL` hoặc `OUT DX, AX`.",
+      "2. So sánh lệnh vào/ra cổng (không gian I/O riêng) và lệnh truy cập bộ nhớ:",
+      "   • **Tên mã lệnh:** Vào/ra cổng chỉ dùng `IN`, `OUT` (toán hạng dữ liệu cố định `AL`/`AX`); Truy cập bộ nhớ dùng `MOV`, `ADD`, `CMP`... với nhiều thanh ghi và chế độ địa chỉ.",
+      "   • **Độ dài địa chỉ truy cập:** Vào/ra cổng dùng **8 bit** (trực tiếp) hoặc **16 bit** (gián tiếp qua `DX`, không cần thanh ghi đoạn); Truy cập bộ nhớ dùng địa chỉ vật lý **20 bit** (`Segment:Offset`).",
+      "   • **Dung lượng không gian truy cập:** Vào/ra cổng tối đa `2^16 = 65,536` cổng (`64K` cổng vào và `64K` cổng ra; chế độ trực tiếp là `256` cổng); Bộ nhớ quản lý `2^20 = 1,048,576` ô nhớ (`1 MB`).",
+      "   • **Tín hiệu điều khiển đọc/ghi:** Vào/ra cổng kích hoạt **`IOR`** (đọc) và **`IOW`** (ghi) với `M/IO = 0` (trên 8086) hoặc `IO/M = 1` (trên 8088); Truy cập bộ nhớ kích hoạt **`MEMR`** (đọc) và **`MEMW`** (ghi).",
+      "3. Ví dụ minh họa:",
+      "   • **Vào/ra dùng không gian vào/ra riêng:** `IN AL, 60h` (đọc cổng 60h trực tiếp); `MOV DX, 03F8h / OUT DX, AL` (ghi cổng 3F8h gián tiếp).",
+      "   • **Vào/ra dùng không gian địa chỉ bộ nhớ (Memory-mapped I/O):** Cổng có địa chỉ vật lý `35000h` → `MOV AX, 3000h / MOV DS, AX / MOV AL, [5000h]` (đọc cổng) hoặc `MOV [5000h], AL` (ghi cổng)."
+    ],
+    "formulas": [
+      "\\text{Trực tiếp: } 2^8 = 256 \\text{ cổng} \\quad | \\quad \\text{Gián tiếp (DX): } 2^{16} = 65{,}536 \\text{ cổng}"
+    ],
+    "diagramId": "",
+    "image": "",
+    "example": "; Không gian I/O riêng:\nIN AL, 61h        ; Đọc cổng 61h\nMOV DX, 03FBh\nOUT DX, AL        ; Ghi cổng 3FBh\n\n; Không gian địa chỉ bộ nhớ (cổng ở 35000h):\nMOV AX, 3000h\nMOV DS, AX\nMOV AL, [5000h]   ; Đọc dữ liệu từ cổng ánh xạ bộ nhớ",
+    "commonMistakes": [
+      "Viết sai cú pháp `IN BL, 60h` hoặc `OUT 3F8h, AL` (chỉ được dùng `AL`/`AX`, và địa chỉ `> FFh` bắt buộc phải nạp qua `DX`).",
+      "Quên khởi tạo thanh ghi đoạn `DS` khi viết ví dụ vào/ra theo không gian bộ nhớ."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Xem Lý thuyết Chuyên đề 6 (Vào/Ra & 8255A)",
+        "route": "#/theory?topic=T6"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 2_VaoRa-3d.pdf",
+        "pages": "Trang 1",
+        "pageNum": 1
+      },
+      {
+        "file": "9.IO_8255 s1 - Time.pdf",
+        "pages": "Slide 6–9",
+        "pageNum": 6
+      },
+      {
+        "file": "p3.pdf",
+        "pages": "Trang 3–7 (Câu 1, 4)",
+        "pageNum": 3
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P2-02",
+    "part": 2,
+    "number": 2,
+    "points": 3,
+    "level": "must_memorize",
+    "levelLabel": "Bắt buộc phải nhớ",
+    "topic": "Vi mạch vào/ra song song 8255A",
+    "question": "Trình bày chức năng, các thanh ghi bên trong và các chế độ lập trình của vi mạch vào/ra song song 8255A? Trong máy tính PC, vi mạch 8255A nằm trên main board có địa chỉ giải mã là bao nhiêu, được lập trình ở chế độ nào? Chiều của các cổng được thiết lập như thế nào? Viết lại đoạn chương trình thiết lập chế độ cho vi mạch 8255A nằm trên MainBoard của máy tính?",
+    "quickAnswer": "8255A là vi mạch ghép nối vào/ra song song lập trình được có **24 chân I/O** chia thành 3 cổng 8-bit (`PA, PB, PC`, với PC tách làm `PCU` 4 bit cao & `PCL` 4 bit thấp) và 1 **Thanh ghi từ điều khiển (CR)**. Có 4 chế độ: **Mode 0** (vào/ra cơ bản), **Mode 1** (vào/ra có bắt tay), **Mode 2** (PA 2 chiều có bắt tay) và **BSR** (đặt/xóa từng bit cổng PC). Trên Mainboard IBM PC/XT, 8255A có địa chỉ **`60h` (PA), `61h` (PB), `62h` (PC), `63h` (CR)**, lập trình ở **Mode 0**: `PA` vào, `PB` ra, `PC` (PCU & PCL) vào → Từ điều khiển **`99h`** (`MOV AL, 99h / OUT 63h, AL`).",
+    "detailedExplanation": [
+      "1. Chức năng 8255A (PPI – Programmable Peripheral Interface): Ghép nối song song giữa CPU và các thiết bị ngoại vi, cung cấp 24 đường I/O lập trình được linh hoạt chiều vào/ra và chế độ bắt tay.",
+      "2. Các thanh ghi (cổng) bên trong 8255A (chọn bằng 2 chân `A1, A0` khi `/CS = 0`):",
+      "   • `A1 A0 = 00`: **Cổng A (`PA`)** – 8 bit (thuộc Nhóm A).",
+      "   • `A1 A0 = 01`: **Cổng B (`PB`)** – 8 bit (thuộc Nhóm B).",
+      "   • `A1 A0 = 10`: **Cổng C (`PC`)** – 8 bit, chia thành nửa cao `PCU` (`PC4–PC7`, Nhóm A) và nửa thấp `PCL` (`PC0–PC3`, Nhóm B).",
+      "   • `A1 A0 = 11`: **Thanh ghi từ điều khiển (Control Register)** – chỉ ghi, dùng nạp từ điều khiển I/O (`D7=1`) hoặc đặt/xóa bit BSR (`D7=0`).",
+      "3. Các chế độ lập trình của 8255A:",
+      "   • **Chế độ 0 (Mode 0 – Vào/ra đơn giản):** PA, PB, PCU, PCL độc lập chọn là vào hoặc ra, không có bắt tay.",
+      "   • **Chế độ 1 (Mode 1 – Vào/ra có bắt tay – Strobed I/O):** PA và/hoặc PB làm cổng vào/ra có tín hiệu bắt tay (`STB, IBF, OBF, ACK, INTR`) mượn từ các chân cổng PC.",
+      "   • **Chế độ 2 (Mode 2 – Vào/ra 2 chiều có bắt tay):** Chỉ áp dụng cho Nhóm A (PA vừa vào vừa ra 2 chiều dùng 5 chân PC bắt tay); Nhóm B vẫn hoạt động ở Mode 0 hoặc Mode 1.",
+      "   • **Chế độ BSR (Bit Set/Reset, `D7 = 0`):** Cho phép đặt (`1`) hoặc xóa (`0`) độc lập từng bit của cổng C (`PC0–PC7`) mà không ảnh hưởng các bit khác.",
+      "4. Vi mạch 8255A trên Mainboard máy tính IBM PC/XT:",
+      "   • **Địa chỉ giải mã:** `60h` (Cổng A – đọc bàn phím/chuyển mạch), `61h` (Cổng B – điều khiển loa PB0/PB1, bàn phím, kiểm tra chẵn lẻ RAM), `62h` (Cổng C – đọc công tắc cấu hình, trạng thái lỗi RAM/IO, đầu ra Timer 2), `63h` (Thanh ghi điều khiển).",
+      "   • **Chế độ & chiều cổng:** Cả hai nhóm ở **Mode 0**; **PA: Vào (`D4=1`)**, **PB: Ra (`D1=0`)**, **PCU: Vào (`D3=1`)**, **PCL: Vào (`D0=1`)**.",
+      "   • **Tính từ điều khiển:** `D7=1` (chế độ I/O), `D6D5=00` (Nhóm A Mode 0), `D4=1` (PA vào), `D3=1` (PCU vào), `D2=0` (Nhóm B Mode 0), `D1=0` (PB ra), `D0=1` (PCL vào) → `1001 1001b = 99h`."
+    ],
+    "formulas": [
+      "\\text{CW}_{\\text{PC/XT}} = (1\\;00\\;1\\;1\\;0\\;0\\;1)_2 = 99_h"
+    ],
+    "diagramId": "cw_8255",
+    "image": "",
+    "example": "; Đoạn chương trình thiết lập 8255A trên Mainboard IBM PC/XT:\nMOV AL, 99h   ; Mode 0: PA=In, PB=Out, PCU=In, PCL=In\nOUT 63h, AL   ; Ghi từ điều khiển ra cổng 63h",
+    "commonMistakes": [
+      "Nhầm chiều cổng C trên Mainboard PC là cổng ra (thực tế cả `PCU` và `PCL` đều là **cổng vào** nên từ điều khiển là `99h`, không phải `90h`).",
+      "Nhầm `1 = Output, 0 = Input` (đúng là **`1 = Input`, `0 = Output`**!)."
+    ],
+    "relatedLinks": [
+      {
+        "label": "🔌 Mở Mô phỏng mạch 74LS138 → 8255A (60h–63h)",
+        "route": "#/sim-decoder"
+      },
+      {
+        "label": "💻 Chạy thử code ASM 8255A (Slide)",
+        "route": "#/sim-8086?preset=slide_8255_ex2"
+      },
+      {
+        "label": "Mở Công cụ mã hóa 8255A",
+        "route": "#/tools?tool=chips"
+      },
+      {
+        "label": "Xem Câu lập trình 8255A (Phần 3 – Câu 10)",
+        "route": "#/outline?id=P3-10"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 2_VaoRa-3d.pdf",
+        "pages": "Trang 1",
+        "pageNum": 1
+      },
+      {
+        "file": "9.IO_8255 s1 - Time.pdf",
+        "pages": "Slide 14–18, 59–64",
+        "pageNum": 60
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P2-03",
+    "part": 2,
+    "number": 3,
+    "points": 3,
+    "level": "must_memorize",
+    "levelLabel": "Bắt buộc phải nhớ",
+    "topic": "Vi mạch định thời 8253",
+    "question": "Trình bày chức năng, các thanh ghi bên trong và các chế độ làm việc của vi mạch định thời 8253? Trong máy tính PC, vi mạch 8253 có địa chỉ giải mã là bao nhiêu? Các bộ đếm của 8253 được khởi tạo ở những chế độ nào? Viết lại đoạn chương trình khởi tạo cho bộ đếm 2 của 8253? (chế độ 3, số đếm 121Ah).",
+    "quickAnswer": "8253 là vi mạch định thời/đếm lập trình gồm **3 bộ đếm giảm 16-bit độc lập** (`Counter 0, 1, 2`) và **1 thanh ghi từ điều khiển**, có **6 chế độ làm việc (Mode 0–5)**. Trên PC, 8253 có địa chỉ **`40h` (C0), `41h` (C1), `42h` (C2), `43h` (ĐK)**; xung vào `1.19318 MHz`: C0 (Mode 3, `18.2 Hz` → `IRQ0` đồng hồ hệ thống), C1 (Mode 2, `66.278 kHz` → DMA 0 làm tươi DRAM), C2 (Mode 3 → tạo xung vuông ra loa). Khởi tạo C2 Mode 3, số đếm `121Ah`: từ điều khiển **`0B6h`** (`1011 0110b`), nạp `1Ah` (LSB) rồi `12h` (MSB) vào cổng `42h`.",
+    "detailedExplanation": [
+      "1. Chức năng vi mạch định thời 8253 (PIT – Programmable Interval Timer): Tạo khoảng thời gian trễ chính xác, chia tần số, tạo xung nhịp/xung vuông và đếm sự kiện bằng phần cứng độc lập với CPU.",
+      "2. Các thanh ghi/bộ đếm bên trong (chọn bằng `A1, A0` khi `/CS = 0`):",
+      "   • `A1 A0 = 00`: **Bộ đếm 0** (16-bit đếm lùi, có chân `CLK0, GATE0, OUT0`).",
+      "   • `A1 A0 = 01`: **Bộ đếm 1** (16-bit đếm lùi, có chân `CLK1, GATE1, OUT1`).",
+      "   • `A1 A0 = 10`: **Bộ đếm 2** (16-bit đếm lùi, có chân `CLK2, GATE2, OUT2`).",
+      "   • `A1 A0 = 11`: **Thanh ghi từ điều khiển** (8-bit, chỉ ghi: `SC1 SC0 | RL1 RL0 | M2 M1 M0 | BCD`).",
+      "3. 6 chế độ làm việc của 8253:",
+      "   • **Mode 0 (`000`):** Ngắt khi đếm hết (OUT chuyển từ 0 lên 1 khi đếm về 0).",
+      "   • **Mode 1 (`001`):** Tạo 1 xung đơn lập trình được kích phát bằng phần cứng (`GATE`).",
+      "   • **Mode 2 (`x10`):** Bộ tạo xung tỷ lệ (chia tần tuần hoàn, OUT=1 và hạ xuống 0 đúng 1 chu kỳ CLK mỗi khi đếm hết).",
+      "   • **Mode 3 (`x11`):** Bộ tạo xung vuông tuần hoàn (50% mức cao, 50% mức thấp).",
+      "   • **Mode 4 (`100`):** Tạo xung hẹp kích phát bằng phần mềm.",
+      "   • **Mode 5 (`101`):** Tạo xung hẹp kích phát bằng phần cứng (`GATE`).",
+      "4. Vi mạch 8253 trong máy tính PC (tần số `CLK = 1.19318 MHz`):",
+      "   • **Địa chỉ giải mã:** `40h` (Bộ đếm 0), `41h` (Bộ đếm 1), `42h` (Bộ đếm 2), `43h` (Thanh ghi điều khiển).",
+      "   • **Khởi tạo 3 bộ đếm trên PC:**",
+      "     – **Bộ đếm 0 (`40h`):** Mode 3 (xung vuông), `N = 65536` (nạp 0) → `OUT0 = 18.2 Hz` nối tới `IRQ0` (8259) cập nhật đồng hồ thời gian hệ thống.",
+      "     – **Bộ đếm 1 (`41h`):** Mode 2 (xung tỷ lệ), `N = 18` → `OUT1 = 66.278 kHz` (`T ≈ 15 µs`) kích `DREQ0` của DMA 8237 làm tươi DRAM.",
+      "     – **Bộ đếm 2 (`42h`):** Mode 3 (xung vuông) → nối tới mạch điều khiển loa PC (qua cổng `61h` PB0/PB1; tiếng bíp BIOS `896 Hz`, `N = 1331`).",
+      "5. Tính từ điều khiển cho Bộ đếm 2, Mode 3, số đếm `121Ah` (nhị phân 16-bit):",
+      "   • `SC1 SC0 = 10` (chọn bộ đếm 2); `RL1 RL0 = 11` (nạp LSB trước, MSB sau); `M2 M1 M0 = 011` (Mode 3); `BCD = 0` (đếm nhị phân) → `1011 0110b = B6h`."
+    ],
+    "formulas": [
+      "K = \\frac{f_{\\text{vào}}}{f_{\\text{ra}}}, \\quad \\text{CW}_{C2,\\text{Mode }3} = (10\\;11\\;011\\;0)_2 = \\text{B6}_h"
+    ],
+    "diagramId": "cw_8253",
+    "image": "",
+    "example": "; Khởi tạo bộ đếm 2 của 8253 trên PC: Mode 3, số đếm 121Ah\nMOV AL, 0B6h   ; C2 (10), LSB-MSB (11), Mode 3 (011), Binary (0)\nOUT 43h, AL    ; Ghi từ điều khiển ra cổng 43h\nMOV AX, 121Ah  ; Nạp số đếm 121Ah (AL = 1Ah, AH = 12h)\nOUT 42h, AL    ; Ghi byte thấp (LSB = 1Ah) trước\nMOV AL, AH\nOUT 42h, AL    ; Ghi byte cao (MSB = 12h) sau",
+    "commonMistakes": [
+      "Nạp byte cao `12h` trước byte thấp `1Ah` (sai! 8253 với `RL=11` bắt buộc nạp **LSB trước, MSB sau**).",
+      "Ghi `OUT 42h, AX` (sai! Bus dữ liệu của 8253 chỉ rộng 8-bit nên phải xuất 2 lần qua `AL`)."
+    ],
+    "relatedLinks": [
+      {
+        "label": "🔌 Mở Mô phỏng mạch 74LS138 → 8253 (40h–43h)",
+        "route": "#/sim-decoder"
+      },
+      {
+        "label": "Mở Công cụ tính 8253",
+        "route": "#/tools?tool=timer8253"
+      },
+      {
+        "label": "Xem Bài lập trình 8253 (Phần 3 – Câu 11)",
+        "route": "#/outline?id=P3-11"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 2_VaoRa-3d.pdf",
+        "pages": "Trang 1",
+        "pageNum": 1
+      },
+      {
+        "file": "10_Dinhthoi_8253 - Time.pdf",
+        "pages": "Slide 6–11, 37–44",
+        "pageNum": 9
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P2-04",
+    "part": 2,
+    "number": 4,
+    "points": 3,
+    "level": "practice",
+    "levelLabel": "Cần luyện tập",
+    "topic": "Truyền thông nối tiếp & Chuẩn RS-232",
+    "question": "Trình bày khái niệm truyền dữ liệu nối tiếp, giao thức truyền đồng bộ và không đồng bộ, chế độ thu/phát đơn công và song công? Phân biệt thiết bị truyền thông? Mô tả chuẩn truyền thông nối tiếp RS-232 về: cơ khí, điện và giao thức truyền? Tại sao truyền không đồng bộ phải đóng khung dữ liệu? Vẽ biểu đồ tín hiệu khung truyền của ký tự 'b' (mã ASCII là 62h) với tham số truyền sau: độ dài dữ liệu 7 bit, 1 bit dừng, bit bậc chẵn?",
+    "quickAnswer": "Truyền nối tiếp gửi tuần tự từng bit trên 1 đường dây. Không đồng bộ truyền từng ký tự đóng khung (Start–Data–Parity–Stop); đồng bộ truyền theo khối có xung clock đồng bộ. Đơn công: 1 chiều; Bán song công: 2 chiều luân phiên; Song công: 2 chiều đồng thời. Thiết bị gồm DTE (máy tính/đầu cuối) và DCE (Modem). RS-232: đầu nối DB9/DB25; điện áp logic `1` = `-3..-25V` (`-12V`), logic `0` = `+3..+25V` (`+12V`); giao thức không đồng bộ. Ký tự `'b' = 62h = 110 0010b` (7 bit), truyền LSB trước `0,1,0,0,0,1,1`, có 3 bit `1` (lẻ) → Parity chẵn **`P = 1`**; khung 10 bit: **`Start(0) | 0 1 0 0 0 1 1 | P(1) | Stop(1)`**.",
+    "detailedExplanation": [
+      "1. Khái niệm truyền dữ liệu nối tiếp: Các bit của một từ dữ liệu được truyền **tuần tự từng bit một** trên một đường dây dẫn duy nhất (cần thanh ghi dịch chuyển song song ↔ nối tiếp), thích hợp truyền khoảng cách xa, ít tốn dây và giảm nhiễu xuyên âm.",
+      "2. Giao thức truyền đồng bộ và không đồng bộ:",
+      "   • **Truyền đồng bộ (Synchronous):** Truyền dữ liệu theo từng khối (block/frame) lớn, bên phát và bên thu đồng bộ bằng tín hiệu xung nhịp (Clock) chung hoặc ký tự đồng bộ `SYN` ở đầu khối → hiệu suất cao.",
+      "   • **Truyền không đồng bộ (Asynchronous):** Không có đường clock chung giữa phát và thu; mỗi ký tự được truyền độc lập và phải **đóng khung** bằng bit khởi đầu (`Start`) và bit kết thúc (`Stop`).",
+      "3. Chế độ thu/phát:",
+      "   • **Đơn công (Simplex):** Chỉ truyền theo một chiều duy nhất (VD: máy tính → máy in, phát thanh).",
+      "   • **Bán song công (Half-Duplex):** Truyền được hai chiều nhưng không đồng thời tại cùng một thời điểm (VD: bộ đàm).",
+      "   • **Song công toàn phần (Full-Duplex):** Vừa phát vừa thu đồng thời trên 2 đường riêng (`TxD`, `RxD`).",
+      "4. Phân biệt thiết bị truyền thông: **DTE** (Data Terminal Equipment – thiết bị đầu cuối chủ động tạo/nhận dữ liệu như PC, terminal) và **DCE** (Data Communication Equipment – thiết bị trung gian điều chế/truyền tin như Modem).",
+      "5. Mô tả chuẩn RS-232:",
+      "   • **Đặc tính cơ khí:** Đầu nối chuẩn DB-25 (25 chân) hoặc phổ biến trên PC là DB-9 (9 chân), cáp dài tối đa ~15m (theo chuẩn tốc độ thấp).",
+      "   • **Đặc tính điện (logic âm):** Mức logic `1` (Mark / trạng thái rảnh): `-3V` đến `-25V` (PC dùng `-12V`); Mức logic `0` (Space): `+3V` đến `+25V` (PC dùng `+12V`); Vùng `-3V` đến `+3V` không xác định.",
+      "   • **Giao thức truyền:** Hỗ trợ chủ yếu **truyền không đồng bộ** (đóng khung Start/Data/Parity/Stop, truyền LSB trước, cùng tốc độ Baud).",
+      "6. Tại sao truyền không đồng bộ phải đóng khung dữ liệu: Vì hai đầu thu/phát không có dây xung nhịp đồng bộ chung, bên thu không biết khi nào một ký tự bắt đầu hoặc kết thúc; **Start bit** (chuyển từ `1` sang `0`) giúp bên thu đồng bộ lại thời điểm lấy mẫu từng bit ở đầu mỗi ký tự, còn **Stop bit** (mức `1`) đảm bảo đường truyền trở về mức rảnh để sẵn sàng nhận cạnh chuyển cho ký tự kế tiếp.",
+      "7. Vẽ biểu đồ tín hiệu RS-232 cho ký tự `'b'` (`62h`, 7-E-1):",
+      "   • Mã ASCII `'b'` = `62h` = `0110 0010b` → lấy 7 bit dữ liệu (`D6..D0`): `110 0010b`.",
+      "   • Thứ tự truyền (LSB trước `D0 → D6`): **`0, 1, 0, 0, 0, 1, 1`**.",
+      "   • Tính bit bậc chẵn (Even Parity): Số bit `1` trong 7 bit dữ liệu là `3` (số lẻ) → đặt **`P = 1`** để tổng số bit `1` bằng `4` (chẵn).",
+      "   • Chuỗi 10 bit khung truyền: `Idle(1) → Start(0) → D0(0) → D1(1) → D2(0) → D3(0) → D4(0) → D5(1) → D6(1) → P(1) → Stop(1) → Idle(1)`.",
+      "   • Quy đổi sang điện áp RS-232: bit `0` vẽ ở mức **`+12V`** (phía trên trục), bit `1` vẽ ở mức **`-12V`** (phía dưới trục)."
+    ],
+    "formulas": [
+      "\\text{'b'} = 62_h = (110\\,0010)_2 \\xrightarrow{\\text{LSB trước}} 0\\,1\\,0\\,0\\,0\\,1\\,1,\\quad P_{\\text{chẵn}} = 1",
+      "\\text{RS-232: Logic } 0 \\leftrightarrow +12\\text{V},\\quad \\text{Logic } 1 \\leftrightarrow -12\\text{V}"
+    ],
+    "diagramId": "rs232_char_b",
+    "image": "",
+    "example": "Nhấn vào Mô phỏng UART RS-232 (Preset `'b'` – Câu 4) để xem hoạt ảnh dịch từng bit và giản đồ điện áp RS-232/TTL trực tiếp.",
+    "commonMistakes": [
+      "Truyền sai thứ tự từ MSB sang LSB (UART bắt buộc truyền **LSB `D0` trước**!).",
+      "Vẽ ngược điện áp RS-232: nhầm logic `1` ở mức dương `+12V` (trong RS-232, logic `1` là mức âm **`-12V`**, còn Start bit `0` nhảy lên dương **`+12V`**!)."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Mở Mô phỏng UART RS-232 (Preset 'b')",
+        "route": "#/sim-uart?preset=p2_q4"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 2_VaoRa-3d.pdf",
+        "pages": "Trang 1",
+        "pageNum": 1
+      },
+      {
+        "file": "14_TTNOiTIEP.pdf",
+        "pages": "Slide 15–22",
+        "pageNum": 16
+      },
+      {
+        "file": "p3.pdf",
+        "pages": "Trang 14–16 (Câu 10, 11)",
+        "pageNum": 15
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P2-05",
+    "part": 2,
+    "number": 5,
+    "points": 3,
+    "level": "must_memorize",
+    "levelLabel": "Bắt buộc phải nhớ",
+    "topic": "Lệnh truy cập cổng Vào/Ra",
+    "question": "Bộ vi xử lý truy cập (đọc/ghi) các cổng vào/ra nhờ những lệnh nào? Cú pháp viết các lệnh đó? Số cổng vào/ra có thể địa chỉ hoá được tối đa là bao nhiêu, tại sao? Tín hiệu điều khiển nào phân biệt chiều truy cập (đọc/ghi) của CPU đối với cổng vào/ra? Mức tích cực của chúng?",
+    "quickAnswer": "CPU truy cập cổng I/O nhờ 2 lệnh **`IN`** và **`OUT`** (`IN AL/AX, port8 | DX` và `OUT port8 | DX, AL/AX`). Số cổng tối đa là **`65,536` (`2^16`) cổng** (vì chế độ gián tiếp dùng thanh ghi `DX` 16 bit đưa địa chỉ ra `A0–A15`; chế độ trực tiếp 8 bit chỉ đánh được `256` cổng). Tín hiệu phân biệt chiều truy cập cổng là **`/IOR`** (đọc cổng) và **`/IOW`** (ghi cổng), cả hai đều **tích cực ở mức thấp (`0`)**.",
+    "detailedExplanation": [
+      "1. Các lệnh & cú pháp truy cập cổng I/O trong 8086/8088:",
+      "   • **Chế độ địa chỉ trực tiếp (cổng `00h–FFh`):** `IN AL, port8`, `IN AX, port8`, `OUT port8, AL`, `OUT port8, AX`.",
+      "   • **Chế độ địa chỉ gián tiếp qua `DX` (cổng `0000h–FFFFh`):** `IN AL, DX`, `IN AX, DX`, `OUT DX, AL`, `OUT DX, AX`.",
+      "2. Số cổng vào/ra địa chỉ hóa tối đa & giải thích:",
+      "   • Ở chế độ địa chỉ trực tiếp (8 bit `A0–A7`): đánh địa chỉ tối đa `2^8 = 256` cổng vào và `256` cổng ra.",
+      "   • Ở chế độ địa chỉ gián tiếp qua thanh ghi `DX` (16 bit `A0–A15`): đánh địa chỉ tối đa **`2^16 = 65,536` (64K) cổng vào và `65,536` cổng ra** (vì thanh ghi `DX` rộng 16 bit, mỗi bit nhận 2 trạng thái 0/1).",
+      "3. Tín hiệu điều khiển phân biệt chiều truy cập (đọc/ghi) cổng I/O và mức tích cực:",
+      "   • **`/IOR` (I/O Read):** Điều khiển chiều **đọc** dữ liệu từ cổng vào đưa về CPU (tạo bởi kết hợp `IO/M` và `/RD`). **Mức tích cực: mức thấp (`0`)**.",
+      "   • **`/IOW` (I/O Write):** Điều khiển chiều **ghi** dữ liệu từ CPU ra cổng ra (tạo bởi kết hợp `IO/M` và `/WR`). **Mức tích cực: mức thấp (`0`)**.",
+      "   • *(Ngoài ra tín hiệu `DT/R` xác định chiều của bộ đệm dữ liệu `74LS245`: mức cao `1` khi phát/ghi, mức thấp `0` khi thu/đọc)*."
+    ],
+    "formulas": [
+      "N_{\\text{cổng max}} = 2^{16} = 65{,}536 \\text{ cổng}"
+    ],
+    "diagramId": "",
+    "image": "",
+    "example": "Bảng chân lý trên 8086 (`M/IO`): `M/IO=0, /RD=0, /WR=1 → /IOR=0` (đọc cổng); `M/IO=0, /RD=1, /WR=0 → /IOW=0` (ghi cổng).",
+    "commonMistakes": [
+      "Nhầm số cổng tối đa là `2^20` (không gian I/O của x86 tối đa 16-bit = 64K cổng, không phải 20-bit như bộ nhớ).",
+      "Quên ghi mức tích cực của `/IOR` và `/IOW` là **mức thấp (logic 0)**."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Xem Lý thuyết Chuyên đề 6 (Vào/Ra)",
+        "route": "#/theory?topic=T6"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 2_VaoRa-3d.pdf",
+        "pages": "Trang 1",
+        "pageNum": 1
+      },
+      {
+        "file": "p3.pdf",
+        "pages": "Trang 6–7 (Câu 4)",
+        "pageNum": 6
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P2-06",
+    "part": 2,
+    "number": 6,
+    "points": 3,
+    "level": "practice",
+    "levelLabel": "Cần luyện tập",
+    "topic": "Phục vụ Vào/Ra & Bảng Vector Ngắt (IVT)",
+    "question": "Các phương pháp phục vụ các cổng vào/ra của CPU? Ưu nhược điểm của chúng? Trình bày về bảng vector ngắt: chức năng, vị trí trong bộ nhớ? Vec-tơ ngắt (địa chỉ đoạn và độ lệch) của chương trình con phục vụ ngắt INT 36h nằm ở những ngăn nhớ nào trong bảng vec-tơ ngắt?",
+    "quickAnswer": "Có 3 phương pháp phục vụ I/O chính: **Hỏi vòng (Polling)**, **Ngắt (Interrupt)** và **DMA** (2 phương pháp điều khiển bởi CPU là Hỏi vòng và Ngắt). Bảng vector ngắt (IVT) nằm tại 1KB đầu RAM (**`00000h–003FFh`**), gồm 256 phần tử × 4 byte (2 byte thấp = IP/Offset, 2 byte cao = CS/Segment). Với **`INT 36h`**: địa chỉ bắt đầu = `36h × 4 = D8h` → **`000D8h, 000D9h`** chứa Offset (`IP`); **`000DAh, 000DBh`** chứa Segment (`CS`).",
+    "detailedExplanation": [
+      "1. Các phương pháp phục vụ cổng vào/ra của CPU & Ưu/nhược điểm:",
+      "   • **Phương pháp Hỏi vòng (Polling / Vào-ra theo chương trình):** CPU định kỳ đọc thanh ghi trạng thái của từng ngoại vi để kiểm tra xem ngoại vi có sẵn sàng không rồi mới phục vụ.",
+      "     – *Ưu điểm:* Phần cứng đơn giản, chi phí thấp, dễ lập trình trên hệ tối thiểu.",
+      "     – *Nhược điểm:* Tốn nhiều thời gian CPU chờ đợi lãng phí; không đáp ứng tức thời yêu cầu khẩn cấp của ngoại vi.",
+      "   • **Phương pháp Ngắt (Interrupt):** Khi ngoại vi cần phục vụ sẽ phát tín hiệu `IRQ` tới PIC 8259/CPU. CPU tạm dừng chương trình hiện tại, cất ngữ cảnh vào Stack, nhảy tới thực thi chương trình con phục vụ ngắt (ISR) rồi khôi phục tiếp tục công việc cũ.",
+      "     – *Ưu điểm:* Đáp ứng tức thời yêu cầu ngoại vi; tận dụng tối đa hiệu suất CPU (không phải chờ).",
+      "     – *Nhược điểm:* Phần cứng và phần mềm phức tạp hơn (cần mạch điều khiển ngắt 8259, quản lý ưu tiên và bảng vector ngắt).",
+      "   • *(Ngoài ra với khối dữ liệu lớn còn có phương pháp **DMA** truyền trực tiếp giữa ngoại vi và RAM không qua CPU)*.",
+      "2. Bảng Vector Ngắt (IVT – Interrupt Vector Table):",
+      "   • **Chức năng:** Lưu trữ địa chỉ đầu (địa chỉ logic `CS:IP`) của toàn bộ 256 chương trình con phục vụ ngắt (`INT 00h – INT FFh`).",
+      "   • **Vị trí & tổ chức:** Chiếm `1024 byte (1 KB)` thấp nhất của bộ nhớ RAM, từ **`0000:0000h` đến `0000:03FFh`** (vật lý `00000h–003FFh`). Gồm 256 vector, mỗi vector **4 byte**: 2 byte đầu (địa chỉ thấp) chứa độ lệch `IP`, 2 byte sau (địa chỉ cao) chứa địa chỉ đoạn `CS` (lưu theo thứ tự Little-Endian).",
+      "3. Xác định các ngăn nhớ cho vector ngắt **`INT 36h`**:",
+      "   • Địa chỉ bắt đầu = `36h × 4 = 54 × 4 = 216 = D8h`.",
+      "   • **2 ngăn nhớ chứa địa chỉ độ lệch (IP):** `0000:00D8h` (vật lý `000D8h`, byte thấp IP) và `0000:00D9h` (vật lý `000D9h`, byte cao IP).",
+      "   • **2 ngăn nhớ chứa địa chỉ đoạn (CS):** `0000:00DAh` (vật lý `000DAh`, byte thấp CS) và `0000:00DBh` (vật lý `000DBh`, byte cao CS)."
+    ],
+    "formulas": [
+      "\\text{Địa chỉ bắt đầu IVT}(\\text{INT } n) = n \\times 4",
+      "36_h \\times 4 = \\text{D8}_h \\Rightarrow \\text{IP}: 000\\text{D8}_h\\text{–}000\\text{D9}_h,\\quad \\text{CS}: 000\\text{DA}_h\\text{–}000\\text{DB}_h"
+    ],
+    "diagramId": "ivt_layout",
+    "image": "",
+    "example": "Mẹo nhân HEX với 4: dịch trái 2 bit hoặc nhân từng chữ số hệ 16: `3 × 4 = 12 (Ch)`, `6 × 4 = 24 = 18h` → `C0h + 18h = D8h`.",
+    "commonMistakes": [
+      "Đảo ngược vị trí `CS` và `IP`: nhớ **2 byte đầu là `IP` (Offset), 2 byte sau là `CS` (Segment)**!",
+      "Nhân nhầm `36h × 4` theo hệ thập phân ra `144h` thay vì `D8h`."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Mở Công cụ tính Bảng Vector Ngắt",
+        "route": "#/tools?tool=ivt"
+      },
+      {
+        "label": "Luyện Bài tập Bảng Vector Ngắt",
+        "route": "#/exercises?type=EX-IVT"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 2_VaoRa-3d.pdf",
+        "pages": "Trang 1",
+        "pageNum": 1
+      },
+      {
+        "file": "11.ngat8259 - Time.pdf",
+        "pages": "Phần Bảng vector ngắt",
+        "pageNum": 1
+      },
+      {
+        "file": "p3.pdf",
+        "pages": "Trang 7–8 (Câu 5)",
+        "pageNum": 7
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P2-07",
+    "part": 2,
+    "number": 7,
+    "points": 3,
+    "level": "practice",
+    "levelLabel": "Cần luyện tập",
+    "topic": "Ngắt cứng, Ngắt mềm & Cơ chế định vị ISR",
+    "question": "Thế nào là ngắt cứng và ngắt mềm? Bộ vi xử lý 8086 có bao nhiêu ngắt? Các ngắt được đánh số hiệu như thế nào? Khi một ngắt được kích hoạt, CPU xác định địa chỉ của chương trình con phục vụ ngắt đó như thế nào? Trình bày cách xác định địa chỉ đoạn và độ lệch của chương trình con phục vụ ngắt có số hiệu ngắt là INT 27h?",
+    "quickAnswer": "**Ngắt cứng** phát sinh từ phần cứng/ngoại vi qua chân `INTR` (che được, qua 8259A) hoặc `NMI` (không che được). **Ngắt mềm** do lệnh `INT n` trong chương trình (hoặc ngắt nội bộ CPU như chia 0, tràn). 8086 hỗ trợ tối đa **256 ngắt**, đánh số từ **`00h` đến `FFh`** (`0–255`). Khi ngắt `n` xảy ra, CPU lấy `n × 4` làm địa chỉ đầu trong IVT (`0000:0000h–0000:03FFh`), nạp 2 byte đầu vào `IP` và 2 byte sau vào `CS`. Với **`INT 27h`**: `27h × 4 = 9Ch` → `IP` tại **`0000:009Ch–0000:009Dh`**, `CS` tại **`0000:009Eh–0000:009Fh`**.",
+    "detailedExplanation": [
+      "1. Khái niệm ngắt cứng và ngắt mềm:",
+      "   • **Ngắt cứng (Hardware Interrupt):** Được phát sinh bởi các mạch phần cứng/thiết bị ngoại vi (đồng hồ, bàn phím, COM, ổ đĩa, máy in...) gửi tín hiệu tới chân `INTR` (ngắt che được, thông qua chip 8259A) hoặc `NMI` (ngắt không che được, dùng báo lỗi chẵn lẻ RAM/lỗi nghiêm trọng).",
+      "   • **Ngắt mềm (Software Interrupt):** Do chương trình chủ động gọi bằng lệnh hợp ngữ `INT n` để sử dụng các dịch vụ hệ thống của BIOS/DOS hoặc trình phục vụ người dùng (VD: `INT 10h`, `INT 21h`). *(Ngoài ra còn có ngắt nội bộ/ngoại lệ CPU như `INT 00h` chia cho 0, `INT 01h` chạy từng bước, `INT 04h` tràn số)*.",
+      "2. Số lượng và cách đánh số hiệu ngắt trên 8086: Bộ vi xử lý 8086 quản lý tối đa **256 ngắt**, đánh số hiệu liên tiếp bằng 1 byte từ **`00h` đến `FFh`** (tức từ `0` đến `255`).",
+      "3. Cách CPU xác định địa chỉ chương trình con phục vụ ngắt (ISR):",
+      "   • **Xác định số hiệu ngắt `n`:** Với ngắt mềm `INT n`, số hiệu `n` nằm ngay trong mã lệnh. Với ngắt cứng qua `INTR`, CPU phát xung trả lời `/INTA` để vi mạch 8259A đưa số hiệu ngắt `n` (xác định dựa trên thanh ghi `ICW2` + số thứ tự chân `IR0–IR7`) lên Bus dữ liệu.",
+      "   • **Tra bảng vector ngắt (IVT):** CPU nhân số hiệu ngắt `n` với `4` để tính địa chỉ ô nhớ đầu tiên `0000:(n × 4)` trong IVT. Sau khi cất `FLAGS, CS, IP` vào Stack, CPU đọc **2 byte thấp** tại `0000:(4n)` và `0000:(4n+1)` nạp vào **`IP`**, đọc **2 byte cao** tại `0000:(4n+2)` và `0000:(4n+3)` nạp vào **`CS`** rồi nhảy tới `CS:IP` thực thi ISR.",
+      "4. Xác định địa chỉ đoạn và độ lệch của **`INT 27h`**:",
+      "   • Tính địa chỉ đầu trong IVT: `27h × 4 = 39 × 4 = 156 = 9Ch`.",
+      "   • Địa chỉ độ lệch (`IP`): nằm ở 2 ngăn nhớ **`0000:009Ch`** (byte thấp `IP_L`) và **`0000:009Dh`** (byte cao `IP_H`).",
+      "   • Địa chỉ đoạn (`CS`): nằm ở 2 ngăn nhớ **`0000:009Eh`** (byte thấp `CS_L`) và **`0000:009Fh`** (byte cao `CS_H`).",
+      "   • Trên máy thật có thể dùng lệnh `DEBUG`: `D 0000:009C L4` để đọc trực tiếp 4 byte này (chú ý đảo byte Little-Endian)."
+    ],
+    "formulas": [
+      "27_h \\times 4 = 9\\text{C}_h \\Rightarrow \\text{IP} = [0000:009\\text{C}_h],\\quad \\text{CS} = [0000:009\\text{E}_h]"
+    ],
+    "diagramId": "ivt_layout",
+    "image": "",
+    "example": "Giả sử lệnh `D 0000:009C L4` in ra `54 12 00 F0` → theo thứ tự Little-Endian: `IP = 1254h`, `CS = F000h` → địa chỉ ISR của `INT 27h` là `F000:1254h`.",
+    "commonMistakes": [
+      "Quên phân biệt cách lấy số hiệu ngắt `n` giữa ngắt mềm (trong lệnh `INT n`) và ngắt cứng (từ `8259A` qua `ICW2` sau xung `/INTA`).",
+      "Nhân nhầm `27h × 4 = 108h` (sai hệ 10! Trong hệ 16: `20h×4 = 80h`, `7h×4 = 28 = 1Ch`, `80h + 1Ch = 9Ch`)."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Mở Công cụ tính Bảng Vector Ngắt",
+        "route": "#/tools?tool=ivt"
+      },
+      {
+        "label": "Luyện Bài tập IVT",
+        "route": "#/exercises?type=EX-IVT"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 2_VaoRa-3d.pdf",
+        "pages": "Trang 1",
+        "pageNum": 1
+      },
+      {
+        "file": "11.ngat8259 - Time.pdf",
+        "pages": "Slide 40–47",
+        "pageNum": 47
+      },
+      {
+        "file": "p3.pdf",
+        "pages": "Trang 9–10, 12 (Câu 6, 8)",
+        "pageNum": 9
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P2-08",
+    "part": 2,
+    "number": 8,
+    "points": 3,
+    "level": "must_memorize",
+    "levelLabel": "Bắt buộc phải nhớ",
+    "topic": "Ngăn xếp (Stack) & Xử lý ngắt",
+    "question": "Chức năng của ngăn xếp (Stack)? Các lệnh nào cho phép người dùng truy cập ngăn xếp? Khi nào bộ vi xử lý tự động truy cập ngăn xếp? Khi một ngắt được kích hoạt, bộ vi xử lý cất vào ngăn xếp những thông tin gì của chương trình đang thực hiện? Việc khôi phục những thông tin đó được thực hiện khi nào?",
+    "quickAnswer": "Ngăn xếp (Stack) là vùng nhớ RAM tổ chức theo nguyên tắc **LIFO** (vào sau – ra trước), định vị bởi `SS:SP`, dùng cất tạm dữ liệu, thanh ghi và địa chỉ quay về khi gọi chương trình con/ngắt. Người dùng truy cập trực tiếp bằng **`PUSH`, `POP`, `PUSHF`, `POPF`**. CPU tự động truy cập khi gặp **`CALL`, `RET`, `INT`, `IRET`** (và ngắt cứng). Khi có ngắt, CPU tự động cất lần lượt **`FLAGS` → `CS` → `IP`** vào Stack (giảm `SP` đi 6); việc khôi phục thực hiện khi cuối chương trình con phục vụ ngắt gặp lệnh **`IRET`** (lấy lại `IP → CS → FLAGS`, tăng `SP` thêm 6).",
+    "detailedExplanation": [
+      "1. Chức năng của ngăn xếp (Stack): Là một vùng nhớ (tối đa 1 đoạn = 64 KB, quản lý bởi cặp `SS:SP`) hoạt động theo cơ chế **LIFO (Last-In First-Out)**, dùng để:",
+      "   • Lưu tạm giá trị các thanh ghi đa năng, thanh ghi cờ, biến cục bộ và truyền tham số cho chương trình con.",
+      "   • Cất giữ địa chỉ quay về (`CS:IP`) và trạng thái cờ (`FLAGS`) khi gọi chương trình con hoặc xảy ra ngắt.",
+      "2. Các lệnh người dùng truy cập trực tiếp ngăn xếp:",
+      "   • **`PUSH nguon`** (16-bit): Giảm `SP = SP - 2`, ghi từ 16-bit vào ô nhớ đỉnh `SS:SP`.",
+      "   • **`POP dich`** (16-bit): Đọc từ 16-bit tại `SS:SP` ra toán hạng đích, rồi tăng `SP = SP + 2`.",
+      "   • **`PUSHF` / `POPF`:** Cất / khôi phục thanh ghi cờ `FLAGS` 16-bit vào/từ ngăn xếp.",
+      "3. Khi nào bộ vi xử lý tự động truy cập ngăn xếp: Khi thực hiện lệnh gọi/trở về chương trình con (**`CALL`**, **`RET`**), khi thực hiện ngắt mềm (**`INT`**, **`INTO`**), khi xảy ra **ngắt cứng / ngoại lệ nội bộ**, và khi kết thúc ngắt (**`IRET`**).",
+      "4. Thông tin CPU cất vào ngăn xếp khi một ngắt được kích hoạt (theo đúng thứ tự):",
+      "   • Bước 1: Cất thanh ghi cờ **`FLAGS`** (`SP ← SP - 2`), đồng thời xóa cờ `IF = 0` và `TF = 0`.",
+      "   • Bước 2: Cất thanh ghi đoạn mã **`CS`** (`SP ← SP - 2`).",
+      "   • Bước 3: Cất con trỏ lệnh **`IP`** của lệnh kế tiếp (`SP ← SP - 2`).",
+      "5. Thời điểm khôi phục các thông tin đó: Khi chương trình con phục vụ ngắt (ISR) chạy xong và thực hiện lệnh **`IRET`** (Interrupt Return) ở cuối ISR, CPU tự động lấy ra từ Stack theo thứ tự ngược lại: **`IP` → `CS` → `FLAGS`** (tăng `SP` thêm 6) để quay về đúng điểm bị gián đoạn trước đó."
+    ],
+    "formulas": [
+      "\\text{PUSH / Ngắt: } \\text{SP} \\leftarrow \\text{SP} - 2 \\quad | \\quad \\text{POP / IRET: } \\text{SP} \\leftarrow \\text{SP} + 2",
+      "\\text{Ngắt cất (6 byte): } \\text{FLAGS} \\rightarrow \\text{CS} \\rightarrow \\text{IP} \\xrightarrow{\\text{IRET}} \\text{IP} \\rightarrow \\text{CS} \\rightarrow \\text{FLAGS}"
+    ],
+    "diagramId": "stack_lifo",
+    "image": "",
+    "example": "Nếu trước khi xảy ra `INT 21h`, `SP = FFFEh` thì sau khi CPU vào ISR, `SP = FFF8h` (đã cất 3 word = 6 byte: `FLAGS`, `CS`, `IP`). Sau lệnh `IRET`, `SP` trở về `FFFEh`.",
+    "commonMistakes": [
+      "Nhầm chiều thay đổi của `SP`: nhớ `PUSH` làm **`SP` GIẢM 2**, còn `POP` làm **`SP` TĂNG 2** (Stack mọc từ địa chỉ cao xuống địa chỉ thấp).",
+      "Nhầm lệnh kết thúc ngắt là `RET` (phải là **`IRET`** vì `RET` không khôi phục thanh ghi cờ `FLAGS`!)."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Quan sát Stack trên Mô phỏng 8086",
+        "route": "#/sim-8086?preset=com_stack"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 2_VaoRa-3d.pdf",
+        "pages": "Trang 2",
+        "pageNum": 2
+      },
+      {
+        "file": "11.ngat8259 - Time.pdf",
+        "pages": "Phần hoạt động ngắt",
+        "pageNum": 1
+      },
+      {
+        "file": "p3.pdf",
+        "pages": "Trang 10–11 (Câu 7)",
+        "pageNum": 10
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P2-09",
+    "part": 2,
+    "number": 9,
+    "points": 3,
+    "level": "practice",
+    "levelLabel": "Cần luyện tập",
+    "topic": "Chuẩn RS-232 & Vẽ khung dữ liệu ký tự 'C'",
+    "question": "Mô tả chuẩn truyền nối tiếp RS-232 về: cơ khí, mức tín hiệu điện, giao thức truyền? Chuẩn RS232 hỗ trợ giao thức truyền nào? Khung dữ liệu là gì, gồm những bit gì? Hãy vẽ biểu đồ tín hiệu của khung dữ liệu cho ký tự 'C' (mã ASCII là 43h) với tham số định khung sau: độ dài dữ liệu 7 bit, kiểm tra bit bậc chẵn, 2 bit dừng?",
+    "quickAnswer": "RS-232: cơ khí dùng đầu nối DB-9 / DB-25; điện áp logic `1` = `-3..-25V` (`-12V`), logic `0` = `+3..+25V` (`+12V`); hỗ trợ chủ yếu giao thức **truyền nối tiếp không đồng bộ**. Khung dữ liệu gồm: **1 Start bit (0) + 5–8 bit dữ liệu (LSB trước) + 0/1 bit Parity + 1/1.5/2 Stop bit (1)**. Với ký tự **`'C' = 43h = 100 0011b`** (7 bit), LSB trước `1,1,0,0,0,0,1`, có 3 bit `1` → Parity chẵn **`P = 1`**, 2 Stop bits → khung 11 bit: **`Start(0) | 1 1 0 0 0 0 1 | P(1) | Stop(1) | Stop(1)`**.",
+    "detailedExplanation": [
+      "1. Mô tả chuẩn RS-232:",
+      "   • **Cơ khí:** Đầu nối DB-25 (25 chân) hoặc DB-9 (9 chân — chuẩn cổng COM trên PC), gồm các chân truyền/nhận `TxD, RxD`, dây đất `GND` và các tín hiệu bắt tay (`RTS, CTS, DTR, DSR, DCD, RI`).",
+      "   • **Mức tín hiệu điện (logic âm):** Logic `1` (Mark / Idle / Stop): `-3V` đến `-25V` (PC: `-12V`); Logic `0` (Space / Start): `+3V` đến `+25V` (PC: `+12V`); Vùng `-3V..+3V` là vùng chuyển tiếp không xác định.",
+      "   • **Giao thức truyền:** RS-232 hỗ trợ **giao thức truyền nối tiếp không đồng bộ** (không truyền kèm dây xung nhịp; hai bên thống nhất tốc độ baud và cấu trúc khung dữ liệu).",
+      "2. Khung dữ liệu (Data Frame): Là gói bit đầy đủ bao bọc một ký tự trong truyền không đồng bộ để bên thu đồng bộ và kiểm tra lỗi, gồm 4 thành phần theo thứ tự thời gian:",
+      "   • **Bit bắt đầu (Start bit):** Luôn có 1 bit mức logic `0` (`+12V`).",
+      "   • **Các bit dữ liệu (Data bits):** 5, 6, 7 hoặc 8 bit, truyền theo thứ tự **bit thấp nhất (LSB – D0) trước, bit cao nhất (MSB) sau**.",
+      "   • **Bit kiểm tra chẵn lẻ (Parity bit – tùy chọn):** 0 hoặc 1 bit (None / Odd / Even) để phát hiện lỗi 1 bit.",
+      "   • **Bit dừng (Stop bit):** 1, 1.5 hoặc 2 bit ở mức logic `1` (`-12V`).",
+      "3. Biểu đồ tín hiệu khung truyền RS-232 của ký tự **`'C'`** (`43h`, 7 bit dữ liệu, Parity chẵn, 2 bit dừng):",
+      "   • Mã ASCII `'C'` = `43h` = `0100 0011b` → 7 bit dữ liệu (`D6..D0`) = `100 0011b`.",
+      "   • Sắp xếp truyền LSB trước (`D0 → D6`): **`1, 1, 0, 0, 0, 0, 1`**.",
+      "   • Kiểm tra bậc chẵn (Even Parity): Có `3` bit `1` (lẻ) → **`P = 1`** để tổng số bit `1` là `4` (chẵn).",
+      "   • Toàn bộ khung 11 bit: `Idle(1) → Start(0) → D0(1) → D1(1) → D2(0) → D3(0) → D4(0) → D5(0) → D6(1) → P(1) → Stop1(1) → Stop2(1) → Idle(1)`.",
+      "   • Mức điện áp RS-232: Start (`+12V`), D0–D1 (`-12V`), D2–D5 (`+12V`), D6–P–Stop1–Stop2 (`-12V`)."
+    ],
+    "formulas": [
+      "\\text{'C'} = 43_h = (100\\,0011)_2 \\xrightarrow{\\text{LSB trước}} 1\\,1\\,0\\,0\\,0\\,0\\,1,\\quad P_{\\text{chẵn}} = 1",
+      "N_{\\text{khung}} = 1 + 7 + 1 + 2 = 11\\text{ bit},\\quad \\eta = \\frac{7}{11} \\approx 63.64\\%"
+    ],
+    "diagramId": "rs232_char_C",
+    "image": "",
+    "example": "Mở Mô phỏng UART RS-232 (Preset `'C'` – Câu 9) để chạy từng bit và quan sát sóng điện áp RS-232 thực tế.",
+    "commonMistakes": [
+      "Chỉ vẽ 1 bit dừng thay vì **2 bit dừng** theo yêu cầu đề bài.",
+      "Đếm nhầm số bit `1` hoặc vẽ mức `+12V` cho logic `1`."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Mở Mô phỏng UART RS-232 (Preset 'C')",
+        "route": "#/sim-uart?preset=p2_q9"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 2_VaoRa-3d.pdf",
+        "pages": "Trang 2",
+        "pageNum": 2
+      },
+      {
+        "file": "14_TTNOiTIEP.pdf",
+        "pages": "Slide 15–16",
+        "pageNum": 16
+      },
+      {
+        "file": "p3.pdf",
+        "pages": "Trang 16 (Câu 11)",
+        "pageNum": 16
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P2-10",
+    "part": 2,
+    "number": 10,
+    "points": 3,
+    "level": "must_memorize",
+    "levelLabel": "Bắt buộc phải nhớ",
+    "topic": "Vào/Ra không gian riêng vs Ánh xạ bộ nhớ",
+    "question": "Phân biệt thế nào là vào/ra theo không gian riêng và vào/ra theo không gian địa chỉ bộ nhớ (phân biệt dựa trên các lệnh vào/ra, không gian vào/ra, tín hiệu điều khiển)? Viết ví dụ câu lệnh về vào/ra sử dụng không gian riêng và vào/ra theo không gian địa chỉ bộ nhớ.",
+    "quickAnswer": "**Vào/ra không gian riêng (Isolated I/O):** dùng riêng lệnh `IN`/`OUT`, không gian tách biệt tối đa `64K` cổng (8/16-bit, không chiếm RAM), tín hiệu `/IOR`, `/IOW`. **Vào/ra theo không gian địa chỉ bộ nhớ (Memory-mapped I/O):** dùng mọi lệnh truy cập bộ nhớ (`MOV, ADD, CMP...`), chiếm một phần không gian bộ nhớ 1MB (20-bit, phải khởi tạo thanh ghi đoạn), tín hiệu `/MEMR`, `/MEMW`.",
+    "detailedExplanation": [
+      "1. Bảng phân biệt hai phương pháp địa chỉ hóa Vào/Ra:",
+      "   • **Về các lệnh vào/ra:**",
+      "     – *Không gian riêng (Isolated I/O):* Chỉ dùng 2 lệnh chuyên biệt `IN` và `OUT`, dữ liệu bắt buộc qua `AL` hoặc `AX`.",
+      "     – *Không gian địa chỉ bộ nhớ (Memory-mapped I/O):* Dùng toàn bộ tập lệnh truy cập bộ nhớ (`MOV, AND, OR, TEST, ADD...`) với bất kỳ thanh ghi đa năng nào.",
+      "   • **Về không gian địa chỉ vào/ra:**",
+      "     – *Không gian riêng:* Tách biệt hoàn toàn với bộ nhớ RAM/ROM, địa chỉ 8-bit (256 cổng) hoặc 16-bit qua `DX` (`65,536` cổng); không làm giảm dung lượng bộ nhớ hệ thống; mạch giải mã địa chỉ ngắn (8–16 bit) đơn giản hơn.",
+      "     – *Không gian địa chỉ bộ nhớ:* Chiếm một phần không gian địa chỉ 20-bit (`1 MB`) của bộ nhớ; mạch giải mã cổng phải giải mã đầy đủ 20 bit; khi lập trình bắt buộc phải khởi tạo thanh ghi đoạn (`DS`/`ES`).",
+      "   • **Về tín hiệu điều khiển:**",
+      "     – *Không gian riêng:* Kích hoạt **`/IOR`** (đọc cổng) và **`/IOW`** (ghi cổng).",
+      "     – *Không gian địa chỉ bộ nhớ:* Kích hoạt **`/MEMR`** (đọc bộ nhớ) và **`/MEMW`** (ghi bộ nhớ).",
+      "2. Ví dụ câu lệnh Assembly:",
+      "   • *Vào/ra sử dụng không gian riêng:* `IN AL, 60h` (đọc cổng 60h); hoặc `MOV DX, 0378h / OUT DX, AL` (ghi ra cổng LPT 378h).",
+      "   • *Vào/ra theo không gian địa chỉ bộ nhớ (giả sử cổng ánh xạ tại `35000h`):* `MOV AX, 3000h / MOV DS, AX / MOV AL, [5000h]` (đọc cổng) và `MOV [5000h], AL` (ghi cổng)."
+    ],
+    "formulas": [],
+    "diagramId": "",
+    "image": "",
+    "example": "Trong thực tế máy tính IBM PC: các chip 8255A (`60h–63h`), 8253 (`40h–43h`), 8259A (`20h–21h`), UART 8250 (`3F8h–3FFh`) dùng **không gian riêng**; còn **Video RAM (`B8000h`)** hoạt động như thiết bị ánh xạ vào không gian bộ nhớ.",
+    "commonMistakes": [
+      "Quên nêu đầy đủ cả 3 tiêu chí so sánh mà đề bài chỉ rõ: (1) lệnh, (2) không gian, (3) tín hiệu điều khiển."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Xem Lý thuyết Chuyên đề 6 (Vào/Ra)",
+        "route": "#/theory?topic=T6"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 2_VaoRa-3d.pdf",
+        "pages": "Trang 2",
+        "pageNum": 2
+      },
+      {
+        "file": "p3.pdf",
+        "pages": "Trang 3–4 (Câu 1)",
+        "pageNum": 3
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P2-11",
+    "part": 2,
+    "number": 11,
+    "points": 3,
+    "level": "must_memorize",
+    "levelLabel": "Bắt buộc phải nhớ",
+    "topic": "Card Video & Byte thuộc tính",
+    "question": "Thế nào là chế độ đồ hoạ và chế độ văn bản trên màn hình? Trong chế độ văn bản, mỗi ký tự trên màn hình tương ứng mấy byte trong bộ nhớ hiển thị (Video RAM)? Byte thuộc tính trong Video RAM có ý nghĩa gì? Xác định byte thuộc tính của một ký tự hiện trên màn hình có màu trắng trên nền đỏ?",
+    "quickAnswer": "**Chế độ văn bản (Text)** điều khiển theo từng ô ký tự (tạo sẵn mẫu trong ROM ký tự, VD `80×25` = 2000 ký tự). **Chế độ đồ họa (Graphics)** điều khiển trực tiếp đến từng điểm ảnh (pixel). Ở chế độ văn bản, mỗi ký tự chiếm **2 byte** trong Video RAM (byte chẵn = mã ASCII, byte lẻ = **byte thuộc tính** quy định màu chữ, màu nền, độ sáng và nhấp nháy). Chữ trắng trên nền đỏ: nền đỏ (`100b = 4h`), chữ trắng thường (`0111b = 7h`) → **`47h`** (nếu trắng sáng `1111b = Fh` là **`4Fh`**).",
+    "detailedExplanation": [
+      "1. Chế độ văn bản và chế độ đồ họa:",
+      "   • **Chế độ văn bản (Text Mode):** Đối tượng điều khiển của card màn hình là từng **ký tự** (một ma trận điểm sáng cố định như `8×8`, `8×14`, `9×16` lưu sẵn trong ROM phát ký tự). Màn hình chia lưới cột × hàng (VD `40×25 = 1000` hoặc `80×25 = 2000` ký tự) → tốn rất ít Video RAM (`4 KB` cho 1 trang `80×25`), tốc độ nhanh, dùng phổ biến trên DOS.",
+      "   • **Chế độ đồ họa (Graphics Mode):** Card màn hình điều khiển độc lập từng **điểm ảnh (pixel)** (VD `320×200`, `640×480`, `800×600` = `480,000` điểm ảnh), cho phép vẽ đường, hình khối, ảnh màu sắc nét nhưng đòi hỏi Video RAM và băng thông lớn hơn nhiều.",
+      "2. Dung lượng mỗi ký tự ở chế độ văn bản: Mỗi ký tự chiếm **2 byte liên tiếp** trong Video RAM (bắt đầu từ `B8000h` với màn hình màu hoặc `B0000h` với đơn sắc): byte địa chỉ chẵn lưu **mã ASCII**, byte địa chỉ lẻ lưu **byte thuộc tính**.",
+      "3. Ý nghĩa của Byte thuộc tính (8 bit `D7..D0`): Quy định màu sắc, độ sáng và hiệu ứng nhấp nháy của ký tự:",
+      "   • `D7` (BL): Chế độ nhấp nháy (`0` = không nhấp nháy, `1` = nhấp nháy).",
+      "   • `D6 D5 D4` (R G B nền): 3 bit chọn 8 màu nền (`000`=Đen, `001`=Xanh dương, `010`=Xanh lục, `100`=Đỏ, `110`=Nâu/Vàng tối, `111`=Trắng/Xám sáng).",
+      "   • `D3` (I – Intensity): Độ sáng màu chữ (`0` = thường, `1` = sáng chói).",
+      "   • `D2 D1 D0` (R G B chữ): 3 bit chọn màu chữ.",
+      "4. Xác định byte thuộc tính cho **chữ màu trắng trên nền đỏ** (không nhấp nháy `D7 = 0`):",
+      "   • Nền đỏ: `R=1, G=0, B=0` → `D6 D5 D4 = 100` → nibble cao `0100b = 4h`.",
+      "   • Chữ trắng thường: `I=0, R=1, G=1, B=1` → `D3..D0 = 0111b = 7h` → Byte thuộc tính = **`47h`** (khớp đề cương Phần 3 Câu 8: 'chữ trắng trên nền đỏ (47h)'). *(Nếu chọn trắng sáng `I=1` thì là `0100 1111b = 4Fh`)*."
+    ],
+    "formulas": [
+      "\\text{Byte thuộc tính} = [\\text{BL}\\;\\text{R}_n\\;\\text{G}_n\\;\\text{B}_n\\;\\mid\\;\\text{I}\\;\\text{R}_c\\;\\text{G}_c\\;\\text{B}_c]_2",
+      "\\text{Chữ trắng nền đỏ} = (0\\,100\\;0\\,111)_2 = 47_h \\quad (\\text{trắng sáng: } 4\\text{F}_h)"
+    ],
+    "diagramId": "video_attr_byte",
+    "image": "",
+    "example": "Bảng màu hay gặp trong đề cương: `47h` = chữ trắng nền đỏ (P3-08); `4Eh` = chữ vàng sáng nền đỏ (P3-05); `E4h` = chữ đỏ nền vàng sáng/nhấp nháy nền nâu (P3-04).",
+    "commonMistakes": [
+      "Đảo ngược nibble cao và nibble thấp (viết `74h` thay vì `47h`: nhớ **4 bit cao = Nền**, **4 bit thấp = Chữ**!)."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Mở Công cụ Byte thuộc tính & Video RAM",
+        "route": "#/tools?tool=vram"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 2_VaoRa-3d.pdf",
+        "pages": "Trang 2",
+        "pageNum": 2
+      },
+      {
+        "file": "13 video - Time.pdf",
+        "pages": "Slide 15–17, 35",
+        "pageNum": 15
+      },
+      {
+        "file": "p4.pdf",
+        "pages": "Trang 3–4 (Câu 1)",
+        "pageNum": 3
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P2-12",
+    "part": 2,
+    "number": 12,
+    "points": 3,
+    "level": "practice",
+    "levelLabel": "Cần luyện tập",
+    "topic": "Video RAM, Bus AGP & Lập trình vẽ đường ngang",
+    "question": "Nêu mối quan hệ giữa độ phân giải màn hình, số bits mã hoá màu và dung lượng của bộ nhớ Video RAM? Chuẩn bus AGP sử dụng để làm gì? Tính thông lượng (hay dải thông) của bus AGP 1x nếu biết độ rộng bus là 32 bit, tần số bus là 66MHz? Lập trình màn hình để vẽ được 1 đường ngang trên màn hình từ vị trí cột 10, hàng 20 (10,20) đến vị trí cột 30, hàng 20 (30,20).",
+    "quickAnswer": "Dung lượng Video RAM tối thiểu = `(Số điểm ảnh ngang × Số điểm ảnh dọc × Số bit màu) / 8` (byte) — độ phân giải và số bit màu càng cao thì Video RAM càng lớn. **Bus AGP** (Accelerated Graphics Port) là cổng chuyên dụng tốc độ cao nối trực tiếp Card đồ họa với Chipset (Cầu Bắc)/RAM nhằm tăng tốc đồ họa 3D, khắc phục nút cổ chai của PCI (133 MB/s). Thông lượng **AGP 1x** (32 bit = 4 byte, 66 MHz): `4 byte × 66 MHz = 264 MB/s` (theo chuẩn 66.66 MHz là `266 MB/s`). Lập trình vẽ đường ngang: đặt mode `13h`, lặp `CX` từ `10` đến `30`, giữ `DX = 20`, gọi `INT 10h/AH=0Ch`.",
+    "detailedExplanation": [
+      "1. Mối quan hệ giữa độ phân giải, số bit màu và dung lượng Video RAM:",
+      "   • Nếu mỗi điểm ảnh mã hóa bằng `n` bit màu thì hiển thị tối đa `2^n` màu.",
+      "   • Dung lượng tối thiểu cho 1 khung hình: `VRAM (byte) = (Rộng × Cao × n) / 8`.",
+      "   • Do đó, **độ phân giải càng lớn và số bit mã hóa màu càng lớn thì đòi hỏi dung lượng Video RAM càng lớn**. (VD: `640×480`, 8-bit màu cần `307,200 B ≈ 300 KB`; `1024×768`, 24-bit màu cần `2,359,296 B ≈ 2.25 MB`).",
+      "2. Mục đích của chuẩn Bus AGP (Accelerated Graphics Port): Là giao diện chuyên biệt chỉ dành cho **thẻ điều hợp hiển thị (Card màn hình)** nối trực tiếp với Chipset (Cầu Bắc) và bộ nhớ chính, giúp tăng mạnh băng thông truyền dữ liệu ảnh 3D/ảnh động, khắc phục hiện tượng thắt cổ chai khi dùng chung Bus PCI (chỉ 33 MHz, 133 MB/s).",
+      "3. Tính thông lượng (dải thông) Bus AGP 1x (32 bit, 66 MHz):",
+      "   • Độ rộng bus dữ liệu: `32 bit = 4 byte`. Ở chế độ AGP 1x, mỗi chu kỳ đồng hồ truyền `1` lần (`4 byte/chu kỳ`).",
+      "   • Dải thông = `4 byte × 66 × 10^6 Hz = 264,000,000 byte/s ≈ 264 MB/s` (trong tài liệu bài giảng dùng xung chuẩn `66.66 MHz` nên ghi là **`266 MB/s`**).",
+      "4. Lập trình hợp ngữ `.COM` vẽ đường ngang từ `(10, 20)` đến `(30, 20)` (cột `CX = 10..30`, hàng `DX = 20`):",
+      "   • Thiết lập chế độ đồ họa `13h` (`INT 10h / AH=00h, AL=13h`).",
+      "   • Khởi tạo `CX = 10`, `DX = 20`. Trong vòng lặp gọi `INT 10h / AH=0Ch` (`AL = 0Fh` màu trắng, `BH = 0`), tăng `CX` đến khi `CX > 30` thì dừng."
+    ],
+    "formulas": [
+      "\\text{VRAM (byte)} = \\frac{W \\times H \\times n_{\\text{bit màu}}}{8}",
+      "\\text{BW}_{\\text{AGP 1x}} = \\frac{32}{8}\\text{ B} \\times 66\\text{ MHz} = 264\\text{ MB/s } (\\approx 266\\text{ MB/s ở } 66.66\\text{ MHz})"
+    ],
+    "diagramId": "",
+    "image": "",
+    "example": "; Chương trình .COM vẽ đoạn ngang từ (10,20) đến (30,20)\nCODE SEGMENT\nASSUME CS:CODE, DS:CODE\nORG 100h\nBEGIN:\n    MOV AX, 0013h   ; Chế độ đồ họa 13h (320x200, 256 màu)\n    INT 10h\n    MOV CX, 10      ; Tọa độ cột bắt đầu X = 10\n    MOV DX, 20      ; Tọa độ hàng Y = 20\n    MOV BH, 00h     ; Trang 0\n    MOV AL, 0Fh     ; Màu trắng\nLAP:\n    MOV AH, 0Ch     ; Hàm vẽ 1 điểm ảnh\n    INT 10h\n    INC CX          ; Tăng cột sang phải\n    CMP CX, 30      ; Đã vẽ tới cột 30 chưa?\n    JLE LAP         ; Tiếp tục khi CX <= 30\n    MOV AH, 00h     ; Chờ phím trước khi thoát (tùy chọn)\n    INT 16h\n    MOV AH, 4Ch     ; Kết thúc về DOS\n    INT 21h\nCODE ENDS\nEND BEGIN",
+    "commonMistakes": [
+      "Quên đổi `32 bit = 4 byte` khi tính dải thông theo đơn vị `MB/s`.",
+      "Nhầm `CX` và `DX` trong `INT 10h/AH=0Ch`: luôn nhớ **`CX` = cột (X)**, **`DX` = hàng (Y)**!",
+      "Dùng `JNE` so sánh với `30` (bị thiếu đúng điểm `(30, 20)` — phải dùng `JLE` với 30 hoặc `JNE` với 31!)."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Mở Công cụ Dải thông Bus / AGP",
+        "route": "#/tools?tool=bus"
+      },
+      {
+        "label": "Xem Bài vẽ hình chữ nhật (Phần 3 – Câu 1)",
+        "route": "#/outline?id=P3-01"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 2_VaoRa-3d.pdf",
+        "pages": "Trang 2",
+        "pageNum": 2
+      },
+      {
+        "file": "13 video - Time.pdf",
+        "pages": "Slide 85–88, 105",
+        "pageNum": 88
+      },
+      {
+        "file": "p4.pdf",
+        "pages": "Trang 4–5 (Câu 2)",
+        "pageNum": 4
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P2-13",
+    "part": 2,
+    "number": 13,
+    "points": 3,
+    "level": "understand",
+    "levelLabel": "Cần hiểu bản chất",
+    "topic": "Dải thông Bus & Tiêu chí phát triển Bus",
+    "question": "Dải thông của bus là gì? Đơn vị đo dải thông? Công thức tính dải thông? Yếu tố nào ảnh hưởng đến dải thông của bus? So sánh dải thông của một bus song song 8 bit và một bus nối tiếp có cùng tần số truyền? Tiêu chí phát triển của các hệ Bus trên máy tính là gì?",
+    "quickAnswer": "**Dải thông (Bandwidth/Throughput)** là tốc độ tối đa mà bus có thể truyền dữ liệu từ thiết bị chủ tới thiết bị tớ; đơn vị **`MB/s`** (hoặc `GB/s`, `Mbps`). Công thức: `BW = (Độ rộng bus (byte) × Tần số truyền) / Số chu kỳ cho 1 lần truyền`. 3 yếu tố ảnh hưởng: **Tần số truyền**, **Độ rộng bus dữ liệu** và **Giao thức bus** (chuyển đơn hay chuyển khối/DDR). Với cùng tần số và cùng giao thức, **bus song song 8-bit có dải thông lớn gấp 8 lần bus nối tiếp 1-bit**. Tiêu chí phát triển Bus: tăng dải thông, tăng khả năng tự động cấu hình (Plug and Play), hỗ trợ chia sẻ ngắt/làm chủ bus và tương thích ngược.",
+    "detailedExplanation": [
+      "1. Định nghĩa & Đơn vị: **Dải thông của bus** (Bus Bandwidth / Năng suất truyền) là lượng dữ liệu tối đa mà bus truyền được trong một đơn vị thời gian giữa thiết bị chủ và thiết bị tớ. Đơn vị đo thường dùng: **`Byte/s`, `MB/s`, `GB/s`** (hoặc `bit/s`, `Mbps`, `Gbps`).",
+      "2. Công thức tính dải thông:",
+      "   • Tổng quát: `Dải thông = (Độ rộng bus dữ liệu [byte] × Số lần truyền trong 1 chu kỳ) × Tần số bus` (hoặc chia cho số chu kỳ đồng hồ `k` cần cho 1 lần truyền: `BW = (W_byte / k) × f`).",
+      "   • VD theo slide `8_Bus_MT - Time.pdf`: Bus PCI 32-bit (4 byte), `f = 33 MHz`, chuyển đơn mất 2T → `BW = 4B × 33 MHz / 2 = 66 MB/s`; chuyển khối burst 2-1-1-1 (4×4B trong 5T) → `BW = 16B × 33 / 5 ≈ 106 MB/s` (đỉnh 1T/lần là `133 MB/s`).",
+      "3. 3 yếu tố ảnh hưởng đến dải thông của Bus:",
+      "   • **Tần số làm việc của Bus (`f`):** Tần số càng cao, dải thông càng lớn.",
+      "   • **Độ rộng Bus dữ liệu (`W`):** Số đường dữ liệu càng lớn (8 → 16 → 32 → 64 bit), mỗi lần truyền được nhiều byte hơn.",
+      "   • **Giao thức truyền của Bus:** Chuyển đơn vs chuyển khối (Burst), dồn kênh địa chỉ/dữ liệu hay tách riêng, truyền 1 hay nhiều lần trong 1 xung nhịp (DDR/AGP 2x, 4x, 8x).",
+      "4. So sánh dải thông bus song song 8-bit và bus nối tiếp (1-bit) có **cùng tần số truyền `f`** (và cùng giao thức):",
+      "   • Bus song song 8-bit truyền `8 bit` mỗi chu kỳ → `BW_song_song = 8 × f` (bps).",
+      "   • Bus nối tiếp 1-bit truyền `1 bit` mỗi chu kỳ → `BW_nối_tiếp = 1 × f` (bps).",
+      "   • Kết luận: Ở **cùng tần số truyền**, dải thông bus song song 8-bit **gấp 8 lần** bus nối tiếp. *(Ghi chú thực tế: ở tần số rất cao, bus song song bị nhiễu xuyên âm và lệch pha giữa các dây nên các bus hiện đại như PCIe, SATA, USB chuyển sang nối tiếp tốc độ siêu cao và ghép nhiều lane)*.",
+      "5. Tiêu chí phát triển của các hệ Bus máy tính (ISA → MCA/EISA → VL-Bus → PCI → AGP → PCIe):",
+      "   • **Tăng liên tục dải thông** đáp ứng tốc độ CPU, đồ họa 3D và lưu trữ.",
+      "   • **Tự động cấu hình (Plug and Play – PnP)**, giảm xung đột phần cứng.",
+      "   • **Hỗ trợ làm chủ bus (Bus Mastering)** và **chia sẻ ngắt mức (Level-triggered IRQ)**.",
+      "   • **Giảm độ phức tạp dây dẫn/chống nhiễu** (chuyển sang nối tiếp vi sai đa làn như PCIe) và duy trì tính tương thích qua cầu nối."
+    ],
+    "formulas": [
+      "\\text{BW} = \\frac{W_{\\text{byte}} \\times f_{\\text{bus}}}{k_{\\text{chu kỳ/lần}}}, \\quad \\frac{\\text{BW}_{\\text{song song 8-bit}}}{\\text{BW}_{\\text{nối tiếp 1-bit}}} = 8"
+    ],
+    "diagramId": "",
+    "image": "",
+    "example": "Bảng so sánh trong `8_Bus_MT - Time.pdf` (slide 42): ISA (16-bit, 8MHz → 8 MB/s), EISA (32-bit, 8.3MHz → 16 MB/s), PCI (32-bit, 33MHz → 66–133 MB/s), PCIe 1.1 (250 MB/s/hướng/lane).",
+    "commonMistakes": [
+      "Quên yếu tố thứ 3 ảnh hưởng dải thông là **Giao thức bus** (nhiều bạn chỉ nhớ tần số và độ rộng)."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Mở Công cụ tính Dải thông Bus",
+        "route": "#/tools?tool=bus"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 2_VaoRa-3d.pdf",
+        "pages": "Trang 2",
+        "pageNum": 2
+      },
+      {
+        "file": "8_Bus_MT - Time.pdf",
+        "pages": "Slide 8–10, 40–42",
+        "pageNum": 8
+      },
+      {
+        "file": "p4.pdf",
+        "pages": "Trang 11 (Câu 9)",
+        "pageNum": 11
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P2-14",
+    "part": 2,
+    "number": 14,
+    "points": 3,
+    "level": "must_memorize",
+    "levelLabel": "Bắt buộc phải nhớ",
+    "topic": "Giao diện USB",
+    "question": "Trình bày về giao diện USB: chức năng, kiểu truyền dữ liệu (nối tiếp, song song), tốc độ truyền, tổ chức ghép nối (tô-pô) chủ-tớ? Hãy cho biết số lượng thiết bị USB nối với chủ USB? Cáp truyền USB: cấu tạo, độ dài, kỹ thuật chống nhiễu đường truyền?",
+    "quickAnswer": "**USB** (Universal Serial Bus) là chuẩn ghép nối ngoại vi đa năng dùng kiểu **truyền nối tiếp**, hỗ trợ cắm nóng (Hot Plug & Play) và cấp nguồn `+5V / 0.5A`. Tốc độ: USB 1.0/1.1 (**1.5 Mbps** thấp, **12 Mbps** cao), USB 2.0 (**480 Mbps**), USB 3.0 (**5 Gbps**). Tô-pô: **hình sao nối tiếp dạng cây (Tiered Star)** tối đa 5 tầng Hub, kiến trúc **chủ–tớ** (1 Host duy nhất, thiết bị không tự giao tiếp trực tiếp), kết nối tối đa **127 thiết bị** (địa chỉ 7 bit `1..127`). Cáp USB gồm **4 dây** (`Vbus +5V`, `GND`, và cặp dây xoắn `D+`, `D-`), dài tối đa **5 m** (qua Hub lên tới 30 m), chống nhiễu bằng **cặp dây xoắn + vỏ bọc kim + kỹ thuật truyền vi sai**.",
+    "detailedExplanation": [
+      "1. Chức năng & Kiểu truyền dữ liệu: Giao diện chuẩn hóa kết nối đa dạng thiết bị ngoại vi (chuột, bàn phím, máy in, ổ lưu trữ, camera, âm thanh...) với máy tính; hỗ trợ **Plug and Play**, **cắm nóng (Hot-swap)** và cấp nguồn DC `+5V` (0.5A). USB sử dụng kiểu **truyền dữ liệu nối tiếp (Serial)**.",
+      "2. Tốc độ truyền của USB:",
+      "   • **USB 1.0 / 1.1:** Chế độ tốc độ thấp (Low-Speed) **`1.5 Mbps`** (bàn phím, chuột) và chế độ tốc độ cao (Full-Speed) **`12 Mbps`** (âm thanh, camera, ổ đĩa).",
+      "   • **USB 2.0:** Tốc độ cao (High-Speed) lên tới **`480 Mbps`**.",
+      "   • *(Kiến thức bổ sung: USB 3.0 đạt `5 Gbps`)*.",
+      "3. Tổ chức ghép nối (Tô-pô) Chủ–Tớ & Số lượng thiết bị:",
+      "   • **Tô-pô:** Dạng **hình sao nối tiếp hình cây (Tiered Star)** có tối đa **5 tầng** Hub tính từ Root Hub trên máy chủ.",
+      "   • **Nguyên tắc Chủ–Tớ (Master–Slave):** Toàn mạng USB chỉ có **1 Chủ USB (Host Controller)** duy nhất điều phối mọi giao dịch; các thiết bị tớ (Function) chỉ truyền/nhận khi Chủ hỏi/cho phép, không tự truyền trực tiếp với nhau.",
+      "   • **Số lượng thiết bị tối đa:** **`127` thiết bị** trên một bộ điều khiển chủ USB (vì địa chỉ thiết bị USB dài 7 bit: `2^7 = 128` giá trị, địa chỉ `0` dùng mặc định khi mới cắm thiết bị chưa cấu hình, còn `1..127` cấp cho 127 thiết bị).",
+      "4. Cáp truyền USB: cấu tạo, độ dài và kỹ thuật chống nhiễu:",
+      "   • **Cấu tạo (4 dây):** 2 dây cấp nguồn (`Vbus = +5V` và `GND`) + 2 dây truyền tín hiệu dữ liệu (`D+` và `D-`).",
+      "   • **Độ dài:** Một đoạn cáp rời dài tối đa **`5 m`** (với tốc độ cao 12 Mbps; 3 m cho cáp không bọc kim tốc độ thấp); khi nối tiếp qua các Hub có thể kéo dài tổng cộng tới **`30 m`**.",
+      "   • **Kỹ thuật chống nhiễu:** (1) Xoắn đôi 2 dây tín hiệu `D+` và `D-` với nhau để nhiễu ngoài tác động như nhau lên cả 2 dây; (2) Sử dụng **bộ khuếch đại vi sai (truyền vi sai)** lấy hiệu `U_ra = (U+ + U_nhiễu) - (U- + U_nhiễu) = U+ - U-` giúp triệt tiêu hoàn toàn nhiễu đồng pha; (3) Bọc lớp vỏ kim chống nhiễu (đối với cáp tốc độ cao)."
+    ],
+    "formulas": [
+      "N_{\\text{USB max}} = 2^7 - 1 = 127 \\text{ thiết bị}",
+      "\\Delta U = (U_+ + U_{\\text{nhiễu}}) - (U_- + U_{\\text{nhiễu}}) = U_+ - U_-"
+    ],
+    "diagramId": "usb_differential",
+    "image": "assets/images/extracted/usb_p25_0.jpg",
+    "example": "Trong ảnh trích từ bài giảng `14_USB s2 - Time.pdf` (slide 25): Chân 1 (`+5V Vbus`), Chân 2 (`D-`), Chân 3 (`D+`), Chân 4 (`GND`).",
+    "commonMistakes": [
+      "Ghi nhầm 128 thiết bị (đúng là **`127`** thiết bị vì địa chỉ 0 dành cho thiết bị chưa gán địa chỉ!).",
+      "Quên công thức chứng minh triệt tiêu nhiễu của kỹ thuật truyền vi sai."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Xem Lý thuyết Chuyên đề 9 (RS-232 & USB)",
+        "route": "#/theory?topic=T9"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 2_VaoRa-3d.pdf",
+        "pages": "Trang 2",
+        "pageNum": 2
+      },
+      {
+        "file": "14_USB s2 - Time.pdf",
+        "pages": "Slide 5–12, 22–25, 40",
+        "pageNum": 23
+      },
+      {
+        "file": "p3.pdf",
+        "pages": "Trang 15–16 (Câu 11)",
+        "pageNum": 15
+      },
+      {
+        "file": "p4.pdf",
+        "pages": "Trang 7–8, 13 (Câu 5, 11)",
+        "pageNum": 7
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P2-15",
+    "part": 2,
+    "number": 15,
+    "points": 3,
+    "level": "must_memorize",
+    "levelLabel": "Bắt buộc phải nhớ",
+    "topic": "Cơ chế Ngắt & Cờ IF",
+    "question": "Phương pháp phục vụ ngoại vi bằng ngắt có ưu điểm gì so với phương pháp phục vụ ngoại vi bằng phương pháp hỏi vòng? Qui trình thực hiện của bộ vi xử lý khi có một ngắt được kích hoạt? Ý nghĩa của bit cờ ngắt IF (Interrupt Flag) đối với ngắt cứng? Lệnh phần mềm để che (cấm) và không che (cho phép) ngắt?",
+    "quickAnswer": "Ngắt đáp ứng **tức thời** yêu cầu ngoại vi và không lãng phí thời gian CPU ngồi hỏi vòng liên tục. Quy trình CPU khi có ngắt: (1) Hoàn thành lệnh hiện tại → (2) Cất `FLAGS, CS, IP` vào Stack → (3) Xóa `IF=0, TF=0` → (4) Xác định số hiệu ngắt `n`, nhân `4` tra bảng IVT lấy `IP, CS` → (5) Chạy ISR → (6) Gặp `IRET` khôi phục `IP, CS, FLAGS` về chương trình chính. Cờ **`IF`**: `IF=1` cho phép nhận ngắt cứng che được (`INTR`), `IF=0` cấm/che `INTR` (không ảnh hưởng `NMI` và ngắt mềm). Lệnh che (cấm): **`CLI`**; lệnh cho phép: **`STI`**.",
+    "detailedExplanation": [
+      "1. Ưu điểm của phương pháp ngắt so với hỏi vòng:",
+      "   • **Đáp ứng tức thời:** Ngoại vi chủ động báo cho CPU qua tín hiệu `IRQ`, CPU xử lý ngay thay vì đợi đến lượt quét.",
+      "   • **Tận dụng tối đa hiệu năng CPU:** Khi ngoại vi chưa có dữ liệu, CPU vẫn thực hiện các chương trình khác mà không tốn chu kỳ kiểm tra liên tục trạng thái cổng.",
+      "   • Dễ dàng phân cấp mức ưu tiên phục vụ cho các thiết bị quan trọng (qua PIC 8259A).",
+      "2. Quy trình thực hiện của CPU 8086 khi có một ngắt được kích hoạt:",
+      "   • Bước 1: Hoàn tất lệnh đang thực thi dở dang.",
+      "   • Bước 2: Nếu là ngắt cứng qua `INTR` (và `IF=1`), CPU phát chuỗi tín hiệu trả lời `/INTA` để PIC 8259A gửi số hiệu ngắt `n` lên Bus dữ liệu (với ngắt mềm `INT n`, `n` có sẵn trong lệnh).",
+      "   • Bước 3: Tự động cất lần lượt `FLAGS`, `CS`, `IP` vào ngăn xếp (`SP` giảm 6).",
+      "   • Bước 4: Xóa cờ `IF = 0` (tạm cấm ngắt cứng lồng nhau) và `TF = 0`.",
+      "   • Bước 5: Tính địa chỉ `4 × n` trong bảng vector ngắt (`0000:0000h–0000:03FFh`), nạp 2 byte đầu vào `IP` và 2 byte sau vào `CS`.",
+      "   • Bước 6: Thực thi chương trình con phục vụ ngắt (ISR) tại `CS:IP`.",
+      "   • Bước 7: Cuối ISR gặp lệnh **`IRET`**, CPU khôi phục `IP`, `CS`, `FLAGS` từ ngăn xếp và tiếp tục chương trình ban đầu.",
+      "3. Ý nghĩa cờ ngắt **`IF` (Interrupt-Enable Flag – bit 9 của `FLAGS`)** đối với ngắt cứng:",
+      "   • `IF = 1`: Cho phép CPU chấp nhận các yêu cầu **ngắt cứng che được** đưa vào chân **`INTR`**.",
+      "   • `IF = 0`: Cấm (che) mọi ngắt cứng qua chân `INTR`. *(Lưu ý: `IF` KHÔNG che được ngắt không che `NMI` và không che được ngắt mềm `INT n`)*.",
+      "4. Lệnh phần mềm điều khiển cờ `IF`:",
+      "   • Che (cấm) ngắt: **`CLI`** (Clear Interrupt Flag → đặt `IF = 0`).",
+      "   • Không che (cho phép) ngắt: **`STI`** (Set Interrupt Flag → đặt `IF = 1`)."
+    ],
+    "formulas": [
+      "\\text{CLI} \\Rightarrow \\text{IF} = 0 \\text{ (cấm INTR)} \\quad | \\quad \\text{STI} \\Rightarrow \\text{IF} = 1 \\text{ (cho phép INTR)}"
+    ],
+    "diagramId": "stack_lifo",
+    "image": "",
+    "example": "Khi cài đặt vector ngắt mới vào IVT (như Phần 3 Câu 17, 18), bắt buộc dùng `CLI` trước khi sửa 4 byte `IP`/`CS` và dùng `STI` ngay sau khi sửa xong để tránh ngắt xảy ra lúc vector mới ghi được một nửa!",
+    "commonMistakes": [
+      "Cho rằng `CLI` cấm được cả `NMI` và `INT 21h` (sai! `CLI` chỉ che ngắt cứng qua chân `INTR`).",
+      "Viết ngược `STI` là dừng ngắt (Stop) — đúng là **`STI` = Set Interrupt (cho phép)**, **`CLI` = Clear Interrupt (cấm)**!"
+    ],
+    "relatedLinks": [
+      {
+        "label": "Xem Lý thuyết Chuyên đề 7 (Ngắt & 8259A)",
+        "route": "#/theory?topic=T7"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 2_VaoRa-3d.pdf",
+        "pages": "Trang 2",
+        "pageNum": 2
+      },
+      {
+        "file": "11.ngat8259 - Time.pdf",
+        "pages": "Phần hoạt động ngắt",
+        "pageNum": 1
+      },
+      {
+        "file": "p3.pdf",
+        "pages": "Trang 7–8 (Câu 5)",
+        "pageNum": 7
+      },
+      {
+        "file": "p4.pdf",
+        "pages": "Trang 10 (Câu 8)",
+        "pageNum": 10
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P2-16",
+    "part": 2,
+    "number": 16,
+    "points": 3,
+    "level": "must_memorize",
+    "levelLabel": "Bắt buộc phải nhớ",
+    "topic": "Chipset & Cầu nối (Bridge)",
+    "question": "Thiết bị được gọi là 'Cầu nối – bridge' trên các máy tính hiện nay dùng để thực hiện chức năng gì? Có mấy loại cầu và mỗi loại dùng để kết nối giữa bộ phận nào với nhau? Thiết bị nào thực hiện phân chia tần số từ bus PCI sang Bus ISA?",
+    "quickAnswer": "**Cầu nối (Bridge)** trong Chipset dùng để kết nối, chuyển đổi giao thức và **đồng bộ/phân chia tần số** giữa các hệ Bus chạy ở tốc độ khác nhau (CPU, RAM, đồ họa, ngoại vi). Cấu trúc chipset truyền thống gồm **2 loại cầu**: **Cầu Bắc (North Bridge / GMCH)** kết nối CPU ↔ RAM ↔ AGP/PCIe x16 ↔ Cầu Nam; và **Cầu Nam (South Bridge / ICH)** kết nối Cầu Bắc với các ngoại vi tốc độ chậm hơn (PCI, ISA, IDE/SATA, USB, Audio, BIOS, Super I/O). Thiết bị phân chia tần số từ bus PCI (33 MHz) sang bus ISA (8 MHz) là **Cầu Nam (South Bridge / Cầu nối PCI–ISA Bridge)**.",
+    "detailedExplanation": [
+      "1. Chức năng của Cầu nối (Bridge): Là thành phần cốt lõi trong bộ vi mạch tổng hợp (Chipset) trên mainboard, thực hiện chức năng kết nối, đệm/chuyển đổi giao thức và **phân chia tần số làm việc** giữa các bus tốc độ cao (CPU, bộ nhớ, đồ họa) với các bus ngoại vi tốc độ chậm hơn, giúp từng khối hoạt động ở tốc độ tối ưu của mình.",
+      "2. Hai loại cầu nối trong kiến trúc Chipset kinh điển:",
+      "   • **Cầu Bắc (North Bridge — còn gọi là MCH / GMCH):** Đảm nhiệm các kết nối tốc độ cao, nối giữa **CPU ↔ Bộ nhớ RAM ↔ Cổng đồ họa AGP / PCI Express x16** và liên kết xuống Cầu Nam. *(Ghi chú từ bài giảng `4_Chipset` slide 24: trên các CPU hiện đại như Core i7, bộ điều khiển RAM được tích hợp thẳng vào CPU gọi là IMC)*.",
+      "   • **Cầu Nam (South Bridge — còn gọi là ICH / I/O Controller Hub):** Liên kết với Cầu Bắc và điều khiển truyền dữ liệu tới toàn bộ các thiết bị vào/ra tốc độ trung bình & chậm: **Bus PCI, Bus ISA (qua cầu PCI–ISA), ổ đĩa IDE/ATA/SATA, USB, Audio, LAN, ROM BIOS/FWH, Super I/O (COM, LPT, bàn phím, chuột)**.",
+      "3. Thiết bị thực hiện phân chia tần số từ Bus PCI (33 MHz) sang Bus ISA (8 MHz): Chính là **Cầu Nam (South Bridge)**, cụ thể là khối **Cầu nối PCI–ISA (PCI-to-ISA Bridge)** (VD: Intel PIIX4E / ICH tích hợp trong Cầu Nam)."
+    ],
+    "formulas": [],
+    "diagramId": "chipset_bridges",
+    "image": "",
+    "example": "Trong `4_Chipset - Time.pdf` slide 8 (Intel 810): GMCH 82810 đóng vai trò Cầu Bắc (CPU 66/100MHz, RAM, Đồ họa), còn ICH 82801AA/AB đóng vai trò Cầu Nam (PCI, IDE ATA/66, USB, Super I/O).",
+    "commonMistakes": [
+      "Nhầm Cầu Bắc nối trực tiếp với USB/ổ đĩa cứng/ISA (tất cả ngoại vi chậm này đều đi qua **Cầu Nam**!)."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Xem Lý thuyết Chuyên đề 3 (Bus & Chipset)",
+        "route": "#/theory?topic=T3"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 2_VaoRa-3d.pdf",
+        "pages": "Trang 3",
+        "pageNum": 3
+      },
+      {
+        "file": "4_Chipset - Time.pdf",
+        "pages": "Slide 8–12, 24",
+        "pageNum": 8
+      },
+      {
+        "file": "8_Bus_MT - Time.pdf",
+        "pages": "Slide 35–37",
+        "pageNum": 36
+      },
+      {
+        "file": "p4.pdf",
+        "pages": "Trang 12 (Câu 10)",
+        "pageNum": 12
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P2-17",
+    "part": 2,
+    "number": 17,
+    "points": 3,
+    "level": "practice",
+    "levelLabel": "Cần luyện tập",
+    "topic": "Tính địa chỉ Video RAM chế độ văn bản",
+    "question": "Thế nào là byte thuộc tính trong bộ nhớ Video RAM trong chế độ văn bản. Cho biết card màn hình của máy tính đang ở chế độ 02: văn bản, độ phân giải 80 cột x 25 dòng, địa chỉ vật lý bộ nhớ Video bắt đầu từ B8000h. Xác định địa chỉ logic của byte ký tự và byte thuộc tính ứng với vị trí dòng 12 cột 20 trên màn hình.",
+    "quickAnswer": "Byte thuộc tính nằm ở địa chỉ lẻ ngay sau byte mã ASCII của mỗi ký tự trong Video RAM chế độ văn bản, quy định màu chữ (`D0–D2`), độ sáng (`D3`), màu nền (`D4–D6`) và nhấp nháy (`D7`). Với chế độ 02 (`80×25`, `B8000h` → đoạn `B800h`, đánh số dòng/cột từ 0 theo đáp án chuẩn `p4.pdf` Câu 12): `STT = 12 × 80 + 20 = 980`; `Offset = 980 × 2 = 1960 = 07A8h`. Vậy: byte ký tự tại **`B800:07A8h`**, byte thuộc tính tại **`B800:07A9h`**.",
+    "detailedExplanation": [
+      "1. Khái niệm Byte thuộc tính trong Video RAM chế độ văn bản: Khi màn hình làm việc ở chế độ văn bản, mỗi vị trí ký tự chiếm 2 byte liên tiếp trong Video RAM: byte địa chỉ chẵn chứa mã ASCII của ký tự, byte địa chỉ lẻ ngay sau đó gọi là **byte thuộc tính**, dùng mã hóa màu chữ, độ sáng chữ, màu nền và chế độ nhấp nháy của ký tự đó.",
+      "2. Xác định địa chỉ logic tại **dòng 12, cột 20** (chế độ `02`: `80 cột × 25 dòng`, địa chỉ vật lý đầu `B8000h` → thanh ghi đoạn **`B800h`**):",
+      "   • Theo quy ước chuẩn của BIOS và đáp án gốc (`p4.pdf` Câu 12), tọa độ màn hình đánh số từ dòng `0` đến `24` và cột `0` đến `79`:",
+      "   • Bước 1 – Số thứ tự ký tự trên màn hình: `STT = dòng × 80 + cột = 12 × 80 + 20 = 960 + 20 = 980`.",
+      "   • Bước 2 – Địa chỉ độ lệch (Offset) byte mã ASCII: `Offset = STT × 2 = 980 × 2 = 1960` (thập phân).",
+      "   • Bước 3 – Đổi `1960` sang hệ thập lục phân (HEX): `1960 = 7 × 256 + 168 = 7 × 16^2 + 10 × 16 + 8 = 07A8h`.",
+      "   • **Kết quả (tính từ hàng 0, cột 0):**",
+      "     – Byte ký tự (mã ASCII): **`B800:07A8h`** (vật lý `B87A8h`).",
+      "     – Byte thuộc tính: **`B800:07A9h`** (vật lý `B87A9h`).",
+      "   • *(Ghi chú phụ: Nếu tính theo quy ước đánh số từ dòng 1, cột 1 như 1 ví dụ ở `5-6_Bonho - Time_2.pdf` slide 11 thì `Offset = ((12-1)×80 + (20-1)) × 2 = 899 × 2 = 1798 = 0706h → B800:0706h` và `B800:0707h`. Trong bài thi chính thức luôn dùng công thức đánh số từ 0 ra **`B800:07A8h` / `B800:07A9h`** đúng khớp đáp án `p4.pdf` Câu 12!)*"
+    ],
+    "formulas": [
+      "\\text{STT} = 12 \\times 80 + 20 = 980",
+      "\\text{Offset}_{\\text{ký tự}} = 980 \\times 2 = 1960_{10} = 07\\text{A8}_h \\Rightarrow \\text{B800:07A8}_h \\text{ và } \\text{B800:07A9}_h"
+    ],
+    "diagramId": "video_attr_byte",
+    "image": "",
+    "example": "Kiểm tra ngược `07A8h`: `7×256 + 10×16 + 8 = 1792 + 160 + 8 = 1960` — chính xác tuyệt đối!",
+    "commonMistakes": [
+      "Nhân nhầm `20 × 80 + 12` (đảo nhầm dòng và cột — phải là `dòng × số_cột + cột`!).",
+      "Quên nhân 2 hoặc đổi sai `1960` sang HEX."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Mở Công cụ tính Video RAM",
+        "route": "#/tools?tool=vram"
+      },
+      {
+        "label": "Luyện Bài tập Video RAM",
+        "route": "#/exercises?type=EX-VRAM"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 2_VaoRa-3d.pdf",
+        "pages": "Trang 3",
+        "pageNum": 3
+      },
+      {
+        "file": "13 video - Time.pdf",
+        "pages": "Slide 15–17",
+        "pageNum": 15
+      },
+      {
+        "file": "p4.pdf",
+        "pages": "Trang 13–14 (Câu 12)",
+        "pageNum": 13
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P2-18",
+    "part": 2,
+    "number": 18,
+    "points": 3,
+    "level": "understand",
+    "levelLabel": "Cần hiểu bản chất",
+    "topic": "Bàn phím & Byte trạng thái bàn phím",
+    "question": "Khi một phím được ấn sinh ra chỉ 1 mã quét bàn phím, tại sao lại có thể có 2 mã ASCII (1 phím có 2 khả năng – Chữ a: có mã ASCII là 61h và chữ A: có mã ASCII là 41h). Máy tính sử dụng biện pháp gì để phân biệt được điều này?",
+    "quickAnswer": "Mỗi phím vật lý chỉ có 1 **mã quét (Scan Code)** cố định gửi về cổng `60h` và kích ngắt `INT 09h`. Để chuyển cùng 1 mã quét thành 2 mã ASCII khác nhau (`'a' = 61h` hay `'A' = 41h`), trình phục vụ ngắt **`INT 09h`** của BIOS kiểm tra **2 byte trạng thái bàn phím** lưu trong vùng dữ liệu BIOS tại **`0040:0017h`** và **`0040:0018h`** (chứa trạng thái các phím chuyển đổi: `Right Shift`, `Left Shift`, `CapsLock`, `Ctrl`, `Alt`, `NumLock`). Dựa vào phép kết hợp giữa bit `Shift` và bit `CapsLock`, `INT 09h` quyết định ghi mã ASCII chữ thường (`61h`) hay chữ hoa (`41h`) vào bộ đệm bàn phím (`0041Eh–0043Dh`).",
+    "detailedExplanation": [
+      "1. Nguyên nhân 1 phím có 1 mã quét nhưng sinh nhiều mã ASCII: Trên bàn phím vật lý, mạch ma trận phím chỉ nhận diện vị trí phím bấm/nhả để phát ra một **mã quét (Scan Code)** duy nhất (VD phím chữ A có mã quét `1Eh`). Ý nghĩa ký tự (`'a'` = `61h` hay `'A'` = `41h`, hoặc `Ctrl+A` = `01h`) phụ thuộc vào tổ hợp trạng thái các phím chức năng đang bật/giữ cùng lúc.",
+      "2. Biện pháp máy tính sử dụng để phân biệt:",
+      "   • Khi có phím bấm, bộ điều khiển bàn phím gửi mã quét về cổng `60h` và kích ngắt cứng `IRQ1` → **`INT 09h`**.",
+      "   • BIOS duy trì **2 byte cờ trạng thái bàn phím** trong vùng dữ liệu BIOS tại **`0040:0017h`** (byte trạng thái 1) và **`0040:0018h`** (byte trạng thái 2):",
+      "     – Byte `0040:0017h`: `D0`=Right Shift, `D1`=Left Shift, `D2`=Ctrl, `D3`=Alt, `D4`=ScrollLock, `D5`=NumLock, `D6`=CapsLock, `D7`=Insert.",
+      "     – Byte `0040:0018h`: trạng thái giữ phím Left/Right Ctrl, Alt, SysReq, Pause, CapsLock/NumLock/ScrollLock/Insert đang nhấn.",
+      "   • Khi `INT 09h` nhận mã quét phím `A`: nó kiểm tra bit `D6` (CapsLock) và `D0/D1` (Right/Left Shift) tại `0040:0017h`. Nếu `(Shift XOR CapsLock) = 1` → tra bảng sinh mã ASCII chữ hoa **`41h ('A')`**; nếu `= 0` → sinh mã ASCII chữ thường **`61h ('a')`** rồi cất cặp `(Scan Code, ASCII)` vào bộ đệm bàn phím 32 byte (`0040:001Eh–0040:003Dh`) cho `INT 16h` đọc."
+    ],
+    "formulas": [
+      "\\text{Chữ hoa ('A' = 41}_h\\text{)} \\iff (\\text{Shift} \\oplus \\text{CapsLock} = 1)"
+    ],
+    "diagramId": "",
+    "image": "",
+    "example": "Nhấn phím `a` khi CapsLock=0, Shift=0 → `0 ⊕ 0 = 0` → `'a'` (`61h`). Khi CapsLock=1, Shift=0 → `'A'` (`41h`). Khi CapsLock=1 và giữ Shift=1 → `1 ⊕ 1 = 0` → lại ra `'a'` (`61h`).",
+    "commonMistakes": [
+      "Quên ghi rõ địa chỉ 2 byte trạng thái bàn phím **`0040:0017h`** và **`0040:0018h`** (mất điểm trọng tâm!).",
+      "Nhầm `INT 16h` với `INT 09h` (`INT 09h` là ngắt cứng đọc cổng `60h` & dịch mã quét sang ASCII; `INT 16h` là ngắt mềm đọc từ bộ đệm 32 byte)."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Xem Lý thuyết Chuyên đề 8 (Video, Bàn phím & DMA)",
+        "route": "#/theory?topic=T8"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 2_VaoRa-3d.pdf",
+        "pages": "Trang 3",
+        "pageNum": 3
+      },
+      {
+        "file": "13 ban phim - Time.pdf",
+        "pages": "Phần mã quét & byte trạng thái",
+        "pageNum": 1
+      },
+      {
+        "file": "5-6_Bonho - Time_2.pdf",
+        "pages": "Slide 15–16",
+        "pageNum": 15
+      },
+      {
+        "file": "p4.pdf",
+        "pages": "Trang 6–7 (Câu 4)",
+        "pageNum": 6
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P2-19",
+    "part": 2,
+    "number": 19,
+    "points": 3,
+    "level": "understand",
+    "levelLabel": "Cần hiểu bản chất",
+    "topic": "Truy cập bộ nhớ trực tiếp (DMA 8237)",
+    "question": "Vì sao người ta lại sử dụng quá trình DMA để trao đổi dữ liệu? Trên máy tính IBM PC hiện nay có những thiết bị nào có thể làm chủ bus? Giải thích tại sao trên máy tính IBM PC 1 lần truyền DMA 8 bits chỉ truyền tối đa được 64KB, và 16 bits là 128 KB.",
+    "quickAnswer": "Dùng **DMA** để truyền khối dữ liệu lớn trực tiếp giữa ngoại vi và RAM **bỏ qua CPU**, không mất thời gian nhận/giải mã/lặp lệnh (truyền 1 byte bằng 8237 chỉ mất **4–10 chu kỳ**, trong khi CPU 8088 mất **39 chu kỳ**). Các thiết bị có thể làm chủ bus trên IBM PC: **CPU**, **bộ điều khiển DMA 8237**, và các **thiết bị hỗ trợ Bus Mastering** (trên bus PCI, AGP, PCIe như card mạng, card đĩa SCSI/SATA, card đồ họa). Giới hạn 1 lần truyền: thanh ghi địa chỉ và thanh ghi đếm của chip DMA **8237** chỉ rộng **16 bit** (`2^16 = 65,536` lần truyền): kênh 8-bit chuyển `1 byte/lần` → tối đa `65,536 × 1 B = 64 KB`; kênh 16-bit chuyển `2 byte (1 word)/lần` → tối đa `65,536 × 2 B = 128 KB`.",
+    "detailedExplanation": [
+      "1. Lý do sử dụng DMA (Direct Memory Access):",
+      "   • Khi trao đổi khối dữ liệu lớn (ổ đĩa, âm thanh, làm tươi RAM...), nếu qua CPU thì mỗi byte CPU phải nạp lệnh, giải mã, đọc vào thanh ghi rồi ghi ra đích kèm tăng con trỏ và lặp (`MOV AL,[SI]` 10T + `OUT PORT,AL` 10T + `INC SI` 2T + `LOOP` 17T = **39 chu kỳ đồng hồ/byte**).",
+      "   • Bộ điều khiển DMA (`8237A`) xin chiếm quyền bus (`HOLD`/`HLDA`) và điều khiển trực tiếp bus địa chỉ/điều khiển để truyền thẳng giữa ngoại vi và RAM trong chỉ **4–5 chu kỳ** (tối đa ~10 chu kỳ), nhanh gấp nhiều lần và giải phóng CPU.",
+      "2. Các thiết bị có thể làm chủ Bus (Bus Master) trên máy tính IBM PC:",
+      "   • **Bộ vi xử lý trung tâm (CPU):** Chủ bus mặc định.",
+      "   • **Bộ điều khiển DMA (chip 8237A — 1 chip 4 kênh ở PC/XT, 2 chip nối tầng 7 kênh ở PC/AT).**",
+      "   • **Các thiết bị ngoại vi hỗ trợ Bus Mastering** trên bus PCI / AGP / PCIe (như card đồ họa AGP/PCIe, bộ điều khiển đĩa SCSI/ATA/SATA, card mạng tốc độ cao) khi được bộ phân phối bus cấp quyền (`GNT`).",
+      "3. Giải thích giới hạn 1 lần truyền của DMA 8-bit (64 KB) và 16-bit (128 KB) trên IBM PC:",
+      "   • Vi mạch DMA **8237A** có các **thanh ghi địa chỉ hiện hành** và **thanh ghi đếm số lần truyền** đều có độ dài **16 bit** → mỗi lần khởi tạo chỉ đếm tối đa **`2^16 = 65,536`** chu kỳ truyền (còn 4 bit địa chỉ cao hơn giữ cố định trong thanh ghi trang DMA, không tự tăng qua ranh giới trang).",
+      "   • **Với kênh DMA 8-bit (kênh 0–3, 8237 #1):** Mỗi bước đếm chuyển **1 byte** (địa chỉ tăng 1 byte) → dung lượng tối đa 1 lần truyền = `65,536 × 1 byte = 65,536 B = 64 KB`.",
+      "   • **Với kênh DMA 16-bit (kênh 5–7, 8237 #2 trên PC/AT):** Các đường địa chỉ của 8237 #2 được nối dịch lên 1 bit (`A1–A16`, bỏ `A0=0` để địa chỉ luôn chẵn), mỗi bước đếm chuyển **1 word = 2 byte** → dung lượng tối đa 1 lần truyền = `65,536 × 2 byte = 131,072 B = 128 KB`."
+    ],
+    "formulas": [
+      "\\text{DMA 8-bit: } 2^{16} \\times 1\\text{ B} = 64\\text{ KB} \\quad | \\quad \\text{DMA 16-bit: } 2^{16} \\times 2\\text{ B} = 128\\text{ KB}"
+    ],
+    "diagramId": "",
+    "image": "",
+    "example": "Trên PC/XT (1 chip 8237): Kênh 0 làm tươi DRAM, Kênh 1 dự phòng/mạng, Kênh 2 ổ đĩa mềm, Kênh 3 ổ đĩa cứng. Trên PC/AT ghép thêm 8237 #2 làm chủ (dùng kênh 4 nối tầng với 8237 #1) tạo 7 kênh usable: kênh 0–3 (8-bit, 64KB) và kênh 5–7 (16-bit, 128KB).",
+    "commonMistakes": [
+      "Nói nhầm 8237 #2 có thanh ghi đếm 17 bit (sai! Cả hai chip 8237 đều là 16 bit, sở dĩ lên 128KB là vì mỗi lần đếm chuyển **2 byte**!)."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Xem Lý thuyết Chuyên đề 8 (DMA)",
+        "route": "#/theory?topic=T8"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 2_VaoRa-3d.pdf",
+        "pages": "Trang 3",
+        "pageNum": 3
+      },
+      {
+        "file": "14_DMA_BF_ODIA.PPT",
+        "pages": "Phần Khái niệm & 8237",
+        "pageNum": 1
+      },
+      {
+        "file": "p3.pdf",
+        "pages": "Trang 12–14 (Câu 9)",
+        "pageNum": 12
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P2-20",
+    "part": 2,
+    "number": 20,
+    "points": 3,
+    "level": "must_memorize",
+    "levelLabel": "Bắt buộc phải nhớ",
+    "topic": "DTE/DCE & Chuyển đổi mức điện áp RS-232 ↔ TTL",
+    "question": "Định nghĩa DTE và DCE. Cách nối ghép giữa DTE – DTE, DTE với DCE. Vì sao phải có mạch chuyển đổi mức điện áp tương thích với chuẩn RS 232 sang mức điện áp tương thích với chuẩn TTL. Mạch chuyển đổi dùng loại vi mạch nào? Vì sao mức điện áp của chuẩn RS 232 lại cao hơn mức điện áp chuẩn TTL?",
+    "quickAnswer": "**DTE** là thiết bị đầu cuối dữ liệu (PC, terminal); **DCE** là thiết bị truyền thông dữ liệu (Modem). Nối tối thiểu 3 dây: **DTE–DCE nối thẳng** (`TxD–TxD` [2–2], `RxD–RxD` [3–3], `GND–GND` [5–5]); **DTE–DTE nối chéo (Null-Modem)** (`TxD` đầu này nối `RxD` đầu kia: `2–3`, `3–2`, `5–5`). Cần mạch chuyển đổi vì UART 8250/CPU dùng mức **TTL** (`0V`=0, `+5V`=1) không tương thích cả về độ lớn lẫn cực tính với **RS-232** (`+3..+25V`=0, `-3..-25V`=1). Vi mạch chuyển đổi: **`MAX232`** hoặc cặp **`MC1488`** (TTL→RS232) & **`MC1489`** (RS232→TTL). Điện áp RS-232 cao hơn TTL để **chống nhiễu tốt hơn và khắc phục suy hao khi truyền xa**.",
+    "detailedExplanation": [
+      "1. Định nghĩa DTE và DCE:",
+      "   • **DTE (Data Terminal Equipment – Thiết bị đầu cuối dữ liệu):** Thiết bị chủ động tạo, xử lý, phát và nhận dữ liệu (VD: máy tính PC, máy đầu cuối, máy fax).",
+      "   • **DCE (Data Communication Equipment – Thiết bị truyền thông dữ liệu):** Thiết bị trung gian chuyển đổi tín hiệu, khuếch đại và truyền dữ liệu lên đường truyền (VD: Modem).",
+      "2. Cách nối ghép tối thiểu (3 dây cơ bản `TxD, RxD, GND`):",
+      "   • **Nối ghép DTE – DCE (cáp nối thẳng):** Chân `TxD` nối `TxD`, `RxD` nối `RxD`, `GND` nối `GND` (trên DB9: `2–2`, `3–3`, `5–5`; vì quy ước trên DCE chân `TxD` là đầu vào nhận từ DTE còn `RxD` là đầu ra gửi về DTE). Nếu có bắt tay đầy đủ cũng nối thẳng `RTS–RTS`, `CTS–CTS`, `DTR–DTR`, `DSR–DSR`.",
+      "   • **Nối ghép DTE – DTE (cáp nối chéo / Null-Modem, VD nối trực tiếp 2 máy tính):** Phải **đổi chéo** chân phát và chân thu: `TxD` của DTE1 nối `RxD` của DTE2, `RxD` của DTE1 nối `TxD` của DTE2 (`2–3`, `3–2`), và nối chung đất `GND–GND` (`5–5`).",
+      "3. Vì sao phải có mạch chuyển đổi điện áp giữa RS-232 và TTL:",
+      "   • Mạch số bên trong máy tính (CPU, UART 8250) hoạt động theo **chuẩn TTL** (logic dương): mức `1` = `+5V`, mức `0` = `0V`.",
+      "   • Đường truyền ngoài chuẩn **RS-232** hoạt động theo logic âm biên độ lớn: mức `1` = `-3V..-25V` (`-12V`), mức `0` = `+3V..+25V` (`+12V`).",
+      "   • Hai chuẩn hoàn toàn không tương thích về biên độ lẫn cực tính; nếu nối trực tiếp sẽ sai dữ liệu và **làm hỏng vi mạch TTL** → bắt buộc qua mạch chuyển đổi và đảo mức.",
+      "4. Vi mạch chuyển đổi thường dùng: **`MAX232`** (tích hợp cả hai chiều + mạch bơm điện áp từ nguồn đơn +5V) hoặc bộ đôi **`MC1488`** (phát: TTL → RS-232) và **`MC1489`** (thu: RS-232 → TTL).",
+      "5. Vì sao điện áp chuẩn RS-232 cao hơn chuẩn TTL: Vì RS-232 truyền tín hiệu đi xa qua cáp ngoài (tới ~15 m) nên chịu suy hao điện trở dây và nhiễu điện từ môi trường; biên độ điện áp lớn (`±12V`, khoảng cách giữa mức 0 và mức 1 tới `24V`, có vùng cấm `±3V`) giúp **tăng khả năng chống nhiễu (tỷ số tín hiệu/nhiễu cao)** và **đảm bảo tín hiệu không bị sai lệch khi truyền khoảng cách xa**."
+    ],
+    "formulas": [],
+    "diagramId": "dte_dce_wiring",
+    "image": "",
+    "example": "Trong `14_TTNOiTIEP.pdf` slide 15 (Hình 9.4): đầu ra TTL của UART qua `MC1488` chuyển sang RS-232 đi ra cáp, đầu vào RS-232 từ cáp qua `MC1489` chuyển về TTL đưa vào UART.",
+    "commonMistakes": [
+      "Nhầm cách nối DTE–DCE là nối chéo (nhớ: **cùng loại DTE–DTE thì nối chéo**, **khác loại DTE–DCE thì nối thẳng**!).",
+      "Quên nêu tên vi mạch `MAX232` / `MC1488–MC1489`."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Mở Mô phỏng UART RS-232",
+        "route": "#/sim-uart"
+      },
+      {
+        "label": "Xem Lý thuyết Chuyên đề 9",
+        "route": "#/theory?topic=T9"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 2_VaoRa-3d.pdf",
+        "pages": "Trang 3",
+        "pageNum": 3
+      },
+      {
+        "file": "14_TTNOiTIEP.pdf",
+        "pages": "Slide 15–22",
+        "pageNum": 15
+      },
+      {
+        "file": "p3.pdf",
+        "pages": "Trang 15–16 (Câu 10, 11)",
+        "pageNum": 15
+      }
+    ],
+    "isSupplementary": false
+  }
+]

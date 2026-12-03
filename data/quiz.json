@@ -1,0 +1,725 @@
+[
+  {
+    "id": "Q01",
+    "type": "single",
+    "topic": "Hệ máy tính & Von Neumann",
+    "difficulty": "Cơ bản",
+    "outlineId": "P1-01",
+    "prompt": "Hạn chế lớn nhất của máy tính theo kiến trúc Von Neumann là gì?",
+    "options": [
+      "Không hỗ trợ bộ nhớ ROM",
+      "Mã lệnh và dữ liệu dùng chung bộ nhớ và bus nên không thể đọc lệnh và truy cập dữ liệu cùng lúc",
+      "Không thể kết nối thiết bị ngoại vi",
+      "Chỉ hỗ trợ bus dữ liệu 8-bit"
+    ],
+    "answer": 1,
+    "explanation": "Kiến trúc Von Neumann lưu chung mã lệnh và dữ liệu trong một bộ nhớ và dùng chung bus, gây ra nút thắt cổ chai (Von Neumann bottleneck)."
+  },
+  {
+    "id": "Q02",
+    "type": "single",
+    "topic": "Hệ máy tính & Von Neumann",
+    "difficulty": "Cơ bản",
+    "outlineId": "P1-04",
+    "prompt": "Khi CPU nhận lệnh từ bộ nhớ để thực hiện, mã lệnh được chuyển từ đâu tới đâu và theo đường nào?",
+    "options": [
+      "Từ ROM sang RAM theo Bus địa chỉ",
+      "Từ Bộ nhớ vào CPU theo Bus dữ liệu",
+      "Từ Bộ nhớ vào CPU theo Bus điều khiển",
+      "Từ CPU ra Bộ nhớ theo Bus dữ liệu"
+    ],
+    "answer": 1,
+    "explanation": "CPU đưa địa chỉ lên Bus địa chỉ, kích tín hiệu MEMR, và mã lệnh được truyền từ Bộ nhớ vào CPU thông qua Bus dữ liệu (Data Bus)."
+  },
+  {
+    "id": "Q03",
+    "type": "single",
+    "topic": "CPU 8086 & Địa chỉ hóa",
+    "difficulty": "Cơ bản",
+    "outlineId": "P1-05",
+    "prompt": "Sau khi khởi động máy tính (Reset), CPU 8086/8088 khởi tạo thanh ghi CS và IP bằng bao nhiêu để trỏ tới lệnh đầu tiên?",
+    "options": [
+      "CS = 0000h, IP = 0000h",
+      "CS = F000h, IP = 0000h",
+      "CS = FFFFh, IP = 0000h",
+      "CS = FFFFh, IP = FFFFh"
+    ],
+    "answer": 2,
+    "explanation": "CPU 8086/8088 khởi tạo CS = FFFFh, IP = 0000h → địa chỉ vật lý FFFF0h nằm trong 8KB ROM BIOS (FE000h–FFFFFh)."
+  },
+  {
+    "id": "Q04",
+    "type": "calc",
+    "topic": "CPU 8086 & Địa chỉ hóa",
+    "difficulty": "Cơ bản",
+    "outlineId": "P1-02",
+    "prompt": "Cho `CS = 125Ah`, `IP = 0104h`. Địa chỉ vật lý 20-bit của ô nhớ chứa lệnh là bao nhiêu?",
+    "options": [
+      "126A4h",
+      "135Eh",
+      "125A4h",
+      "126A0h"
+    ],
+    "answer": 0,
+    "explanation": "PA = CS × 16 + IP = 125A0h + 0104h = 126A4h."
+  },
+  {
+    "id": "Q05",
+    "type": "fill",
+    "topic": "CPU 8086 & Địa chỉ hóa",
+    "difficulty": "Trung bình",
+    "outlineId": "P1-08",
+    "prompt": "Chương trình `.COM` có `SS = 0700h`, `SP = FFFEh`. Nhập địa chỉ vật lý của đỉnh ngăn xếp (dạng HEX, VD: 16FFEh):",
+    "answer": "16FFEh",
+    "accept": [
+      "16FFE",
+      "16FFEH",
+      "0X16FFE"
+    ],
+    "explanation": "PA = 0700h × 16 + FFFEh = 07000h + 0FFFEh = 16FFEh."
+  },
+  {
+    "id": "Q06",
+    "type": "single",
+    "topic": "CPU 8086 & Địa chỉ hóa",
+    "difficulty": "Cơ bản",
+    "outlineId": "P1-06",
+    "prompt": "Bộ vi xử lý Intel 8086 và 8088 khác nhau cơ bản ở đặc điểm nào dưới đây?",
+    "options": [
+      "8086 có bus địa chỉ 24-bit, 8088 là 20-bit",
+      "8086 có bus dữ liệu ngoài 16-bit (hàng đợi 6B), 8088 có bus dữ liệu ngoài 8-bit (hàng đợi 4B)",
+      "8088 không có thanh ghi đoạn ES",
+      "8088 chỉ quản lý 64 KB bộ nhớ"
+    ],
+    "answer": 1,
+    "explanation": "Cả hai đều có 20 bit địa chỉ (1MB) và kiến trúc trong 16-bit, nhưng bus dữ liệu ngoài của 8086 là 16-bit (hàng đợi 6 byte) còn 8088 là 8-bit (hàng đợi 4 byte)."
+  },
+  {
+    "id": "Q07",
+    "type": "single",
+    "topic": "CPU 8086 & Địa chỉ hóa",
+    "difficulty": "Trung bình",
+    "outlineId": "P1-06",
+    "prompt": "Trạng thái thanh ghi: `CS=DS=SS=ES=127Ch, IP=0100h, SP=FFEEh, DI=0000h`. Khi thực hiện `MOV [DI], AL`, ô nhớ được truy cập có địa chỉ vật lý nào và chương trình thuộc loại gì?",
+    "options": [
+      "127C0h — chương trình .COM",
+      "128C0h — chương trình .EXE",
+      "127C0h — chương trình .EXE",
+      "00000h — chương trình .COM"
+    ],
+    "answer": 0,
+    "explanation": "MOV [DI], AL dùng DS:DI = 127Ch:0000h → 127C0h. Vì CS=DS=SS=ES và IP=0100h nên đây là chương trình .COM."
+  },
+  {
+    "id": "Q08",
+    "type": "multiple",
+    "topic": "CPU 8086 & Địa chỉ hóa",
+    "difficulty": "Trung bình",
+    "outlineId": "P1-07",
+    "prompt": "Những địa chỉ logic nào sau đây cùng ánh xạ tới địa chỉ vật lý `256A3h`?",
+    "options": [
+      "256Ah:0003h",
+      "2560h:00A3h",
+      "2500h:06A3h",
+      "256Ah:0030h"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "256A0+3 = 256A3h; 25600+A3 = 256A3h; 25000+6A3 = 256A3h. Còn 256A0+30 = 256D0h (sai)."
+  },
+  {
+    "id": "Q09",
+    "type": "single",
+    "topic": "CPU 8086 & Địa chỉ hóa",
+    "difficulty": "Cơ bản",
+    "outlineId": "P1-09",
+    "prompt": "Nhờ cấu trúc bên trong nào mà vi xử lý 8086 có khả năng thực hiện xử lý đường ống (Pipeline)?",
+    "options": [
+      "Có hai lõi CPU vật lý",
+      "Tách thành 2 đơn vị hoạt động song song là BIU (có hàng đợi lệnh) và EU",
+      "Dùng bộ nhớ Cache L2 tích hợp",
+      "Có đồng xử lý toán 8087"
+    ],
+    "answer": 1,
+    "explanation": "8086 tách BIU (giao tiếp bus, đọc trước lệnh vào hàng đợi 6 byte) và EU (giải mã & thực thi) hoạt động song song tương đối độc lập."
+  },
+  {
+    "id": "Q10",
+    "type": "register",
+    "topic": "CPU 8086 & Địa chỉ hóa",
+    "difficulty": "Nâng cao",
+    "outlineId": "P1-10",
+    "code": "MOV AL, 056h\nADD AL, 0AAh",
+    "prompt": "Biết trước đó AL=0 và các cờ đều bằng 0. Sau khi thực hiện đoạn lệnh trên, giá trị `AL` và 6 cờ `(CF, PF, AF, ZF, SF, OF)` là bao nhiêu?",
+    "options": [
+      "AL=00h; CF=1, PF=1, AF=1, ZF=1, SF=0, OF=0",
+      "AL=00h; CF=1, PF=0, AF=1, ZF=1, SF=0, OF=1",
+      "AL=00h; CF=1, PF=1, AF=0, ZF=1, SF=0, OF=0",
+      "AL=FFh; CF=0, PF=1, AF=0, ZF=0, SF=1, OF=0"
+    ],
+    "answer": 0,
+    "explanation": "56h (+86) + AAh (-86) = 100h → AL=00h. CF=1, PF=1 (0 bit 1 là chẵn), AF=1 (6+A=10h), ZF=1, SF=0, OF=0 (cộng hai số khác dấu)."
+  },
+  {
+    "id": "Q11",
+    "type": "register",
+    "topic": "CPU 8086 & Địa chỉ hóa",
+    "difficulty": "Trung bình",
+    "outlineId": "P1-10",
+    "code": "MOV AL, 7Fh\nADD AL, 01h",
+    "prompt": "Sau đoạn lệnh trên, giá trị của `CF` và `OF` lần lượt là:",
+    "options": [
+      "CF = 1, OF = 1",
+      "CF = 0, OF = 1",
+      "CF = 1, OF = 0",
+      "CF = 0, OF = 0"
+    ],
+    "answer": 1,
+    "explanation": "7Fh (+127) + 01h (+1) = 80h (-128 trong bù 2): không có nhớ ra bit 7 (CF=0), nhưng cộng 2 số dương ra âm nên tràn có dấu (OF=1)."
+  },
+  {
+    "id": "Q12",
+    "type": "single",
+    "topic": "CPU 8086 & Địa chỉ hóa",
+    "difficulty": "Cơ bản",
+    "outlineId": "P1-14",
+    "prompt": "Thanh ghi con trỏ cơ sở `BP` khi dùng trong toán hạng gián tiếp `[BP+4]` mặc định kết hợp với thanh ghi đoạn nào?",
+    "options": [
+      "CS",
+      "DS",
+      "SS",
+      "ES"
+    ],
+    "answer": 2,
+    "explanation": "BP (Base Pointer) mặc định đi với thanh ghi đoạn ngăn xếp SS (SS:BP) để truy cập tham số/biến cục bộ trên Stack."
+  },
+  {
+    "id": "Q13",
+    "type": "single",
+    "topic": "Bus & Chipset",
+    "difficulty": "Cơ bản",
+    "outlineId": "P1-15",
+    "prompt": "Trong hệ thống dùng 8086/8088, hai vi mạch nào dùng để tách Bus địa chỉ và đệm Bus dữ liệu từ các đường dồn kênh AD?",
+    "options": [
+      "74LS138 và 8259A",
+      "74LS373 (chốt địa chỉ, kích bởi ALE) và 74LS245 (đệm 2 chiều, mở bởi /DEN)",
+      "8255A và 8253",
+      "MAX232 và 8237"
+    ],
+    "answer": 1,
+    "explanation": "74LS373 chốt địa chỉ khi ALE sườn xuống tại T1; 74LS245 đệm dữ liệu hai chiều khi /DEN tích cực thấp ở T2–T4."
+  },
+  {
+    "id": "Q14",
+    "type": "boolean",
+    "topic": "Bus & Chipset",
+    "difficulty": "Cơ bản",
+    "outlineId": "P1-16",
+    "prompt": "Đúng hay Sai: Trên các máy tính cá nhân hiện nay, CPU, bộ nhớ RAM và các thiết bị ngoại vi KHÔNG làm việc ở cùng một tần số.",
+    "options": [
+      "Đúng",
+      "Sai"
+    ],
+    "answer": 0,
+    "explanation": "Đúng. Từ thời có Bridge (Chipset) và kỹ thuật Clock Doubling (486+), CPU, RAM và ngoại vi (PCI/ISA/USB) chạy ở các miền tần số khác nhau."
+  },
+  {
+    "id": "Q15",
+    "type": "single",
+    "topic": "Bus & Chipset",
+    "difficulty": "Cơ bản",
+    "outlineId": "P1-20",
+    "prompt": "Trong chu kỳ đọc bộ nhớ 4T của 8086, tín hiệu `ALE` tích cực ở chu kỳ nào và khi chạy lệnh `MOV AL, [SI]` tín hiệu nào tích cực?",
+    "options": [
+      "ALE tích cực ở T2; MEMW tích cực",
+      "ALE tích cực mức cao ở T1; MEMR tích cực",
+      "ALE tích cực mức thấp ở T1; IOR tích cực",
+      "ALE tích cực ở T4; MEMR tích cực"
+    ],
+    "answer": 1,
+    "explanation": "ALE tích cực mức cao ở T1 để chốt địa chỉ; lệnh MOV AL, [SI] đọc từ RAM vào AL nên tín hiệu MEMR tích cực mức thấp."
+  },
+  {
+    "id": "Q16",
+    "type": "fill",
+    "topic": "Bus & Chipset",
+    "difficulty": "Cơ bản",
+    "outlineId": "P1-21",
+    "prompt": "Một chu kỳ ghi bộ nhớ chuẩn (4T) của 8086 chạy ở tần số `10 MHz` kéo dài bao nhiêu nano giây (`ns`)? (Chỉ nhập số):",
+    "answer": "400",
+    "accept": [
+      "400",
+      "400NS",
+      "400 NS"
+    ],
+    "explanation": "T_CLK = 1 / 10MHz = 100 ns → 4T = 4 × 100 = 400 ns."
+  },
+  {
+    "id": "Q17",
+    "type": "single",
+    "topic": "Bus & Chipset",
+    "difficulty": "Trung bình",
+    "outlineId": "P2-16",
+    "prompt": "Trên máy tính dùng Chipset Cầu Bắc – Cầu Nam, thiết bị nào thực hiện phân chia tần số từ Bus PCI (33 MHz) sang Bus ISA (8 MHz)?",
+    "options": [
+      "Cầu Bắc (North Bridge / GMCH)",
+      "Cầu Nam (South Bridge / PCI-to-ISA Bridge)",
+      "Chip tạo xung 8284",
+      "Bộ điều khiển ngắt 8259A"
+    ],
+    "answer": 1,
+    "explanation": "Cầu Nam (South Bridge) tích hợp cầu nối PCI–ISA thực hiện phân chia tần số và chuyển đổi giao thức giữa PCI và ISA."
+  },
+  {
+    "id": "Q18",
+    "type": "single",
+    "topic": "Bus & Chipset",
+    "difficulty": "Cơ bản",
+    "outlineId": "P2-13",
+    "prompt": "Xét một bus song song 8-bit và một bus nối tiếp 1-bit có cùng tần số truyền và cùng giao thức. Dải thông bus song song lớn gấp mấy lần bus nối tiếp?",
+    "options": [
+      "2 lần",
+      "4 lần",
+      "8 lần",
+      "16 lần"
+    ],
+    "answer": 2,
+    "explanation": "Mỗi chu kỳ bus song song 8-bit truyền 8 bit trong khi bus nối tiếp truyền 1 bit → dải thông gấp 8 lần."
+  },
+  {
+    "id": "Q19",
+    "type": "calc",
+    "topic": "Bus & Chipset",
+    "difficulty": "Cơ bản",
+    "outlineId": "P2-12",
+    "prompt": "Bus AGP 1x có độ rộng 32 bit, tần số 66 MHz (truyền 1 lần/chu kỳ). Thông lượng lý thuyết là:",
+    "options": [
+      "66 MB/s",
+      "133 MB/s",
+      "264 MB/s (≈ 266 MB/s ở 66.66 MHz)",
+      "532 MB/s"
+    ],
+    "answer": 2,
+    "explanation": "32 bit = 4 byte → 4 byte × 66 MHz = 264 MB/s (chuẩn 66.66 MHz là 266 MB/s)."
+  },
+  {
+    "id": "Q20",
+    "type": "single",
+    "topic": "Bộ nhớ PC/XT",
+    "difficulty": "Cơ bản",
+    "outlineId": "P1-19",
+    "prompt": "Trên bản đồ bộ nhớ 1MB của IBM PC/XT, 1 KB thấp nhất (`00000h–003FFh`) và 8 KB cao nhất (`FE000h–FFFFFh`) dùng cho mục đích gì?",
+    "options": [
+      "Vùng dữ liệu DOS và Video RAM",
+      "Bảng Vector Ngắt (IVT) và ROM BIOS",
+      "Ngăn xếp hệ thống và ROM BASIC",
+      "Bộ nhớ mở rộng EMS và HMA"
+    ],
+    "answer": 1,
+    "explanation": "00000h–003FFh (1 KB) là Bảng Vector Ngắt (256×4B); FE000h–FFFFFh (8 KB) là ROM BIOS."
+  },
+  {
+    "id": "Q21",
+    "type": "single",
+    "topic": "Bộ nhớ PC/XT",
+    "difficulty": "Cơ bản",
+    "outlineId": "P1-18",
+    "prompt": "Vì sao bộ nhớ RAM chính dùng DRAM phải thực hiện thao tác làm tươi (Refresh) thường xuyên?",
+    "options": [
+      "Vì Flip-Flop bị nóng",
+      "Vì mỗi ô nhớ DRAM lưu bit bằng tụ điện bị tự phóng điện theo thời gian",
+      "Để tăng tốc độ bus địa chỉ",
+      "Để kiểm tra lỗi Parity"
+    ],
+    "answer": 1,
+    "explanation": "Ô nhớ DRAM dùng tụ điện tích điện nên bị rò/tự phóng điện dẫn tới mất dữ liệu nếu không làm tươi định kỳ."
+  },
+  {
+    "id": "Q22",
+    "type": "single",
+    "topic": "Bộ nhớ PC/XT",
+    "difficulty": "Cơ bản",
+    "outlineId": "P1-22",
+    "prompt": "Để phát hiện lỗi đọc/ghi bộ nhớ RAM, IBM PC bổ sung thêm thông tin gì cho mỗi byte và nếu sai sẽ phát sinh tín hiệu nào?",
+    "options": [
+      "Thêm 1 bit chẵn lẻ (Parity – bit thứ 9); nếu sai phát sinh ngắt không che NMI",
+      "Thêm 4 bit CRC; nếu sai gọi INT 21h",
+      "Thêm 1 byte dự phòng; nếu sai xóa RAM",
+      "Không có cơ chế kiểm tra"
+    ],
+    "answer": 0,
+    "explanation": "Mỗi byte RAM được kèm thêm bit thứ 9 (bit Parity); khi đọc kiểm tra sai sẽ kích ngắt không che được NMI đến CPU."
+  },
+  {
+    "id": "Q23",
+    "type": "calc",
+    "topic": "Bộ nhớ PC/XT",
+    "difficulty": "Nâng cao",
+    "outlineId": "P1-28",
+    "prompt": "Vùng RAM `00000h–9FFFFh` (640 KB) sử dụng các vi mạch nhớ `4×8 kbits`. Cần bao nhiêu chip nhớ và những bit địa chỉ nào chọn ô nhớ trong chip?",
+    "options": [
+      "80 chip; A0–A12",
+      "160 chip; A0–A11",
+      "20 chip; A0–A14",
+      "160 chip; A0–A12"
+    ],
+    "answer": 1,
+    "explanation": "4×8 kbits = 4 KB → 640 KB / 4 KB = 160 chip. Mỗi chip có 4K = 2^12 ô nhớ nên dùng A0–A11 chọn ô trong chip, A12–A19 chọn chip."
+  },
+  {
+    "id": "Q24",
+    "type": "single",
+    "topic": "Vào/Ra, 8255A & 8253",
+    "difficulty": "Cơ bản",
+    "outlineId": "P2-05",
+    "prompt": "Số cổng vào/ra tối đa mà CPU 8086 có thể địa chỉ hóa bằng lệnh `IN`/`OUT` (chế độ gián tiếp qua `DX`) là bao nhiêu?",
+    "options": [
+      "256 cổng",
+      "1024 cổng",
+      "65,536 cổng (64K)",
+      "1,048,576 cổng (1M)"
+    ],
+    "answer": 2,
+    "explanation": "Thanh ghi DX dài 16 bit (A0–A15) nên đánh địa chỉ tối đa 2^16 = 65,536 cổng vào và 65,536 cổng ra."
+  },
+  {
+    "id": "Q25",
+    "type": "single",
+    "topic": "Vào/Ra, 8255A & 8253",
+    "difficulty": "Cơ bản",
+    "outlineId": "P2-02",
+    "prompt": "Trên Mainboard IBM PC/XT, chip 8255A nằm ở địa chỉ cổng nào và được BIOS khởi tạo bằng từ điều khiển bao nhiêu?",
+    "options": [
+      "40h–43h; từ điều khiển B6h",
+      "60h–63h; từ điều khiển 99h (Mode 0: PA vào, PB ra, PC vào)",
+      "20h–21h; từ điều khiển 13h",
+      "3F8h–3FFh; từ điều khiển 80h"
+    ],
+    "answer": 1,
+    "explanation": "8255A trên PC/XT có địa chỉ 60h–63h, Mode 0, PA=In, PB=Out, PCU=In, PCL=In → 1001 1001b = 99h."
+  },
+  {
+    "id": "Q26",
+    "type": "fill",
+    "topic": "Vào/Ra, 8255A & 8253",
+    "difficulty": "Trung bình",
+    "outlineId": "P3-10",
+    "prompt": "Tính từ điều khiển 8255A (dạng HEX, VD: 91h) cho cấu hình Mode 0: PA vào, PB ra, 4 bit thấp PCL vào, 4 bit cao PCU ra:",
+    "answer": "91h",
+    "accept": [
+      "91",
+      "91H",
+      "0X91"
+    ],
+    "explanation": "D7=1, D6D5=00, D4(PA)=1, D3(PCU)=0, D2=0, D1(PB)=0, D0(PCL)=1 → 1001 0001b = 91h."
+  },
+  {
+    "id": "Q27",
+    "type": "single",
+    "topic": "Vào/Ra, 8255A & 8253",
+    "difficulty": "Cơ bản",
+    "outlineId": "P2-03",
+    "prompt": "Trên máy tính PC, bộ định thời 8253 (địa chỉ 40h–43h) sử dụng 3 bộ đếm 0, 1, 2 lần lượt cho mục đích nào?",
+    "options": [
+      "C0: Loa, C1: Bàn phím, C2: Đồng hồ",
+      "C0: Đồng hồ hệ thống (18.2Hz→IRQ0), C1: Làm tươi DRAM (66.278kHz→DMA0), C2: Tạo âm thanh ra Loa PC",
+      "C0: COM1, C1: COM2, C2: LPT1",
+      "C0: Đĩa cứng, C1: Đĩa mềm, C2: Video"
+    ],
+    "answer": 1,
+    "explanation": "C0 tạo 18.2 Hz cho IRQ0 (đồng hồ), C1 tạo xung 15µs cho DMA0 làm tươi DRAM, C2 tạo xung vuông ra loa PC qua cổng 61h."
+  },
+  {
+    "id": "Q28",
+    "type": "single",
+    "topic": "Vào/Ra, 8255A & 8253",
+    "difficulty": "Trung bình",
+    "outlineId": "P2-03",
+    "prompt": "Để khởi tạo Bộ đếm 2 của 8253 ở Mode 3 (xung vuông), đếm nhị phân, nạp số đếm 16-bit `121Ah`, từ điều khiển và thứ tự nạp đúng là:",
+    "options": [
+      "CW = 36h; nạp 12h trước, 1Ah sau",
+      "CW = B6h; nạp 1Ah (LSB) trước, 12h (MSB) sau vào cổng 42h",
+      "CW = B6h; nạp 12h (MSB) trước, 1Ah (LSB) sau",
+      "CW = 76h; xuất AX thẳng ra cổng 42h"
+    ],
+    "answer": 1,
+    "explanation": "C2 (10), LSB-MSB (11), Mode 3 (011), Binary (0) → 1011 0110b = B6h. Nạp LSB (1Ah) trước, MSB (12h) sau."
+  },
+  {
+    "id": "Q29",
+    "type": "single",
+    "topic": "Vào/Ra, 8255A & 8253",
+    "difficulty": "Trung bình",
+    "outlineId": "P3-09",
+    "prompt": "Để bật loa PC (đặt D1=1, D0=1 của cổng 61h) và tắt loa (xóa D1=0, D0=0) mà không ảnh hưởng các bit D2–D7, cặp lệnh đúng là:",
+    "options": [
+      "OR AL, 03h (bật) và AND AL, 0FCh (tắt)",
+      "AND AL, 03h (bật) và OR AL, 0FCh (tắt)",
+      "MOV AL, 03h (bật) và MOV AL, 00h (tắt)",
+      "XOR AL, 03h (bật) và NOT AL (tắt)"
+    ],
+    "answer": 0,
+    "explanation": "Đọc cổng 61h vào AL, dùng OR AL, 03h đặt 2 bit thấp lên 1 (bật loa) và AND AL, 0FCh xóa 2 bit thấp về 0 (tắt loa), giữ nguyên D2–D7."
+  },
+  {
+    "id": "Q30",
+    "type": "calc",
+    "topic": "Ngắt, Stack & 8259A",
+    "difficulty": "Cơ bản",
+    "outlineId": "P2-06",
+    "prompt": "Trong bảng vector ngắt (IVT), địa chỉ đoạn (`CS`) và độ lệch (`IP`) của `INT 36h` nằm ở các ngăn nhớ nào?",
+    "options": [
+      "IP: 000D8h–000D9h; CS: 000DAh–000DBh",
+      "CS: 000D8h–000D9h; IP: 000DAh–000DBh",
+      "IP: 00144h–00145h; CS: 00146h–00147h",
+      "IP: 00036h–00037h; CS: 00038h–00039h"
+    ],
+    "answer": 0,
+    "explanation": "36h × 4 = D8h. Hai byte thấp (000D8h–000D9h) chứa IP, hai byte cao (000DAh–000DBh) chứa CS."
+  },
+  {
+    "id": "Q31",
+    "type": "single",
+    "topic": "Ngắt, Stack & 8259A",
+    "difficulty": "Cơ bản",
+    "outlineId": "P2-08",
+    "prompt": "Khi một ngắt được kích hoạt, CPU 8086 tự động cất vào ngăn xếp (Stack) những thông tin gì theo thứ tự từ trước đến sau, và khôi phục bằng lệnh nào?",
+    "options": [
+      "AX, BX, CX — khôi phục bằng RET",
+      "FLAGS, CS, IP — khôi phục bằng IRET",
+      "IP, CS, FLAGS — khôi phục bằng RET",
+      "DS, ES, SS — khôi phục bằng POPF"
+    ],
+    "answer": 1,
+    "explanation": "CPU cất lần lượt FLAGS → CS → IP (SP giảm 6) và khôi phục ngược lại khi gặp lệnh IRET ở cuối ISR."
+  },
+  {
+    "id": "Q32",
+    "type": "single",
+    "topic": "Ngắt, Stack & 8259A",
+    "difficulty": "Cơ bản",
+    "outlineId": "P2-15",
+    "prompt": "Lệnh hợp ngữ nào dùng để che (cấm) và không che (cho phép) ngắt cứng `INTR` thông qua bit cờ `IF`?",
+    "options": [
+      "CLI (cấm) và STI (cho phép)",
+      "HLT (cấm) và NOP (cho phép)",
+      "CLD (cấm) và STD (cho phép)",
+      "CLC (cấm) và STC (cho phép)"
+    ],
+    "answer": 0,
+    "explanation": "CLI đặt IF=0 (cấm ngắt cứng che được INTR); STI đặt IF=1 (cho phép INTR)."
+  },
+  {
+    "id": "Q33",
+    "type": "single",
+    "topic": "Ngắt, Stack & 8259A",
+    "difficulty": "Nâng cao",
+    "outlineId": "P3-18",
+    "prompt": "Khởi tạo 8259A (20h/21h): CPU 8086, kích phát sườn, chế độ đơn, IR0=INT 60h, không đệm, Auto EOI, có ICW4, không lồng. Bộ giá trị `(ICW1, ICW2, ICW4)` đúng là:",
+    "options": [
+      "(13h, 60h, 03h)",
+      "(1Bh, 60h, 01h)",
+      "(11h, 60h, 03h)",
+      "(13h, 60h, 1Dh)"
+    ],
+    "answer": 0,
+    "explanation": "ICW1: 0001 0011b = 13h (LTIM=0, SNGL=1, IC4=1); ICW2 = 60h; bỏ qua ICW3; ICW4: 0000 0011b = 03h (SFNM=0, BUF=0, AEOI=1, uPM=1)."
+  },
+  {
+    "id": "Q34",
+    "type": "single",
+    "topic": "Video, Bàn phím & DMA",
+    "difficulty": "Cơ bản",
+    "outlineId": "P2-11",
+    "prompt": "Ở chế độ văn bản, mỗi ký tự trên màn hình chiếm mấy byte trong Video RAM và byte thuộc tính của chữ màu trắng (thường) trên nền đỏ là bao nhiêu?",
+    "options": [
+      "1 byte; 74h",
+      "2 byte; 47h",
+      "2 byte; 74h",
+      "4 byte; 4Eh"
+    ],
+    "answer": 1,
+    "explanation": "Mỗi ký tự chiếm 2 byte (ASCII + thuộc tính). Nền đỏ (0100 = 4h) ở nibble cao, chữ trắng thường (0111 = 7h) ở nibble thấp → 47h."
+  },
+  {
+    "id": "Q35",
+    "type": "calc",
+    "topic": "Video, Bàn phím & DMA",
+    "difficulty": "Trung bình",
+    "outlineId": "P2-17",
+    "prompt": "Card màn hình ở chế độ 02 (`80×25`, `B8000h`). Địa chỉ logic của byte ký tự và byte thuộc tính tại dòng 12, cột 20 (đánh số từ 0) là:",
+    "options": [
+      "B800:07A8h và B800:07A9h",
+      "B800:0F00h và B800:0F01h",
+      "B800:03D4h và B800:03D5h",
+      "B800:0706h và B800:0707h"
+    ],
+    "answer": 0,
+    "explanation": "STT = 12×80 + 20 = 980; Offset = 980×2 = 1960 = 07A8h → ký tự B800:07A8h, thuộc tính B800:07A9h."
+  },
+  {
+    "id": "Q36",
+    "type": "single",
+    "topic": "Video, Bàn phím & DMA",
+    "difficulty": "Trung bình",
+    "outlineId": "P1-23",
+    "prompt": "Ở chế độ văn bản `80×25` (`B8000h`), ký tự ở góc dưới cùng bên trái màn hình (dòng 24, cột 0) có địa chỉ logic là:",
+    "options": [
+      "B800:0000h",
+      "B800:0F00h",
+      "B800:0F9Eh",
+      "B800:0FA0h"
+    ],
+    "answer": 1,
+    "explanation": "(24 × 80 + 0) × 2 = 3840 = 0F00h → B800:0F00h."
+  },
+  {
+    "id": "Q37",
+    "type": "single",
+    "topic": "Video, Bàn phím & DMA",
+    "difficulty": "Cơ bản",
+    "outlineId": "P2-18",
+    "prompt": "Để phân biệt chữ `'a'` (`61h`) và chữ `'A'` (`41h`) từ cùng một mã quét bàn phím, BIOS kiểm tra vùng nhớ nào?",
+    "options": [
+      "Bảng vector ngắt 0000:0000h",
+      "2 byte trạng thái bàn phím tại 0040:0017h và 0040:0018h (Shift, CapsLock...)",
+      "Cổng 61h của 8255A",
+      "Thanh ghi cờ FLAGS của CPU"
+    ],
+    "answer": 1,
+    "explanation": "Ngắt INT 09h kiểm tra bit CapsLock và Left/Right Shift trong 2 byte trạng thái bàn phím 0040:0017h và 0040:0018h."
+  },
+  {
+    "id": "Q38",
+    "type": "single",
+    "topic": "Video, Bàn phím & DMA",
+    "difficulty": "Trung bình",
+    "outlineId": "P2-19",
+    "prompt": "Tại sao trên máy tính IBM PC, 1 lần truyền DMA 8-bit tối đa là `64 KB` còn DMA 16-bit tối đa là `128 KB`?",
+    "options": [
+      "Vì bộ nhớ RAM chỉ có 128 KB",
+      "Vì thanh ghi địa chỉ và thanh ghi đếm của chip 8237 rộng 16 bit (2^16 lần truyền): kênh 8-bit chuyển 1B/lần (64KB), kênh 16-bit chuyển 2B/lần (128KB)",
+      "Vì chip 8237 #2 có bộ đếm 17-bit",
+      "Vì bus ISA chỉ truyền được 64 KB/s"
+    ],
+    "answer": 1,
+    "explanation": "8237 có thanh ghi đếm 16-bit (65,536 lần): kênh 8-bit = 65,536×1B = 64KB; kênh 16-bit = 65,536×2B = 128KB."
+  },
+  {
+    "id": "Q39",
+    "type": "single",
+    "topic": "RS-232, UART 8250 & USB",
+    "difficulty": "Cơ bản",
+    "outlineId": "P2-04",
+    "prompt": "Theo chuẩn RS-232 trên cổng COM máy tính, mức điện áp của logic `0` và logic `1` lần lượt là:",
+    "options": [
+      "Logic 0 = 0V; Logic 1 = +5V",
+      "Logic 0 = +3V..+25V (+12V); Logic 1 = -3V..-25V (-12V)",
+      "Logic 0 = -12V; Logic 1 = +12V",
+      "Logic 0 = -5V; Logic 1 = +5V"
+    ],
+    "answer": 1,
+    "explanation": "RS-232 dùng logic âm: Logic 0 (Space/Start) = +3V..+25V (+12V); Logic 1 (Mark/Idle/Stop) = -3V..-25V (-12V)."
+  },
+  {
+    "id": "Q40",
+    "type": "single",
+    "topic": "RS-232, UART 8250 & USB",
+    "difficulty": "Trung bình",
+    "outlineId": "P2-04",
+    "prompt": "Truyền ký tự `'b'` (`62h = 110 0010b`) với tham số `7 bit dữ liệu, 1 bit dừng, Parity chẵn`. Thứ tự 7 bit dữ liệu truyền đi và giá trị bit Parity `P` là:",
+    "options": [
+      "1100010, P = 0",
+      "0100011 (LSB trước), P = 1",
+      "0100011 (LSB trước), P = 0",
+      "1100010, P = 1"
+    ],
+    "answer": 1,
+    "explanation": "UART truyền LSB trước: 0,1,0,0,0,1,1. Số bit 1 là 3 (lẻ) → Parity chẵn P = 1 để tổng số bit 1 bằng 4."
+  },
+  {
+    "id": "Q41",
+    "type": "single",
+    "topic": "RS-232, UART 8250 & USB",
+    "difficulty": "Cơ bản",
+    "outlineId": "P2-20",
+    "prompt": "Cách nối ghép tối thiểu 3 dây giữa `DTE – DTE` (2 máy tính) và vi mạch chuyển đổi điện áp TTL ↔ RS-232 là:",
+    "options": [
+      "Nối thẳng (2–2, 3–3, 5–5); dùng 74LS245",
+      "Nối chéo (TxD–RxD: 2–3, 3–2, 5–5); dùng MAX232 hoặc MC1488/MC1489",
+      "Nối chéo; dùng 74LS138",
+      "Nối thẳng; dùng 8255A"
+    ],
+    "answer": 1,
+    "explanation": "Hai thiết bị cùng loại DTE–DTE phải nối chéo TxD–RxD (Null-Modem); chuyển đổi mức TTL ↔ RS-232 dùng MAX232 hoặc cặp MC1488/MC1489."
+  },
+  {
+    "id": "Q42",
+    "type": "calc",
+    "topic": "RS-232, UART 8250 & USB",
+    "difficulty": "Trung bình",
+    "outlineId": "P3-14",
+    "prompt": "UART 8250 có `Xin = 1.8432 MHz`. Hệ số chia `N` cần nạp vào `3F8h/3F9h` (khi `DLAB=1`) để đạt tốc độ `4800 bps` và `2400 bps` lần lượt là:",
+    "options": [
+      "12 (000Ch) và 24 (0018h)",
+      "24 (0018h) và 48 (0030h)",
+      "48 (0030h) và 96 (0060h)",
+      "384 (0180h) và 192 (00C0h)"
+    ],
+    "answer": 1,
+    "explanation": "N = 1,843,200 / (16 × Baud) = 115,200 / Baud → 4800 bps: N = 24 (0018h); 2400 bps: N = 48 (0030h)."
+  },
+  {
+    "id": "Q43",
+    "type": "single",
+    "topic": "RS-232, UART 8250 & USB",
+    "difficulty": "Trung bình",
+    "outlineId": "P3-12",
+    "prompt": "Khi dùng `INT 14h / AH = 00h` khởi tạo COM1 ở `9600 baud, N, 8, 1`, giá trị nạp vào `AL` là bao nhiêu?",
+    "options": [
+      "03h",
+      "80h",
+      "0E3h (111 00 0 11b)",
+      "0DAh"
+    ],
+    "answer": 2,
+    "explanation": "D7–D5=111 (9600), D4–D3=00 (No parity), D2=0 (1 stop), D1–D0=11 (8 bit) → 1110 0011b = E3h."
+  },
+  {
+    "id": "Q44",
+    "type": "image",
+    "topic": "RS-232, UART 8250 & USB",
+    "difficulty": "Cơ bản",
+    "outlineId": "P2-14",
+    "image": "assets/images/extracted/usb_p25_0.jpg",
+    "prompt": "Quan sát đầu nối chuẩn USB 4 chân (Type A & Type B) trích từ bài giảng. Cáp USB gồm 4 dây nào và kết nối tối đa bao nhiêu thiết bị với 1 Chủ USB?",
+    "options": [
+      "TxD, RxD, RTS, CTS — tối đa 4 thiết bị",
+      "Vbus (+5V), GND và cặp dây xoắn vi sai D+, D- — tối đa 127 thiết bị",
+      "A0, A1, D0, D1 — tối đa 128 thiết bị",
+      "CLK, DATA, VCC, GND — tối đa 64 thiết bị"
+    ],
+    "answer": 1,
+    "explanation": "Cáp USB có 4 dây: Vbus (+5V), D-, D+ (cặp xoắn truyền vi sai chống nhiễu) và GND; quản lý tối đa 127 thiết bị (địa chỉ 7 bit: 1..127)."
+  },
+  {
+    "id": "Q45",
+    "type": "image",
+    "topic": "CPU 8086 & Địa chỉ hóa",
+    "difficulty": "Cơ bản",
+    "outlineId": "P1-10",
+    "image": "assets/images/extracted/emu8086_p8_1.png",
+    "prompt": "Quan sát cửa sổ Flags của phần mềm EMU8086 ở hình trên. Cờ nào đang ở mức logic `1` và ý nghĩa của cờ đó là gì?",
+    "options": [
+      "CF = 1 (có nhớ tràn không dấu)",
+      "IF = 1 (cho phép nhận ngắt cứng che được INTR)",
+      "ZF = 1 (kết quả bằng 0)",
+      "OF = 1 (tràn số có dấu)"
+    ],
+    "answer": 1,
+    "explanation": "Trong ảnh cửa sổ Flags của EMU8086, duy nhất cờ IF = 1 (màu đỏ) nghĩa là CPU đang ở trạng thái cho phép ngắt cứng che được qua chân INTR."
+  }
+]

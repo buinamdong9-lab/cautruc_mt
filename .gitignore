@@ -1,0 +1,11 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+
+# Installer & archive duplicates not needed for static web hosting
+*.exe
+*.rar
+*.zip
+tailieu/CTMT/

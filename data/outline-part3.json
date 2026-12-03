@@ -1,0 +1,942 @@
+[
+  {
+    "id": "P3-01",
+    "part": 3,
+    "number": 1,
+    "points": 4,
+    "level": "practice",
+    "levelLabel": "Cần luyện tập",
+    "topic": "Đồ họa INT 10h (Chế độ 13h)",
+    "question": "Lập trình hợp ngữ có phần mở rộng là .COM thiết lập màn hình chế độ đồ họa ở chế độ 13h, sau đó vẽ trên màn hình, hình chữ nhật có tọa độ góc trên bên trái là (60, 50) – cột 60, hàng 50. Chiều dài hình chữ nhật có độ rộng 150 điểm ảnh, chiều cao hình chữ nhật 100 điểm ảnh.",
+    "quickAnswer": "Khung `.COM` (`ORG 100h`): gọi `INT 10h` (`AX=0013h`) vào mode đồ họa `320×200`, 256 màu. Dùng hàm `INT 10h / AH=0Ch` (`CX`=cột X, `DX`=hàng Y, `AL`=màu, `BH=0`) vẽ 4 cạnh hình chữ nhật từ góc `(60, 50)` đến góc đối diện `(210, 150)`: cạnh trên (`Y=50, X=60..210`), cạnh dưới (`Y=150, X=60..210`), cạnh trái (`X=60, Y=50..150`), cạnh phải (`X=210, Y=50..150`).",
+    "detailedExplanation": [
+      "1. Phân tích tọa độ hình chữ nhật trong chế độ `13h` (`320 cột × 200 hàng`, `X ∈ [0..319]`, `Y ∈ [0..199]`):",
+      "   • Góc trên trái: `(X1, Y1) = (60, 50)`.",
+      "   • Chiều rộng `W = 150` → `X2 = 60 + 150 = 210` (nếu tính chính xác 150 pixel gồm cả hai đầu mút là `60..209`; viết `60..210` hoặc `60..209` đều hợp lý, ưu tiên ghi rõ chú thích).",
+      "   • Chiều cao `H = 100` → `Y2 = 50 + 100 = 150` (hoặc `50..149`).",
+      "2. Quy trình lập trình `.COM`:",
+      "   • Bước 1: Thiết lập chế độ đồ họa `13h`: `MOV AX, 0013h / INT 10h`.",
+      "   • Bước 2: Vẽ 2 cạnh ngang song song (cạnh trên `DX = 50`, cạnh dưới `DX = 150`) bằng cách cho `CX` chạy từ `60` đến `210`.",
+      "   • Bước 3: Vẽ 2 cạnh dọc song song (cạnh trái `CX = 60`, cạnh phải `CX = 210`) bằng cách cho `DX` chạy từ `50` đến `150`.",
+      "   • Bước 4: Chờ bấm phím (`INT 16h / AH=00h`) để quan sát hình, rồi kết thúc (`INT 21h / AH=4Ch`)."
+    ],
+    "formulas": [
+      "\\text{Mode } 13_h: 320 \\times 200 \\text{ pixel, } 256 \\text{ màu};\\quad X_2 = 60 + 150 = 210,\\; Y_2 = 50 + 100 = 150"
+    ],
+    "diagramId": "",
+    "image": "",
+    "example": "; P3-01: Ve hinh chu nhat (.COM) mode 13h, goc (60,50), rong 150, cao 100\nCODE SEGMENT\nASSUME CS:CODE, DS:CODE\nORG 100h\nBEGIN:\n    MOV AX, 0013h       ; Thiet lap che do do hoa 13h (320x200)\n    INT 10h\n\n    MOV BH, 00h         ; Trang hien thi 0\n    MOV AL, 0Eh         ; Chon mau vang sang (14)\n\n    ; 1. Ve canh tren (Y = 50) va canh duoi (Y = 150), X: 60 -> 210\n    MOV CX, 60\nVE_NGANG:\n    MOV AH, 0Ch\n    MOV DX, 50          ; Canh tren\n    INT 10h\n    MOV DX, 150         ; Canh duoi\n    INT 10h\n    INC CX\n    CMP CX, 210\n    JLE VE_NGANG\n\n    ; 2. Ve canh trai (X = 60) va canh phai (X = 210), Y: 50 -> 150\n    MOV DX, 50\nVE_DOC:\n    MOV AH, 0Ch\n    MOV CX, 60          ; Canh trai\n    INT 10h\n    MOV CX, 210         ; Canh phai\n    INT 10h\n    INC DX\n    CMP DX, 150\n    JLE VE_DOC\n\n    ; Cho nhan 1 phim de xem hinh truoc khi thoat\n    MOV AH, 00h\n    INT 16h\n\n    MOV AH, 4Ch         ; Ket thuc chuong trinh\n    INT 21h\nCODE ENDS\nEND BEGIN",
+    "commonMistakes": [
+      "Đảo nhầm `CX` và `DX`: trong `INT 10h/AH=0Ch`, **`CX` là cột (X)** còn **`DX` là hàng (Y)**.",
+      "Quên đặt `ORG 100h` cho chương trình `.COM`."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Xem Lý thuyết Chuyên đề 8 (Video & INT 10h)",
+        "route": "#/theory?topic=T8"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 3_BaiTap_LT-4d.pdf",
+        "pages": "Trang 1",
+        "pageNum": 1
+      },
+      {
+        "file": "13 video - Time.pdf",
+        "pages": "Slide 33",
+        "pageNum": 33
+      },
+      {
+        "file": "p5.pdf",
+        "pages": "Trang 6 (Câu 4)",
+        "pageNum": 6
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P3-02",
+    "part": 3,
+    "number": 2,
+    "points": 4,
+    "level": "practice",
+    "levelLabel": "Cần luyện tập",
+    "topic": "Đồ họa INT 10h (Vẽ tam giác vuông)",
+    "question": "Lập trình hợp ngữ có phần mở rộng là .COM thiết lập màn hình chế độ đồ họa ở chế độ 13h, sau đó vẽ trên màn hình tam giác vuông có tọa độ góc vuông là (80, 60) – cột 80, hàng 60. Cạnh góc vuông song song trục OX dài 180 điểm ảnh, cạnh góc vuông song song trục OY dài 90 điểm ảnh.",
+    "quickAnswer": "Ba đỉnh tam giác vuông: `A(80, 60)` (góc vuông), `B(260, 60)` (cạnh OX dài `180`: `80+180=260`), `C(80, 150)` (cạnh OY dài `90`: `60+90=150`). Chế độ `13h` (`320×200`) chứa trọn tam giác. Cạnh huyền nối `C(80, 150)` tới `B(260, 60)` có tỷ lệ đẹp **`ΔX / ΔY = 180 / 90 = 2`** → mỗi khi giảm `Y` đi `1` (`DX`), ta vẽ `2` điểm tăng `X` thêm `2` (`CX`, `CX+1`) để cạnh huyền liền nét!",
+    "detailedExplanation": [
+      "1. Xác định tọa độ 3 đỉnh tam giác vuông (đều nằm trong `320×200` của mode `13h`):",
+      "   • Đỉnh góc vuông: `A(80, 60)`.",
+      "   • Đỉnh trên cạnh song song OX (`+180`): `B(260, 60)`.",
+      "   • Đỉnh trên cạnh song song OY (`+90`): `C(80, 150)`.",
+      "2. Phương trình cạnh huyền `CB` từ `(80, 150)` đến `(260, 60)`:",
+      "   • `ΔX = 260 - 80 = +180`; `ΔY = 60 - 150 = -90` → hệ số góc `|ΔX / ΔY| = 2`.",
+      "   • Do đó ở mỗi hàng `Y` giảm từ `150` về `60`, ta vẽ 2 điểm liên tiếp tại `(CX, DX)` và `(CX+1, DX)`, sau đó tăng `CX` lên `2` và giảm `DX` đi `1` → đường chéo hoàn toàn liền nét và chính xác từng điểm ảnh."
+    ],
+    "formulas": [
+      "A(80,60),\\; B(260,60),\\; C(80,150) \\Rightarrow \\frac{\\Delta X}{\\Delta Y} = \\frac{180}{-90} = -2"
+    ],
+    "diagramId": "",
+    "image": "",
+    "example": "; P3-02: Ve tam giac vuong (.COM) mode 13h, A(80,60), B(260,60), C(80,150)\nCODE SEGMENT\nASSUME CS:CODE, DS:CODE\nORG 100h\nBEGIN:\n    MOV AX, 0013h       ; Che do do hoa 13h (320x200)\n    INT 10h\n    MOV BH, 00h\n    MOV AL, 0Fh         ; Mau trang\n\n    ; 1. Ve canh goc vuong AB song song OX: Y=60, X: 80 -> 260\n    MOV CX, 80\n    MOV DX, 60\nCANH_OX:\n    MOV AH, 0Ch\n    INT 10h\n    INC CX\n    CMP CX, 260\n    JLE CANH_OX\n\n    ; 2. Ve canh goc vuong AC song song OY: X=80, Y: 60 -> 150\n    MOV CX, 80\n    MOV DX, 60\nCANH_OY:\n    MOV AH, 0Ch\n    INT 10h\n    INC DX\n    CMP DX, 150\n    JLE CANH_OY\n\n    ; 3. Ve canh huyen tu C(80,150) den B(260,60): moi buoc Y-1, ve 2 pixel X\n    MOV CX, 80\n    MOV DX, 150\nCANH_HUYEN:\n    MOV AH, 0Ch\n    INT 10h             ; Ve (CX, DX)\n    INC CX\n    MOV AH, 0Ch\n    INT 10h             ; Ve (CX+1, DX) de lien net\n    INC CX\n    DEC DX              ; Giam hang di 1\n    CMP DX, 60\n    JGE CANH_HUYEN\n\n    MOV AH, 00h\n    INT 16h\n    MOV AH, 4Ch\n    INT 21h\nCODE ENDS\nEND BEGIN",
+    "commonMistakes": [
+      "Chỉ vẽ 1 pixel mỗi lần tăng `CX` thêm 2 (đường chéo sẽ bị đứt nét chấm cách).",
+      "Tính sai đỉnh `B` hoặc `C` dẫn đến cạnh huyền không khép kín tại `(260, 60)`."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Xem Lý thuyết Chuyên đề 8 (Video)",
+        "route": "#/theory?topic=T8"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 3_BaiTap_LT-4d.pdf",
+        "pages": "Trang 1",
+        "pageNum": 1
+      },
+      {
+        "file": "p5.pdf",
+        "pages": "Trang 11–12 (Câu 9)",
+        "pageNum": 12
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P3-03",
+    "part": 3,
+    "number": 3,
+    "points": 4,
+    "level": "practice",
+    "levelLabel": "Cần luyện tập",
+    "topic": "Đồ họa INT 10h (Vẽ đường gấp khúc)",
+    "question": "Lập trình hợp ngữ có phần mở rộng là .COM thiết lập màn hình chế độ đồ họa ở chế độ 13h, sau đó vẽ trên màn hình đường gấp khúc qua các điểm A(50,300) - cột 50, hàng 300; B(150, 300); C(50,100); D(50, 50).",
+    "quickAnswer": "Đường gấp khúc gồm 3 đoạn: **AB** ngang (`Y=300, X=50..150`), **BC** chéo từ `(150,300)` về `(50,100)` có `ΔX = -100, ΔY = -200` (tỷ lệ `ΔY/ΔX = 2`, mỗi bước `X-1` vẽ 2 điểm `Y-1, Y-2`), và **CD** dọc (`X=50, Y=100..50`). **Lưu ý quan trọng:** Mode `13h` có độ phân giải `320×200` (`Y ∈ [0..199]`), nên đề gốc ghi `Y=300` vượt quá chiều cao 200 của mode `13h` (có thể đề nhầm trục hoặc chế độ `12h` `640×480`); khi đi thi vẫn viết đúng thuật toán theo tọa độ đề bài và ghi chú thêm điều này!",
+    "detailedExplanation": [
+      "1. Phân tích 3 đoạn thẳng cần vẽ theo tọa độ đề bài:",
+      "   • **Đoạn AB** từ `A(50, 300)` đến `B(150, 300)`: Đoạn ngang cố định `DX = 300`, cho `CX` chạy từ `50` đến `150`.",
+      "   • **Đoạn BC** từ `B(150, 300)` đến `C(50, 100)`: `ΔX = 50 - 150 = -100`, `ΔY = 100 - 300 = -200` → tỷ lệ `|ΔY / ΔX| = 2`. Mỗi lần giảm `CX` đi `1`, ta vẽ 2 điểm dọc (`DX` và `DX-1`) rồi giảm `DX` tổng cộng `2` → vẽ chính xác từ `(150,300)` đến `(50,100)`.",
+      "   • **Đoạn CD** từ `C(50, 100)` đến `D(50, 50)`: Đoạn dọc cố định `CX = 50`, cho `DX` giảm từ `100` về `50`.",
+      "2. Lưu ý kỹ thuật khi chạy thực tế trên EMU8086: Chế độ `13h` chuẩn VGA có kích thước `320 × 200` (`Y` tối đa `199`), nên phần có `Y > 199` sẽ bị BIOS bỏ qua khi gọi `INT 10h/AH=0Ch`. Nếu muốn nhìn thấy trọn vẹn đường gấp khúc trên EMU8086 mà giữ nguyên tọa độ `(50,300)`, chỉ cần đổi `AL = 12h` (VGA `640×480`, 16 màu) — nhưng trong bài thi giấy vẫn dùng `AX = 0013h` đúng yêu cầu đề!"
+    ],
+    "formulas": [
+      "AB: Y=300,\\; X: 50\\to 150 \\quad | \\quad BC: \\frac{\\Delta Y}{\\Delta X} = \\frac{-200}{-100} = 2 \\quad | \\quad CD: X=50,\\; Y: 100\\to 50"
+    ],
+    "diagramId": "",
+    "image": "",
+    "example": "; P3-03: Ve duong gap khuc A(50,300)-B(150,300)-C(50,100)-D(50,50) (.COM)\nCODE SEGMENT\nASSUME CS:CODE, DS:CODE\nORG 100h\nBEGIN:\n    MOV AX, 0013h       ; Che do do hoa 13h theo yeu cau de\n                        ; (Luu y: 13h la 320x200; test du Y=300 dung 0012h)\n    INT 10h\n    MOV BH, 00h\n    MOV AL, 0Ch         ; Mau do sang\n\n    ; 1. Doan AB: (50,300) -> (150,300)\n    MOV CX, 50\n    MOV DX, 300\nVE_AB:\n    MOV AH, 0Ch\n    INT 10h\n    INC CX\n    CMP CX, 150\n    JLE VE_AB\n\n    ; 2. Doan BC: (150,300) -> (50,100), ty le dY/dX = 2\n    MOV CX, 150\n    MOV DX, 300\nVE_BC:\n    MOV AH, 0Ch\n    INT 10h             ; Ve (CX, DX)\n    DEC DX\n    MOV AH, 0Ch\n    INT 10h             ; Ve (CX, DX-1) de lien net\n    DEC DX\n    DEC CX              ; Giam X di 1 sau moi 2 buoc Y\n    CMP CX, 50\n    JGE VE_BC\n\n    ; 3. Doan CD: (50,100) -> (50,50)\n    MOV CX, 50\n    MOV DX, 100\nVE_CD:\n    MOV AH, 0Ch\n    INT 10h\n    DEC DX\n    CMP DX, 50\n    JGE VE_CD\n\n    MOV AH, 00h\n    INT 16h\n    MOV AH, 4Ch\n    INT 21h\nCODE ENDS\nEND BEGIN",
+    "commonMistakes": [
+      "Nhầm hướng bước đi của đoạn BC (cả `CX` và `DX` đều phải **giảm** từ `(150,300)` về `(50,100)`).",
+      "Nhầm tỷ lệ `ΔY/ΔX = 2` thành giảm `CX` 2 lần mỗi lần giảm `DX`."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Xem Lý thuyết Chuyên đề 8 (Video)",
+        "route": "#/theory?topic=T8"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 3_BaiTap_LT-4d.pdf",
+        "pages": "Trang 1",
+        "pageNum": 1
+      },
+      {
+        "file": "13 video - Time.pdf",
+        "pages": "Slide 33",
+        "pageNum": 33
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P3-04",
+    "part": 3,
+    "number": 4,
+    "points": 4,
+    "level": "practice",
+    "levelLabel": "Cần luyện tập",
+    "topic": "Hiển thị chuỗi văn bản INT 10h / AH=13h",
+    "question": "Lập trình hợp ngữ có phần mở rộng là .COM sử dụng ngắt INT 10h/AH=0 thiết lập chế độ màn hình 03. Sau đó, sử dụng ngắt INT 10h/AH=13h để hiển thị lên màn hình bắt đầu tại vị trí cột 30, dòng 12, chuỗi ký tự 'CAU TRUC MAY TINH' có thuộc tính chữ màu đỏ, nền màu vàng (E4h) và mỗi từ được hiển thị trên một dòng và căn lề trái (tọa độ cột ký tự đầu của các từ bằng nhau và đều bằng 30).",
+    "quickAnswer": "Đặt chế độ màn hình `03h` (`MOV AX, 0003h / INT 10h`). Vì là file `.COM`, `ES = CS` đã sẵn sàng cho `INT 10h / AH=13h` (`ES:BP` trỏ chuỗi). Hiển thị 4 từ riêng biệt (`'CAU'` dài 3, `'TRUC'` dài 4, `'MAY'` dài 3, `'TINH'` dài 4) với `AL=01h`, `BH=00h`, `BL=0E4h`, giữ nguyên `DL=30` (cột 30) và tăng `DH` lần lượt `12, 13, 14, 15`.",
+    "detailedExplanation": [
+      "1. Tham số của hàm `INT 10h / AH = 13h` (hiển thị chuỗi có thuộc tính màu):",
+      "   • `AH = 13h`, `AL = 00h` hoặc `01h` (thuộc tính lấy trong `BL`; `01h` có cập nhật con trỏ).",
+      "   • `BH = 00h` (trang video 0), `BL = 0E4h` (thuộc tính chữ đỏ, nền vàng theo đề).",
+      "   • `CX` = số ký tự của từ cần in.",
+      "   • `DH` = tọa độ dòng (`12, 13, 14, 15`), `DL = 30` (cột 30 cố định để căn lề trái).",
+      "   • `ES:BP` = địa chỉ đầu của từ (trong `.COM`, `ES = CS` nên chỉ cần `LEA BP, TUx`; viết rõ `PUSH CS / POP ES` cho chắc chắn).",
+      "2. Cách tổ chức gọn gàng: Khai báo 4 chuỗi `'CAU'`, `'TRUC'`, `'MAY'`, `'TINH'` (hoặc duyệt chuỗi tách theo dấu cách `20h`) và gọi 1 chương trình con `IN_TU` 4 lần, mỗi lần tăng `DH` lên 1."
+    ],
+    "formulas": [],
+    "diagramId": "video_attr_byte",
+    "image": "",
+    "example": "; P3-04: Hien thi 'CAU TRUC MAY TINH' moi tu 1 dong, cot 30, dong 12..15, mau E4h\nCODE SEGMENT\nASSUME CS:CODE, DS:CODE, ES:CODE\nORG 100h\nBEGIN:\n    PUSH CS\n    POP ES              ; Dam bao ES = CS cho INT 10h/AH=13h\n\n    ; 1. Thiet lap che do man hinh 03h (van ban 80x25, 16 mau)\n    MOV AH, 00h\n    MOV AL, 03h\n    INT 10h\n\n    ; 2. In tung tu, can le trai tai cot 30 (DL=30), dong tang dan tu 12\n    MOV DH, 12          ; Dong bat dau = 12\n    MOV DL, 30          ; Cot co dinh = 30\n    MOV BH, 00h         ; Trang 0\n    MOV BL, 0E4h        ; Thuoc tinh: nen vang, chu do\n\n    LEA BP, TU1         ; 'CAU' (3 ky tu) tai (30, 12)\n    MOV CX, 3\n    CALL IN_TU\n\n    INC DH              ; Dong 13\n    LEA BP, TU2         ; 'TRUC' (4 ky tu) tai (30, 13)\n    MOV CX, 4\n    CALL IN_TU\n\n    INC DH              ; Dong 14\n    LEA BP, TU3         ; 'MAY' (3 ky tu) tai (30, 14)\n    MOV CX, 3\n    CALL IN_TU\n\n    INC DH              ; Dong 15\n    LEA BP, TU4         ; 'TINH' (4 ky tu) tai (30, 15)\n    MOV CX, 4\n    CALL IN_TU\n\n    MOV AH, 4Ch         ; Ket thuc\n    INT 21h\n\nIN_TU PROC NEAR\n    MOV AH, 13h\n    MOV AL, 01h         ; Thuoc tinh trong BL, cap nhat con tro\n    INT 10h\n    RET\nIN_TU ENDP\n\nTU1 DB 'CAU'\nTU2 DB 'TRUC'\nTU3 DB 'MAY'\nTU4 DB 'TINH'\nCODE ENDS\nEND BEGIN",
+    "commonMistakes": [
+      "Nhầm `BP` sang `DX` (hàm `INT 10h/AH=13h` dùng **`ES:BP`** trỏ chuỗi, còn `DX` chứa tọa độ `DH=dòng, DL=cột`!).",
+      "Quên ghi số `0` trước `E4h` trong MASM/EMU8086 (`0E4h` hợp lệ, còn `E4h` trình dịch hiểu nhầm là tên biến!)."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Mở Công cụ Byte thuộc tính màu",
+        "route": "#/tools?tool=vram"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 3_BaiTap_LT-4d.pdf",
+        "pages": "Trang 1",
+        "pageNum": 1
+      },
+      {
+        "file": "13 video - Time.pdf",
+        "pages": "Slide 42–44",
+        "pageNum": 42
+      },
+      {
+        "file": "p5.pdf",
+        "pages": "Trang 3 (Câu 1)",
+        "pageNum": 3
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P3-05",
+    "part": 3,
+    "number": 5,
+    "points": 4,
+    "level": "practice",
+    "levelLabel": "Cần luyện tập",
+    "topic": "Hiển thị đường chéo bằng INT 10h / AH=13h",
+    "question": "Lập trình hợp ngữ có phần mở rộng là .COM sử dụng ngắt INT 10h/AH=0 để đặt chế độ màn hình là 02h. Sau đó, sử dụng ngắt INT 10h/AH=13h để hiển thị lên màn hình máy tính dòng chữ: 'HOCVIENKTQS' có thuộc tính là nền đỏ chữ vàng (4Eh) bắt đầu tại vị trí cột 15, dòng 6 và các ký tự hiển thị dạng đường chéo (ký tự sau có cột và dòng tăng thêm một so với ký tự trước).",
+    "quickAnswer": "Đặt chế độ màn hình `02h` (`MOV AX, 0002h / INT 10h`). Xâu `'HOCVIENKTQS'` dài **11 ký tự**. Khởi tạo `SI = 11` (biến đếm vòng lặp), `BP = OFFSET CHUOI`, `DH = 6` (dòng), `DL = 15` (cột), `BH = 00h`, `BL = 4Eh`. Trong mỗi vòng lặp gọi `INT 10h / AH=13h, AL=00h, CX=1` để in đúng 1 ký tự tại `(DL, DH)`, sau đó `INC BP`, `INC DH`, `INC DL`, `DEC SI`, lặp khi `SI ≠ 0`.",
+    "detailedExplanation": [
+      "1. Lưu ý khi dùng `INT 10h/AH=13h` trong vòng lặp: Vì thanh ghi `CX` bắt buộc dùng làm độ dài chuỗi (`CX = 1` mỗi lần in 1 ký tự), ta **không dùng `CX`** làm biến đếm vòng lặp (hoặc phải `PUSH CX / POP CX`), mà dùng **`SI = 11`** làm bộ đếm để code sạch và không xung đột.",
+      "2. Bước tiến đường chéo: Ký tự đầu `'H'` tại `(cột 15, dòng 6)`, `'O'` tại `(16, 7)`, ..., ký tự thứ 11 `'S'` tại `(25, 16)` (hoàn toàn nằm gọn trong màn hình `80×25`)."
+    ],
+    "formulas": [],
+    "diagramId": "",
+    "image": "",
+    "example": "; P3-05: In 'HOCVIENKTQS' dang duong cheo dung INT 10h/AH=13h, mau 4Eh\nCODE SEGMENT\nASSUME CS:CODE, DS:CODE, ES:CODE\nORG 100h\nBEGIN:\n    PUSH CS\n    POP ES              ; ES = CS cho INT 10h/AH=13h\n\n    ; 1. Dat che do man hinh 02h (van ban 80x25)\n    MOV AH, 00h\n    MOV AL, 02h\n    INT 10h\n\n    ; 2. Khoi tao tham so in duong cheo\n    LEA BP, CHUOI       ; ES:BP tro toi ky tu dau tien\n    MOV SI, 11          ; Do dai 'HOCVIENKTQS' = 11 ky tu\n    MOV DH, 6           ; Dong bat dau = 6\n    MOV DL, 15          ; Cot bat dau = 15\n    MOV BH, 00h         ; Trang 0\n    MOV BL, 4Eh         ; Nen do, chu vang sang\n\nLAP:\n    MOV AH, 13h         ; Ham in chuoi co thuoc tinh\n    MOV AL, 00h         ; Khong cap nhat con tro\n    MOV CX, 1           ; In tung ky tu mot\n    INT 10h\n\n    INC BP              ; Tro sang ky tu tiep theo\n    INC DH              ; Dong tang them 1\n    INC DL              ; Cot tang them 1\n    DEC SI              ; Giam bo dem\n    JNZ LAP\n\n    MOV AH, 4Ch         ; Ket thuc\n    INT 21h\n\nCHUOI DB 'HOCVIENKTQS'\nCODE ENDS\nEND BEGIN",
+    "commonMistakes": [
+      "Dùng `CX` làm biến đếm vòng lặp nhưng lại gán `CX = 1` cho `INT 10h/AH=13h` gây sai số lần lặp!",
+      "Đếm nhầm độ dài `'HOCVIENKTQS'` (đếm kỹ: H-O-C-V-I-E-N-K-T-Q-S = **11 ký tự**)."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Xem Câu tương tự bằng AH=0Eh (Phần 3 – Câu 6)",
+        "route": "#/outline?id=P3-06"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 3_BaiTap_LT-4d.pdf",
+        "pages": "Trang 1",
+        "pageNum": 1
+      },
+      {
+        "file": "13 video - Time.pdf",
+        "pages": "Slide 42–44",
+        "pageNum": 42
+      },
+      {
+        "file": "Huong dan EMUx86.pdf",
+        "pages": "Trang 16",
+        "pageNum": 16
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P3-06",
+    "part": 3,
+    "number": 6,
+    "points": 4,
+    "level": "practice",
+    "levelLabel": "Cần luyện tập",
+    "topic": "Hiển thị đường chéo bằng INT 10h / AH=02h & 0Eh",
+    "question": "Lập trình hợp ngữ có phần mở rộng là .COM sử dụng ngắt INT 10h/AH=0 để đặt chế độ màn hình là 02h. Sau đó, sử dụng ngắt INT 10h/AH=0Eh để hiển thị lên màn hình máy tính các ký tự của xâu: 'HOCVIENKTQS', sử dụng INT10h/AH=02h đặt vị trí hiển thị các ký tự của xâu trên, ký tự đầu hiển thị tại vị trí cột 12, dòng 5 và các ký tự của xâu trên được hiển thị dạng đường chéo (ký tự sau có cột và dòng tăng thêm một so với ký tự trước).",
+    "quickAnswer": "Đặt chế độ màn hình `02h` (`INT 10h/AH=00h`). Dùng `SI` trỏ chuỗi `'HOCVIENKTQS'`, `CX = 11`, `DH = 5` (dòng), `DL = 12` (cột), `BH = 0`. Mỗi vòng lặp: (1) gọi `INT 10h / AH=02h` đặt con trỏ tại `(DL, DH)`; (2) nạp `AL = [SI]` và gọi `INT 10h / AH=0Eh` in ký tự; (3) tăng `SI`, `DH`, `DL` và dùng `LOOP`.",
+    "detailedExplanation": [
+      "1. Phân biệt với Câu 5: Câu 6 dùng cặp hàm **`INT 10h / AH=02h`** (đặt vị trí con trỏ tại `DH=dòng, DL=cột, BH=trang`) kết hợp **`INT 10h / AH=0Eh`** (ghi ký tự kiểu teletype có mã ASCII trong `AL`, trang `BH`).",
+      "2. Do cả `AH=02h` và `AH=0Eh` đều không đụng tới thanh ghi `CX`, ta có thể dùng trực tiếp `CX = 11` kết hợp lệnh `LOOP LAP` rất gọn gàng.",
+      "3. Tọa độ hiển thị chạy từ `(cột 12, dòng 5)` đến `(cột 22, dòng 15)`."
+    ],
+    "formulas": [],
+    "diagramId": "",
+    "image": "",
+    "example": "; P3-06: In 'HOCVIENKTQS' duong cheo dung INT 10h/AH=02h va AH=0Eh\nCODE SEGMENT\nASSUME CS:CODE, DS:CODE\nORG 100h\nBEGIN:\n    ; 1. Dat che do man hinh 02h\n    MOV AH, 00h\n    MOV AL, 02h\n    INT 10h\n\n    ; 2. Khoi tao con tro va bo dem\n    LEA SI, CHUOI       ; SI tro dau chuoi\n    MOV CX, 11          ; 11 ky tu\n    MOV DH, 5           ; Dong bat dau = 5\n    MOV DL, 12          ; Cot bat dau = 12\n    MOV BH, 00h         ; Trang 0\n\nLAP:\n    MOV AH, 02h         ; Dat vi tri con tro tai (DL, DH)\n    INT 10h\n\n    MOV AL, [SI]        ; Lay ma ASCII ky tu hien tai\n    MOV AH, 0Eh         ; Hien thi ky tu trong AL\n    INT 10h\n\n    INC SI              ; Ky tu tiep theo\n    INC DH              ; Tang dong len 1\n    INC DL              ; Tang cot len 1\n    LOOP LAP            ; Giam CX, lap neu CX != 0\n\n    MOV AH, 4Ch         ; Ket thuc\n    INT 21h\n\nCHUOI DB 'HOCVIENKTQS'\nCODE ENDS\nEND BEGIN",
+    "commonMistakes": [
+      "Quên đặt `BH = 00h` (trang hiển thị 0) trước khi gọi `INT 10h/AH=02h`.",
+      "Gán nhầm `DH = 12, DL = 5` (đảo cột và dòng — nhớ `DH` = hàng/dòng, `DL` = cột!)."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Xem Lý thuyết Chuyên đề 8 (INT 10h)",
+        "route": "#/theory?topic=T8"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 3_BaiTap_LT-4d.pdf",
+        "pages": "Trang 1–2",
+        "pageNum": 1
+      },
+      {
+        "file": "13 video - Time.pdf",
+        "pages": "Slide 37, 40",
+        "pageNum": 37
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P3-07",
+    "part": 3,
+    "number": 7,
+    "points": 4,
+    "level": "practice",
+    "levelLabel": "Cần luyện tập",
+    "topic": "Nhập/Xuất chuỗi (INT 21h, INT 16h, INT 10h)",
+    "question": "Lập trình hợp ngữ có phần mở rộng là .COM sử dụng ngắt INT 21h/AH=9 hiển thị thông báo: 'Nhap vao chuoi ky tu:'. Sau đó, dùng ngắt INT16h/AH=00 để đọc ký tự từ bàn phím và hiện ký tự nó ra màn hình bằng ngắt INT 10h/AH=0Eh và lưu các ký nhận được vào mảng A. Quá trình nhập ký tự trên kết thúc khi ấn phím ENTER có mã ASCII là 0Dh. Sau khi nhấn ENTER thực hiện xuống dòng mới (mã ASCII hai ký tự xuống dòng là 0Dh, 0Ah) rồi hiển thị lên thông báo: 'Chuoi ky tu nhap vao la:' sau đó hiển thị chuỗi ký tự nhập vào đã lưu trong mảng A ở trên.",
+    "quickAnswer": "Dùng `INT 21h/AH=09h` in `'Nhap vao chuoi ky tu:$'`. Khởi tạo `LEA SI, A`. Lặp: gọi `INT 16h/AH=00h` đọc phím vào `AL`; nếu `AL == 0Dh` (ENTER) thì thoát vòng lặp; ngược lại lưu `[SI], AL`, tăng `SI`, và gọi `INT 10h/AH=0Eh` hiện ký tự vừa nhập. Sau khi nhấn ENTER: ghi `'$'` vào cuối mảng `A` (`MOV BYTE PTR [SI], '$'`), in xuống dòng (`0Dh, 0Ah`), in thông báo 2 và gọi `INT 21h/AH=09h` với `LEA DX, A` để hiển thị lại chuỗi.",
+    "detailedExplanation": [
+      "1. Các ngắt đề bài chỉ định bắt buộc phải dùng đúng:",
+      "   • Hiển thị thông báo: `INT 21h / AH = 09h` (chuỗi kết thúc bằng `'$'`).",
+      "   • Đọc phím không hiện tự động: `INT 16h / AH = 00h` → trả về mã ASCII trong `AL` (mã quét trong `AH`).",
+      "   • Hiển thị từng ký tự vừa gõ: `INT 10h / AH = 0Eh` (mã ASCII trong `AL`, `BH = 0`).",
+      "2. Kỹ thuật lưu mảng `A` và in lại gọn nhất: Khi kết thúc bằng phím ENTER (`0Dh`), ta ghi thêm ký tự kết thúc chuỗi `'$'` vào `[SI]` rồi dùng chính `INT 21h / AH = 09h` với `DX = OFFSET A` (hoặc lưu độ dài và lặp in bằng `INT 10h / AH = 0Eh`) để hiển thị lại toàn bộ mảng `A`."
+    ],
+    "formulas": [],
+    "diagramId": "",
+    "image": "",
+    "example": "; P3-07: Nhap chuoi bang INT 16h/00h, hien INT 10h/0Eh, luu mang A va in lai\nCODE SEGMENT\nASSUME CS:CODE, DS:CODE\nORG 100h\nBEGIN:\n    ; 1. Hien thi thong bao 1\n    MOV AH, 09h\n    LEA DX, TB1\n    INT 21h\n\n    ; 2. Doc tung ky tu, hien ra man hinh va luu vao mang A\n    LEA SI, A\n    MOV BH, 00h         ; Trang 0 cho INT 10h/0Eh\nNHAP_LAP:\n    MOV AH, 00h         ; Doc phim (AL = ma ASCII)\n    INT 16h\n    CMP AL, 0Dh         ; Co phai phim ENTER (0Dh) khong?\n    JE KET_THUC_NHAP\n\n    MOV [SI], AL        ; Luu ky tu vao mang A\n    INC SI\n\n    MOV AH, 0Eh         ; Hien ky tu vua nhap ra man hinh\n    INT 10h\n    JMP NHAP_LAP\n\nKET_THUC_NHAP:\n    MOV BYTE PTR [SI], '$' ; Gan ky tu ket thuc chuoi '$' cho mang A\n\n    ; 3. Xuong dong moi (0Dh, 0Ah)\n    MOV AH, 09h\n    LEA DX, XUONG_DONG\n    INT 21h\n\n    ; 4. Hien thi thong bao 2 va chuoi trong mang A\n    MOV AH, 09h\n    LEA DX, TB2\n    INT 21h\n\n    MOV AH, 09h\n    LEA DX, A\n    INT 21h\n\n    MOV AH, 4Ch         ; Ket thuc\n    INT 21h\n\nTB1        DB 'Nhap vao chuoi ky tu:$'\nTB2        DB 'Chuoi ky tu nhap vao la:$'\nXUONG_DONG DB 0Dh, 0Ah, '$'\nA          DB 100 DUP(?)\nCODE ENDS\nEND BEGIN",
+    "commonMistakes": [
+      "Quên gắn ký tự `'$'` ở cuối mảng `A` trước khi in bằng `INT 21h/AH=09h` (sẽ in tràn rác bộ nhớ!).",
+      "Dùng nhầm `INT 21h/AH=01h` thay vì đúng yêu cầu đề bài là `INT 16h/AH=00h` + `INT 10h/AH=0Eh`."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Xem mã mẫu inxau.asm trong Thư viện",
+        "route": "#/library"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 3_BaiTap_LT-4d.pdf",
+        "pages": "Trang 2",
+        "pageNum": 2
+      },
+      {
+        "file": "13 ban phim - Time.pdf",
+        "pages": "Phần INT 16h",
+        "pageNum": 1
+      },
+      {
+        "file": "13 video - Time.pdf",
+        "pages": "Slide 40",
+        "pageNum": 40
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P3-08",
+    "part": 3,
+    "number": 8,
+    "points": 4,
+    "level": "practice",
+    "levelLabel": "Cần luyện tập",
+    "topic": "Hiển thị cột ký tự INT 10h / AH=02h & 09h",
+    "question": "Lập trình hợp ngữ có phần mở rộng là .COM ngắt INT 10h/AH=0 thiết lập màn hình chế độ 0, sau đó sử dụng ngắt INT 10h/AH =02h để đặt vị trí con trỏ và ngắt INT 10h/AH=09 hiển thị lên màn hình ký tự bắt đầu tại vị trí có toạ độ là cột 20, hàng 12 lần lượt 6 ký tự có mã ASCII như sau: 31h, 32h, 33h, 34h, 35h, 36h, với thuộc tính chữ trắng trên nền đỏ (47h) trên cùng một cột 20.",
+    "quickAnswer": "Đặt màn hình chế độ `00h` (`MOV AX, 0000h / INT 10h`, văn bản `40×25`). Khởi tạo: `SI = 6` (số ký tự), `DL = 20` (cột 20 cố định), `DH = 12` (hàng đầu tiên), `AL = 31h` (mã ASCII `'1'`, sau mỗi vòng `INC AL` tới `36h`), `BH = 0`, `BL = 47h`. Trong vòng lặp: đặt con trỏ bằng `INT 10h/AH=02h`, in 1 ký tự có thuộc tính bằng `INT 10h/AH=09h` (`CX = 1`), sau đó `INC DH`, `INC AL`, `DEC SI`, lặp tới khi đủ 6 ký tự.",
+    "detailedExplanation": [
+      "1. Nhận xét quy luật mã ASCII: `31h, 32h, 33h, 34h, 35h, 36h` tương ứng `'1', '2', '3', '4', '5', '6'` — mỗi ký tự sau tăng thêm đúng `1` so với ký tự trước → chỉ cần bắt đầu từ `AL = 31h` và tăng `INC AL` sau mỗi vòng (chú ý lưu/khôi phục `AL` nếu cần vì `INT 10h/AH=02h` không làm thay đổi `AL`).",
+      "2. Tọa độ hiển thị trên cùng một cột 20: Cố định `DL = 20`, tăng `DH` từ `12` đến `17` (`(20,12)` .. `(20,17)`).",
+      "3. Tham số `INT 10h/AH=09h`: `AL` = mã ASCII, `BH = 00h`, `BL = 47h` (chữ trắng nền đỏ), `CX = 0001h` (in 1 lần tại vị trí con trỏ; do `CX` bận nên dùng `SI = 6` làm bộ đếm vòng lặp)."
+    ],
+    "formulas": [],
+    "diagramId": "video_attr_byte",
+    "image": "",
+    "example": "; P3-08: Mode 00h, in cot 6 ky tu 31h..36h ('1'..'6') tai cot 20, hang 12..17, mau 47h\nCODE SEGMENT\nASSUME CS:CODE, DS:CODE\nORG 100h\nBEGIN:\n    ; 1. Thiet lap man hinh che do 00h (40x25, 16 mau)\n    MOV AH, 00h\n    MOV AL, 00h\n    INT 10h\n\n    ; 2. Khoi tao toa do, ma ASCII dau va thuoc tinh\n    MOV DH, 12          ; Hang bat dau = 12\n    MOV DL, 20          ; Cot co dinh = 20\n    MOV BH, 00h         ; Trang 0\n    MOV BL, 47h         ; Chu trang tren nen do\n    MOV AL, 31h         ; Ma ASCII ky tu dau tien ('1')\n    MOV SI, 6           ; So luong ky tu = 6\n\nLAP:\n    MOV AH, 02h         ; Dat con tro tai (DL=20, DH)\n    INT 10h\n\n    MOV AH, 09h         ; Hien ky tu trong AL co thuoc tinh BL\n    MOV CX, 1           ; Lap 1 lan\n    INT 10h\n\n    INC DH              ; Xuong hang tiep theo (cung cot 20)\n    INC AL              ; Ma ASCII ke tiep (31h -> 32h -> ... -> 36h)\n    DEC SI\n    JNZ LAP\n\n    MOV AH, 4Ch         ; Ket thuc\n    INT 21h\nCODE ENDS\nEND BEGIN",
+    "commonMistakes": [
+      "Quên rằng `INT 10h/AH=09h` không tự tăng con trỏ và bắt buộc phải nạp `CX = 1`.",
+      "Dùng `CX` làm bộ đếm vòng lặp trùng với `CX = 1` của hàm `AH=09h`."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Xem Lý thuyết Chuyên đề 8 (INT 10h)",
+        "route": "#/theory?topic=T8"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 3_BaiTap_LT-4d.pdf",
+        "pages": "Trang 2",
+        "pageNum": 2
+      },
+      {
+        "file": "13 video - Time.pdf",
+        "pages": "Slide 35–37",
+        "pageNum": 35
+      },
+      {
+        "file": "p5.pdf",
+        "pages": "Trang 4, 8 (Câu 2, 6)",
+        "pageNum": 4
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P3-09",
+    "part": 3,
+    "number": 9,
+    "points": 4,
+    "level": "practice",
+    "levelLabel": "Cần luyện tập",
+    "topic": "Điều khiển loa PC qua cổng 61h (8255A)",
+    "question": "Lập trình hợp ngữ có phần mở rộng là .COM sử dụng ngắt INT 21h/AH=09h để hiển thị lên thông báo 'Nhan b de bat loa, nhan t de tat loa:' và ngắt INT 21h/AH=1 liên tục đọc dữ liệu từ bàn phím. Nếu ký tự được nhấn là 'b' thì bật loa bằng cách đặt 2 bit D1, D0 của cổng PB với địa chỉ 61h đều bằng 1. Nếu có phím 't' được nhấn thì loa tắt bằng cách xóa 2 bit D1, D0 của cổng 61h. Nếu phím bất kỳ được nhấn khác 'b' và 't' thì không xử lý gì. Quá trình trên lặp đi lặp lại cho đến khi nhấn phím ESC (mã ASCII là 1Bh) thì tắt loa và kết thúc chương trình.",
+    "quickAnswer": "In thông báo bằng `INT 21h/AH=09h`. Lặp vô hạn đọc phím `INT 21h/AH=01h` (mã ASCII vào `AL`): so sánh `AL` với `'b'` → bật loa (`IN AL, 61h / OR AL, 03h / OUT 61h, AL`); so sánh với `'t'` → tắt loa (`IN AL, 61h / AND AL, 0FCh / OUT 61h, AL`); so sánh với `1Bh` (ESC) → tắt loa (`AND AL, 0FCh`) rồi thoát (`INT 21h/AH=4Ch`); phím khác thì quay lại vòng lặp.",
+    "detailedExplanation": [
+      "1. Nguyên lý thao tác bit không làm hỏng các bit khác (`D2–D7`) của cổng `61h` (PB của 8255A trên PC):",
+      "   • **Bật loa (đặt `D1=1, D0=1`, giữ nguyên `D7–D2`):** Đọc cổng `61h`, thực hiện phép **`OR AL, 03h`** (`0000 0011b`) rồi ghi lại ra cổng `61h`.",
+      "   • **Tắt loa (xóa `D1=0, D0=0`, giữ nguyên `D7–D2`):** Đọc cổng `61h`, thực hiện phép **`AND AL, 0FCh`** (`1111 1100b`) rồi ghi lại ra cổng `61h`.",
+      "2. Luồng điều khiển vòng lặp phím: Đọc phím bằng `INT 21h/AH=01h`, lần lượt kiểm tra `'b'`, `'t'`, `1Bh` (ESC). Đặc biệt khi nhấn **ESC (`1Bh`)**, phải **tắt loa trước** rồi mới kết thúc chương trình về DOS."
+    ],
+    "formulas": [
+      "\\text{Bật loa: } \\text{PORT}[61_h] \\leftarrow \\text{PORT}[61_h] \\;\\text{OR}\\; 03_h \\quad (0000\\,0011_2)",
+      "\\text{Tắt loa: } \\text{PORT}[61_h] \\leftarrow \\text{PORT}[61_h] \\;\\text{AND}\\; \\text{FC}_h \\quad (1111\\,1100_2)"
+    ],
+    "diagramId": "",
+    "image": "",
+    "example": "; P3-09: Bat/tat loa PC qua cong 61h (PB0, PB1) bang phim 'b', 't', ESC\nCODE SEGMENT\nASSUME CS:CODE, DS:CODE\nORG 100h\nBEGIN:\n    ; 1. Hien thi thong bao huong dan\n    MOV AH, 09h\n    LEA DX, TB\n    INT 21h\n\nVONG_LAP:\n    MOV AH, 01h         ; Doc 1 ky tu tu ban phim (co hien thi), ma ASCII -> AL\n    INT 21h\n\n    CMP AL, 'b'         ; Phim 'b' -> bat loa\n    JE BAT_LOA\n    CMP AL, 't'         ; Phim 't' -> tat loa\n    JE TAT_LOA\n    CMP AL, 1Bh         ; Phim ESC (1Bh) -> tat loa va ket thuc\n    JE THOAT\n    JMP VONG_LAP        ; Phim khac -> bo qua, lap lai\n\nBAT_LOA:\n    IN AL, 61h          ; Doc trang thai hien tai cong PB (61h)\n    OR AL, 03h          ; Dat D1=1, D0=1 (0000 0011b)\n    OUT 61h, AL         ; Ghi ra cong 61h\n    JMP VONG_LAP\n\nTAT_LOA:\n    IN AL, 61h\n    AND AL, 0FCh        ; Xoa D1=0, D0=0 (1111 1100b), giu nguyen D7..D2\n    OUT 61h, AL\n    JMP VONG_LAP\n\nTHOAT:\n    IN AL, 61h          ; Tat loa truoc khi thoat\n    AND AL, 0FCh\n    OUT 61h, AL\n\n    MOV AH, 4Ch         ; Ket thuc chuong trinh\n    INT 21h\n\nTB DB 'Nhan b de bat loa, nhan t de tat loa:$'\nCODE ENDS\nEND BEGIN",
+    "commonMistakes": [
+      "Ghi thẳng `MOV AL, 03h / OUT 61h, AL` hoặc `MOV AL, 00h / OUT 61h, AL` (làm xóa mất các bit điều khiển RAM/bàn phím `D2–D7` trên cổng `61h`! Phải đọc `IN` rồi `OR`/`AND`!).",
+      "Quên tắt loa ở nhánh nhấn phím ESC (`1Bh`)."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Thử mô phỏng lệnh IN/OUT 61h trên 8086",
+        "route": "#/sim-8086?preset=speaker_61h"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 3_BaiTap_LT-4d.pdf",
+        "pages": "Trang 2",
+        "pageNum": 2
+      },
+      {
+        "file": "10_Dinhthoi_8253 - Time.pdf",
+        "pages": "Slide 47",
+        "pageNum": 47
+      },
+      {
+        "file": "9.IO_8255 s1 - Time.pdf",
+        "pages": "Slide 62",
+        "pageNum": 62
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P3-10",
+    "part": 3,
+    "number": 10,
+    "points": 4,
+    "level": "practice",
+    "levelLabel": "Cần luyện tập",
+    "topic": "Lập trình vi mạch 8255A",
+    "question": "Cho địa chỉ các cổng PA, PB, PC, thanh ghi điều khiển của 8255 lần lượt là 60h, 61h, 62h, 63h lập trình cài đặt cổng PA là cổng vào, cổng PB là cổng ra, 4 bit thấp PCL của PC là vào, 4 bit cao PCU của PC là ra, các chân PA.0, PA.1, PA.2 của PA được nối với tương ứng nút nhấn K0, K1,K2 (K0, K1,K2 nhấn sẽ nối đất) và lập trình thực hiện khi nhấn nút K0 ghi giá trị 0x55 ra PB, nhấn nút K1 thì ghi giá trị 0AAh ra PB, nhấn giữ K2 thì reset PB (PB=0), đồng thời đọc dữ liệu từ PCL ghi ra PCU.",
+    "quickAnswer": "Tính từ điều khiển 8255A (Mode 0): `D7=1` (I/O), `D6D5=00` (Nhóm A Mode 0), `D4=1` (PA vào), `D3=0` (PCU ra), `D2=0` (Nhóm B Mode 0), `D1=0` (PB ra), `D0=1` (PCL vào) → **`1001 0001b = 91h`** xuất ra `63h`. Vì nút K0–K2 **nhấn sẽ nối đất (mức logic `0` = được nhấn)**: đọc PA (`60h`), kiểm tra `TEST AL, 04h / JZ NHAN_K2` (K2=PA.2 → `00h` ra `61h`), `TEST AL, 01h / JZ NHAN_K0` (K0=PA.0 → `55h` ra `61h`), `TEST AL, 02h / JZ NHAN_K1` (K1=PA.1 → `0AAh` ra `61h`). Đồng thời trong vòng lặp đọc PC (`62h`), lấy 4 bit thấp `AND AL, 0Fh`, dịch sang 4 bit cao `SHL AL, 4`, ghi ra PC (`62h`).",
+    "detailedExplanation": [
+      "1. Xác định Từ điều khiển 8255A (xuất ra cổng `63h`):",
+      "   • `D7 = 1` (chế độ I/O); `D6 D5 = 00` (Nhóm A Mode 0); `D4 = 1` (PA vào); `D3 = 0` (PCU 4 bit cao ra); `D2 = 0` (Nhóm B Mode 0); `D1 = 0` (PB ra); `D0 = 1` (PCL 4 bit thấp vào).",
+      "   • Từ điều khiển = `1001 0001b = 91h`.",
+      "2. Logic kiểm tra nút nhấn tích cực mức thấp (nhấn nối đất → bit = `0`):",
+      "   • Nút `K0` nối `PA.0` (mặt nạ `01h`): nếu `AL AND 01h == 0` (`JZ`) → K0 đang nhấn → xuất `55h` ra `PB` (`61h`).",
+      "   • Nút `K1` nối `PA.1` (mặt nạ `02h`): nếu `AL AND 02h == 0` (`JZ`) → K1 đang nhấn → xuất `0AAh` ra `PB` (`61h`).",
+      "   • Nút `K2` nối `PA.2` (mặt nạ `04h`): nếu `AL AND 04h == 0` (`JZ`) → K2 đang nhấn → xuất `00h` ra `PB` (`61h`). (Kiểm tra K2 trước để ưu tiên reset khi nhấn giữ K2).",
+      "3. Đọc dữ liệu từ `PCL` (`PC0–PC3`) ghi ra `PCU` (`PC4–PC7`):",
+      "   • Đọc cổng C (`IN AL, 62h`), giữ 4 bit thấp (`AND AL, 0Fh`), dịch trái 4 bit sang nửa cao (`MOV CL, 4 / SHL AL, CL`), rồi ghi ra cổng C (`OUT 62h, AL`) — 4 bit thấp đang ở chế độ vào nên lệnh `OUT 62h` chỉ cập nhật 4 bit cao `PCU`."
+    ],
+    "formulas": [
+      "\\text{CW}_{8255} = (1\\;00\\;1\\;0\\;0\\;0\\;1)_2 = 91_h",
+      "\\text{Mặt nạ nút nhấn tích cực thấp: } K_0 = 01_h,\\; K_1 = 02_h,\\; K_2 = 04_h \\; (\\text{nhấn} \\Leftrightarrow \\text{ZF} = 1)"
+    ],
+    "diagramId": "cw_8255",
+    "image": "",
+    "example": "; P3-10: Lap trinh 8255A (PA=60h in, PB=61h out, PCL in, PCU out, CR=63h)\nCODE SEGMENT\nASSUME CS:CODE, DS:CODE\nORG 100h\nBEGIN:\n    ; 1. Khoi tao 8255A: Mode 0, PA=In, PB=Out, PCU=Out, PCL=In -> 91h\n    MOV AL, 91h\n    OUT 63h, AL\n\nVONG_LAP:\n    ; 2. Doc nut nhan K0(PA.0), K1(PA.1), K2(PA.2) - tich cuc muc thap (0)\n    IN AL, 60h          ; Doc cong PA\n    MOV BL, AL          ; Cat ban sao PA vao BL\n\n    TEST BL, 04h        ; Kiem tra K2 (PA.2 = bit 2)\n    JZ XU_LY_K2         ; Neu K2=0 (dang nhan giu) -> reset PB = 0\n\n    TEST BL, 01h        ; Kiem tra K0 (PA.0 = bit 0)\n    JZ XU_LY_K0         ; Neu K0=0 -> ghi 55h ra PB\n\n    TEST BL, 02h        ; Kiem tra K1 (PA.1 = bit 1)\n    JZ XU_LY_K1         ; Neu K1=0 -> ghi AAh ra PB\n    JMP DOC_PCL_GHI_PCU\n\nXU_LY_K2:\n    MOV AL, 00h\n    OUT 61h, AL         ; Reset PB = 0\n    JMP DOC_PCL_GHI_PCU\n\nXU_LY_K0:\n    MOV AL, 55h\n    OUT 61h, AL         ; Ghi 55h ra PB\n    JMP DOC_PCL_GHI_PCU\n\nXU_LY_K1:\n    MOV AL, 0AAh\n    OUT 61h, AL         ; Ghi AAh ra PB\n\nDOC_PCL_GHI_PCU:\n    ; 3. Dong thoi doc 4 bit thap PCL ghi ra 4 bit cao PCU\n    IN AL, 62h          ; Doc cong PC\n    AND AL, 0Fh         ; Tach 4 bit thap (PCL)\n    MOV CL, 4\n    SHL AL, CL          ; Dich trai 4 bit dua len PCU (PC4..PC7)\n    OUT 62h, AL         ; Ghi ra PCU\n\n    JMP VONG_LAP        ; Lap lien tuc\nCODE ENDS\nEND BEGIN",
+    "commonMistakes": [
+      "Nhầm nút nhấn mức cao (`JNZ`) thay vì đề bài nói rõ **'nhấn sẽ nối đất'** (mức `0`, phải dùng `JZ`!).",
+      "Viết `SHL AL, 4` trực tiếp (trên 8086 thuần chỉ hỗ trợ `SHL AL, 1` hoặc `SHL AL, CL` — phải nạp `MOV CL, 4 / SHL AL, CL`!).",
+      "Tính nhầm từ điều khiển `91h` thành `98h` (đảo ngược PCU và PCL)."
+    ],
+    "relatedLinks": [
+      {
+        "label": "🔌 Mô phỏng mạch 74LS138 → 8255A (60h–63h)",
+        "route": "#/sim-decoder"
+      },
+      {
+        "label": "💻 Chạy thử ASM 8255A trong mô phỏng 8086",
+        "route": "#/sim-8086?preset=slide_8255_ex2"
+      },
+      {
+        "label": "Mở Công cụ mã hóa 8255A",
+        "route": "#/tools?tool=chips"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 3_BaiTap_LT-4d.pdf",
+        "pages": "Trang 2",
+        "pageNum": 2
+      },
+      {
+        "file": "9.IO_8255 s1 - Time.pdf",
+        "pages": "Slide 18, 24–26",
+        "pageNum": 18
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P3-11",
+    "part": 3,
+    "number": 11,
+    "points": 4,
+    "level": "practice",
+    "levelLabel": "Cần luyện tập",
+    "topic": "Giải mã địa chỉ & Lập trình 8253",
+    "question": "Cho tần số cấp cho các bộ đếm của 8253 là 1,2Mhz, chân CS của 8253 được kích hoạt bởi địa chỉ A7-A2 =010000, chân A1, A0 của bus hệ thống nối tương ứng với A1, A0 của 8253. Tìm địa chỉ các bộ đếm, thanh ghi điều khiển của 8253 để lập trình cho bộ đếm 0, 1, 2 tạo xung vuông lần lượt là 1Khz, 2Khz, 5Khz.",
+    "quickAnswer": "Địa chỉ cổng (`A7–A2 = 010000`): Bộ đếm 0 = **`40h`**, Bộ đếm 1 = **`41h`**, Bộ đếm 2 = **`42h`**, Thanh ghi ĐK = **`43h`**. Tạo xung vuông = **Mode 3** (`M2M1M0 = 011`, `BCD = 0`). Với `f_CLK = 1.2 MHz = 1,200,000 Hz`: Bộ đếm 0 (`1 kHz`): `K0 = 1200 = 04B0h`, **`CW0 = 36h`**; Bộ đếm 1 (`2 kHz`): `K1 = 600 = 0258h`, **`CW1 = 76h`**; Bộ đếm 2 (`5 kHz`): `K2 = 240 = F0h` (`<256`, nạp LSB **`CW2 = 96h`** hoặc nạp 16-bit `00F0h` với **`CW2 = B6h`**).",
+    "detailedExplanation": [
+      "1. Tìm địa chỉ các bộ đếm và thanh ghi điều khiển (`A7..A2 = 010000` ghép với `A1, A0`):",
+      "   • Bộ đếm 0 (`A1A0 = 00`): `0100 0000b = 40h`.",
+      "   • Bộ đếm 1 (`A1A0 = 01`): `0100 0001b = 41h`.",
+      "   • Bộ đếm 2 (`A1A0 = 10`): `0100 0010b = 42h`.",
+      "   • Thanh ghi điều khiển (`A1A0 = 11`): `0100 0011b = 43h`.",
+      "2. Tính hệ số chia `K = f_vào / f_ra` và Từ điều khiển (Mode 3 tạo xung vuông, nhị phân `BCD = 0`):",
+      "   • **Bộ đếm 0 (`f_ra = 1 kHz`):** `K0 = 1,200,000 / 1,000 = 1200 = 04B0h` (>255 nên nạp LSB trước, MSB sau `RL=11`). `CW0 = 00 11 011 0b = 36h`.",
+      "   • **Bộ đếm 1 (`f_ra = 2 kHz`):** `K1 = 1,200,000 / 2,000 = 600 = 0258h` (`RL=11`). `CW1 = 01 11 011 0b = 76h`.",
+      "   • **Bộ đếm 2 (`f_ra = 5 kHz`):** `K2 = 1,200,000 / 5,000 = 240 = 00F0h` (`< 256` nên có thể nạp 1 byte LSB với `RL=01`: `CW2 = 10 01 011 0b = 96h`, hoặc nạp 2 byte LSB+MSB với `RL=11`: `CW2 = 10 11 011 0b = B6h` — cả hai cách đều cho đúng tần số `5 kHz`!)."
+    ],
+    "formulas": [
+      "K_0 = \\frac{1{,}200{,}000}{1{,}000} = 1200 = 04\\text{B0}_h,\\quad K_1 = 600 = 0258_h,\\quad K_2 = 240 = \\text{F0}_h",
+      "\\text{CW}_0 = 36_h,\\quad \\text{CW}_1 = 76_h,\\quad \\text{CW}_2 = 96_h \\text{ (LSB)} \\text{ hoặc B6}_h \\text{ (16-bit)}"
+    ],
+    "diagramId": "cw_8253",
+    "image": "",
+    "example": "; P3-11: Lap trinh 8253 (40h..43h), CLK=1.2MHz -> C0=1kHz, C1=2kHz, C2=5kHz\nCODE SEGMENT\nASSUME CS:CODE, DS:CODE\nORG 100h\nBEGIN:\n    ; --- Bo dem 0: 1 kHz (K0 = 1200 = 04B0h), Mode 3, LSB-MSB ---\n    MOV AL, 36h         ; 00 11 011 0b\n    OUT 43h, AL\n    MOV AX, 1200\n    OUT 40h, AL         ; Ghi LSB (B0h)\n    MOV AL, AH\n    OUT 40h, AL         ; Ghi MSB (04h)\n\n    ; --- Bo dem 1: 2 kHz (K1 = 600 = 0258h), Mode 3, LSB-MSB ---\n    MOV AL, 76h         ; 01 11 011 0b\n    OUT 43h, AL\n    MOV AX, 600\n    OUT 41h, AL         ; Ghi LSB (58h)\n    MOV AL, AH\n    OUT 41h, AL         ; Ghi MSB (02h)\n\n    ; --- Bo dem 2: 5 kHz (K2 = 240 = F0h), Mode 3, chi nap LSB ---\n    MOV AL, 96h         ; 10 01 011 0b (hoac dung B6h va nap 2 byte 00F0h)\n    OUT 43h, AL\n    MOV AL, 240\n    OUT 42h, AL         ; Ghi LSB (F0h)\n\n    MOV AH, 4Ch\n    INT 21h\nCODE ENDS\nEND BEGIN",
+    "commonMistakes": [
+      "Tính nhầm từ điều khiển `0001 0110b = 16h` thành `13h` (lưu ý slide 15 của `10_Dinhthoi_8253` có lỗi in `0001.0110 = 13H`, đúng nhị phân sang HEX là `16h`, và với bộ đếm 2 chỉ nạp LSB là `1001.0110b = 96h`!).",
+      "Quên ghi 2 byte (LSB trước, MSB sau) cho bộ đếm 0 và bộ đếm 1 vì `1200` và `600` đều lớn hơn `255`."
+    ],
+    "relatedLinks": [
+      {
+        "label": "🔌 Mô phỏng giải mã chân địa chỉ 8253 (74LS138)",
+        "route": "#/sim-decoder"
+      },
+      {
+        "label": "💻 Chạy từng bước code P3-11 trên mô phỏng 8086",
+        "route": "#/sim-8086?preset=p3_q11_8253"
+      },
+      {
+        "label": "Mở Công cụ tính bộ đếm 8253",
+        "route": "#/tools?tool=timer8253"
+      },
+      {
+        "label": "Luyện Bài tập 8253/8255/8259",
+        "route": "#/exercises?type=EX-CHIPS"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 3_BaiTap_LT-4d.pdf",
+        "pages": "Trang 2–3",
+        "pageNum": 2
+      },
+      {
+        "file": "10_Dinhthoi_8253 - Time.pdf",
+        "pages": "Slide 9, 14–16",
+        "pageNum": 15
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P3-12",
+    "part": 3,
+    "number": 12,
+    "points": 4,
+    "level": "practice",
+    "levelLabel": "Cần luyện tập",
+    "topic": "Truyền cổng COM1 dùng BIOS INT 14h",
+    "question": "Viết chương trình hợp ngữ sử dụng ngắt INT 14h/AH=00 để thiết lập tham số truyền của cổng COM1: tốc độ truyền 9600 baud, độ dài dữ liệu 8 bit, 1 bit dừng, không kiểm tra chẵn lẻ (N,8,1). Sau đó, kiểm tra thanh ghi đệm phát rỗng (bit D6=1 của từ trạng thái cổng COM, đọc nó dùng INT 14h/AH=03) thì sử dụng ngắt INT 14h/AH=01 để gửi chuỗi ký tự 'Hello!' ra cổng COM1.",
+    "quickAnswer": "Tính tham số `AL` cho `INT 14h/AH=00h`: `D7–D5 = 111` (9600 baud), `D4–D3 = 00` (No parity), `D2 = 0` (1 stop), `D1–D0 = 11` (8 bit) → **`AL = 1110 0011b = 0E3h`**, `DX = 0000h` (COM1). Lặp 6 ký tự `'Hello!'`: gọi `INT 14h/AH=03h` đọc trạng thái đường truyền vào `AH`, kiểm tra bit `D6` bằng **`TEST AH, 40h / JZ CHO_PHAT`**, khi `D6=1` nạp ký tự `[SI]` vào `AL` và gọi `INT 14h/AH=01h` phát ra COM1.",
+    "detailedExplanation": [
+      "1. Xây dựng byte tham số `AL` của `INT 14h / AH = 00h` (`14_TTNOiTIEP.pdf`, slide 33):",
+      "   • `D7 D6 D5 = 111` (9600 baud).",
+      "   • `D4 D3 = 00` (không kiểm tra chẵn lẻ; `01` lẻ, `11` chẵn).",
+      "   • `D2 = 0` (1 bit dừng).",
+      "   • `D1 D0 = 11` (8 bit dữ liệu).",
+      "   • Ghép lại: `AL = 1110 0011b = 0E3h`; cổng COM1 tương ứng `DX = 0`.",
+      "2. Kiểm tra thanh ghi dịch phát rỗng bằng `INT 14h / AH = 03h` (`DX = 0`): Trạng thái đường truyền trả về trong **`AH`**. Bit `D6` ứng với mặt nạ `0100 0000b = 40h` → dùng `TEST AH, 40h / JZ CHO_PHAT`.",
+      "3. Phát ký tự bằng `INT 14h / AH = 01h` (`DX = 0`, `AL` = ký tự cần gửi)."
+    ],
+    "formulas": [
+      "\\text{AL}_{\\text{INT 14h}} = (111\\;00\\;0\\;11)_2 = \\text{E3}_h,\\quad \\text{Mặt nạ bit D6} = 40_h"
+    ],
+    "diagramId": "",
+    "image": "",
+    "example": "; P3-12: Phat chuoi 'Hello!' ra COM1 (9600, N, 8, 1) dung INT 14h\nCODE SEGMENT\nASSUME CS:CODE, DS:CODE\nORG 100h\nBEGIN:\n    ; 1. Khoi tao COM1 (DX=0): 9600 baud, N, 8, 1 -> AL = E3h\n    MOV AH, 00h\n    MOV AL, 0E3h        ; 111 00 0 11b\n    MOV DX, 0000h       ; COM1 = 0\n    INT 14h\n\n    ; 2. Phat tung ky tu trong chuoi 'Hello!' (6 ky tu)\n    LEA SI, CHUOI\n    MOV CX, 6\nLAP_PHAT:\nCHO_RONG:\n    MOV AH, 03h         ; Doc trang thai COM1 -> tra ve trong AH\n    MOV DX, 0000h\n    INT 14h\n    TEST AH, 40h        ; Kiem tra bit D6 = 1 (dem phat rong)\n    JZ CHO_RONG         ; Neu D6 = 0 thi cho tiep\n\n    MOV AL, [SI]        ; Lay ky tu can gui\n    MOV AH, 01h         ; Gui ky tu trong AL ra COM1\n    MOV DX, 0000h\n    INT 14h\n\n    INC SI\n    LOOP LAP_PHAT\n\n    MOV AH, 4Ch         ; Ket thuc\n    INT 21h\n\nCHUOI DB 'Hello!'\nCODE ENDS\nEND BEGIN",
+    "commonMistakes": [
+      "Kiểm tra nhầm bit D6 trong `AL` thay vì **`AH`** (lưu ý `INT 14h/AH=03h` trả về Line Status trong **`AH`**, còn Modem Status trong `AL`!).",
+      "Dùng sai mặt nạ bit D6 là `60h` hoặc `20h` (bit `D6` là `2^6 = 64 = 40h`)."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Mở Mô phỏng UART RS-232",
+        "route": "#/sim-uart"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 3_BaiTap_LT-4d.pdf",
+        "pages": "Trang 3",
+        "pageNum": 3
+      },
+      {
+        "file": "14_TTNOiTIEP.pdf",
+        "pages": "Slide 33–36",
+        "pageNum": 33
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P3-13",
+    "part": 3,
+    "number": 13,
+    "points": 4,
+    "level": "practice",
+    "levelLabel": "Cần luyện tập",
+    "topic": "Nhận cổng COM1 dùng BIOS INT 14h",
+    "question": "Viết chương trình hợp ngữ sử dụng ngắt INT 14h/AH=00 để thiết lập tham số truyền của cổng COM1: tốc độ truyền 9600 baud, độ dài dữ liệu 8 bit, 1 bit dừng, không kiểm tra chẵn lẻ (N,8,1). Sau đó, kiểm tra dữ liệu nhận đã sẵn sàng (bit D0=1 của từ trạng thái cổng COM, đọc nó dùng INT 14h/AH=03) thì sử dụng ngắt INT 14h/AH=02 để đọc chuỗi 'Hello!' được truyền đến cổng COM1 đồng thời hiển thị chuỗi này ra màn hình.",
+    "quickAnswer": "Khởi tạo COM1 giống Câu 12: `INT 14h / AH=00h, DX=0, AL=0E3h` (9600, N, 8, 1). Lặp `CX = 6` lần (độ dài `'Hello!'`): gọi `INT 14h / AH=03h` kiểm tra bit **`D0 = 1`** của `AH` (`TEST AH, 01h / JZ CHO_NHAN`); khi sẵn sàng gọi `INT 14h / AH=02h` nhận ký tự vào `AL`, lưu vào mảng đệm và hiển thị ngay ra màn hình bằng `INT 10h / AH=0Eh` (hoặc `INT 21h / AH=02h`).",
+    "detailedExplanation": [
+      "1. Khởi tạo COM1: `AH=00h`, `DX=0`, `AL=0E3h` (`111 00 0 11b` → 9600 baud, không chẵn lẻ, 1 bit dừng, 8 bit dữ liệu).",
+      "2. Vòng lặp thu 6 ký tự của chuỗi `'Hello!'`:",
+      "   • Kiểm tra dữ liệu sẵn sàng: gọi `INT 14h / AH=03h` (`DX=0`), kiểm tra bit `D0` trong `AH` bằng `TEST AH, 01h / JZ CHO_NHAN`.",
+      "   • Đọc 1 ký tự: gọi `INT 14h / AH=02h` (`DX=0`) → ký tự nhận được nằm trong `AL`.",
+      "   • Cất vào bộ đệm `[DI]` và hiển thị ngay lên màn hình bằng `INT 10h / AH=0Eh` (`BH=0`, không làm mất giá trị `DX=0`!)."
+    ],
+    "formulas": [
+      "\\text{AL}_{\\text{INT 14h}} = \\text{E3}_h,\\quad \\text{Mặt nạ bit D0 (Data Ready)} = 01_h"
+    ],
+    "diagramId": "",
+    "image": "",
+    "example": "; P3-13: Nhan chuoi 'Hello!' tu COM1 (9600, N, 8, 1) dung INT 14h va hien man hinh\nCODE SEGMENT\nASSUME CS:CODE, DS:CODE\nORG 100h\nBEGIN:\n    ; 1. Khoi tao COM1 (DX=0): 9600, N, 8, 1 -> AL = E3h\n    MOV AH, 00h\n    MOV AL, 0E3h\n    MOV DX, 0000h\n    INT 14h\n\n    ; 2. Nhan 6 ky tu 'Hello!' va hien thi ra man hinh\n    LEA DI, DEM_NHAN\n    MOV CX, 6\nLAP_NHAN:\nCHO_DU_LIEU:\n    MOV AH, 03h         ; Doc trang thai COM1 -> AH\n    MOV DX, 0000h\n    INT 14h\n    TEST AH, 01h        ; Kiem tra bit D0 = 1 (du lieu san sang)\n    JZ CHO_DU_LIEU\n\n    MOV AH, 02h         ; Doc 1 ky tu tu COM1 -> AL\n    MOV DX, 0000h\n    INT 14h\n\n    MOV [DI], AL        ; Luu vao bo dem\n    INC DI\n\n    MOV AH, 0Eh         ; Hien thi ky tu trong AL ra man hinh\n    MOV BH, 00h\n    INT 10h\n\n    LOOP LAP_NHAN\n\n    MOV AH, 4Ch         ; Ket thuc\n    INT 21h\n\nDEM_NHAN DB 10 DUP(?)\nCODE ENDS\nEND BEGIN",
+    "commonMistakes": [
+      "Dùng `INT 21h/AH=02h` mà ghi đè `DL` làm thay đổi `DX = 0` của COM1 rồi quên nạp lại `MOV DX, 0` trước lần gọi `INT 14h` tiếp theo (dùng `INT 10h/AH=0Eh` hoặc luôn nạp lại `MOV DX, 0` sẽ tránh triệt để lỗi này!)."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Mở Mô phỏng UART RS-232",
+        "route": "#/sim-uart"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 3_BaiTap_LT-4d.pdf",
+        "pages": "Trang 3",
+        "pageNum": 3
+      },
+      {
+        "file": "14_TTNOiTIEP.pdf",
+        "pages": "Slide 33–36",
+        "pageNum": 34
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P3-14",
+    "part": 3,
+    "number": 14,
+    "points": 4,
+    "level": "practice",
+    "levelLabel": "Cần luyện tập",
+    "topic": "Lập trình trực tiếp UART 8250 (Phát)",
+    "question": "Lập trình hợp ngữ có phần mở rộng là .COM thiết lập trực tiếp tham số cho vi mạch UART 8250 trên máy tính có địa chỉ giải mã bắt đầu là 3F8h như sau: 8 bit data, 1 bits stop, không chẵn lẻ, tốc độ truyền là 4800 bps, với tần số clock là 1,8432MHz. Sau khi khởi tạo cho 8250 thực hiện ghi chuỗi 'Hello!' ra 8250. (biết bit D6=1 của thanh ghi trạng thái 3FDh báo thanh ghi đệm phát rỗng; 3F8h với DLAB = 0 địa chỉ thanh ghi thu phát; 3F8h, 3F9h với DLAB = 1 thanh ghi nạp hệ số chia, 3FBh thanh ghi điều khiển đường).",
+    "quickAnswer": "Tính hệ số chia `N = 1,843,200 / (16 × 4800) = 24 = 0018h`. (1) Đặt `DLAB=1` (`80h → 3FBh`); (2) Nạp `18h → 3F8h` (LSB) và `00h → 3F9h` (MSB); (3) Đặt tham số `8N1` với **`DLAB=0`**: `0000 0011b = 03h → 3FBh`. (4) Lặp 6 ký tự `'Hello!'`: đọc `3FDh`, chờ bit `D6=1` (`TEST AL, 40h / JZ`), sau đó xuất `[SI]` ra `3F8h`.",
+    "detailedExplanation": [
+      "1. Tính hệ số chia tốc độ baud của UART 8250 (`Xin = 1.8432 MHz`, `Baud = 4800 bps`):",
+      "   • `N = 1,843,200 / (16 × 4800) = 115,200 / 4800 = 24 = 0018h` → `LSB = 18h`, `MSB = 00h`.",
+      "2. Quy trình khởi tạo 3 bước cho 8250 (địa chỉ cơ sở `3F8h`):",
+      "   • Bước 1: Mở chốt chia (`DLAB = 1`) bằng cách xuất `80h` ra thanh ghi điều khiển đường `LCR` (`3FBh`).",
+      "   • Bước 2: Nạp `LSB = 18h` ra `3F8h` và `MSB = 00h` ra `3F9h`.",
+      "   • Bước 3: Thiết lập khung truyền `8N1` đồng thời đưa **`DLAB = 0`** để `3F8h` trở về chức năng thanh ghi thu/phát: `D7=0 (DLAB), D6=0 (Break), D5..D3=000 (No parity), D2=0 (1 stop), D1D0=11 (8 data)` → **`03h`** xuất ra `3FBh`.",
+      "3. Quy trình phát chuỗi `'Hello!'` (6 ký tự): Với mỗi ký tự, đọc `LSR` tại `3FDh`, kiểm tra bit `D6 = 1` (`TEST AL, 40h`), nếu `= 0` tiếp tục chờ; khi `= 1` ghi ký tự ra thanh ghi phát `3F8h`."
+    ],
+    "formulas": [
+      "N = \\frac{X_{\\text{in}}}{16 \\times \\text{Baud}} = \\frac{1{,}843{,}200}{16 \\times 4800} = 24 = 0018_h,\\quad \\text{LCR}_{8\\text{N}1} = 03_h"
+    ],
+    "diagramId": "uart_8250_lcr",
+    "image": "",
+    "example": "; P3-14: Khoi tao truc tiep UART 8250 (3F8h, 4800bps, 8N1) va phat 'Hello!'\nCODE SEGMENT\nASSUME CS:CODE, DS:CODE\nORG 100h\nBEGIN:\n    ; 1. Dat DLAB = 1 de nap he so chia (3FBh)\n    MOV DX, 03FBh\n    MOV AL, 80h\n    OUT DX, AL\n\n    ; 2. Nap he so chia N = 24 = 0018h (4800 bps)\n    MOV DX, 03F8h       ; LSB bo chia\n    MOV AL, 18h\n    OUT DX, AL\n    MOV DX, 03F9h       ; MSB bo chia\n    MOV AL, 00h\n    OUT DX, AL\n\n    ; 3. Thiet lap khung 8N1 va dua DLAB = 0 (3FBh = 03h)\n    MOV DX, 03FBh\n    MOV AL, 03h         ; 0 0 000 0 11b\n    OUT DX, AL\n\n    ; 4. Gui chuoi 'Hello!' ra 8250\n    LEA SI, CHUOI\n    MOV CX, 6\nLAP_GUI:\n    MOV DX, 03FDh       ; Thanh ghi trang thai duong truyen LSR\nCHO_PHAT:\n    IN AL, DX\n    TEST AL, 40h        ; Kiem tra bit D6 = 1 (bo dem phat rong)\n    JZ CHO_PHAT\n\n    MOV AL, [SI]        ; Lay ky tu\n    MOV DX, 03F8h       ; Thanh ghi phat (DLAB = 0)\n    OUT DX, AL\n    INC SI\n    LOOP LAP_GUI\n\n    MOV AH, 4Ch\n    INT 21h\n\nCHUOI DB 'Hello!'\nCODE ENDS\nEND BEGIN",
+    "commonMistakes": [
+      "Quên đặt `DLAB = 0` (xuất nhầm `83h` thay vì `03h` ra `3FBh`) khiến mọi lệnh ghi ra `3F8h` sau đó ghi nhầm vào thanh ghi chia tốc độ baud thay vì phát dữ liệu!",
+      "Quên rằng cổng `3F8h > FFh` nên bắt buộc phải dùng `MOV DX, 03F8h / OUT DX, AL`."
+    ],
+    "relatedLinks": [
+      {
+        "label": "💻 Chạy từng bước code P3-14 (UART 8250) trên 8086",
+        "route": "#/sim-8086?preset=p3_q14_8250"
+      },
+      {
+        "label": "Mở Công cụ tính hệ số chia UART 8250",
+        "route": "#/tools?tool=timer8253"
+      },
+      {
+        "label": "Mở Mô phỏng UART RS-232",
+        "route": "#/sim-uart?preset=p3_q14"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 3_BaiTap_LT-4d.pdf",
+        "pages": "Trang 3",
+        "pageNum": 3
+      },
+      {
+        "file": "14_TTNOiTIEP.pdf",
+        "pages": "Slide 43–56",
+        "pageNum": 51
+      },
+      {
+        "file": "p5.pdf",
+        "pages": "Trang 5, 10 (Câu 3, 7)",
+        "pageNum": 10
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P3-15",
+    "part": 3,
+    "number": 15,
+    "points": 4,
+    "level": "practice",
+    "levelLabel": "Cần luyện tập",
+    "topic": "Lập trình trực tiếp UART 8250 (Thu)",
+    "question": "Lập trình hợp ngữ có phần mở rộng là .COM thiết lập trực tiếp tham số cho vi mạch UART 8250 trên máy tính có địa chỉ giải mã bắt đầu là 3F8h như sau: 8 bit data, 1 bits stop, không chẵn lẻ, tốc độ truyền là 4800 bps, với tần số clock là 1,8432MHz. Sau khi khởi tạo cho 8250 thực hiện nhận chuỗi 'Hello!' được truyền tới 8250. (biết bit D0=1 của thanh ghi trạng thái 3FDh báo dữ liệu nhận đã sẵn sàng; 3F8h với DLAB = 0 địa chỉ thanh ghi thu phát; 3F8h, 3F9h với DLAB = 1 thanh ghi nạp hệ số chia; 3FBh thanh ghi điều khiển đường).",
+    "quickAnswer": "Khởi tạo UART 8250 giống hệt Câu 14: `N = 24 = 0018h` (`DLAB=1`, `3F8h←18h`, `3F9h←00h`), sau đó đặt `LCR` (`3FBh ← 03h`, `8N1` & `DLAB=0`). Nhận chuỗi `'Hello!'` (6 ký tự): lặp `CX=6`, đọc trạng thái `3FDh`, chờ bit **`D0 = 1`** (`TEST AL, 01h / JZ`), khi `D0=1` đọc `3F8h` vào `AL` và lưu vào mảng bộ đệm `[DI]`.",
+    "detailedExplanation": [
+      "1. Khởi tạo tốc độ 4800 bps và khung `8N1`: `N = 1,843,200 / (16 × 4800) = 24 = 0018h`, `LCR = 03h` (`DLAB = 0`).",
+      "2. Vòng lặp thu 6 ký tự của chuỗi `'Hello!'`:",
+      "   • Đọc thanh ghi trạng thái đường `LSR` tại `3FDh`.",
+      "   • Kiểm tra bit `D0 = 1` (Data Ready – dữ liệu nhận đã sẵn sàng) bằng lệnh `TEST AL, 01h / JZ CHO_NHAN`.",
+      "   • Đọc ký tự từ thanh ghi đệm thu `3F8h` (`IN AL, DX`) và cất vào mảng `DEM_NHAN` tại `[DI]`, tăng `DI` và lặp đủ 6 ký tự."
+    ],
+    "formulas": [
+      "N = \\frac{1{,}843{,}200}{16 \\times 4800} = 24 = 0018_h,\\quad \\text{LCR} = 03_h,\\quad \\text{LSR.D0} = 01_h"
+    ],
+    "diagramId": "uart_8250_lcr",
+    "image": "",
+    "example": "; P3-15: Khoi tao truc tiep UART 8250 (3F8h, 4800bps, 8N1) va nhan 'Hello!'\nCODE SEGMENT\nASSUME CS:CODE, DS:CODE\nORG 100h\nBEGIN:\n    ; 1. Dat DLAB = 1 (3FBh = 80h)\n    MOV DX, 03FBh\n    MOV AL, 80h\n    OUT DX, AL\n\n    ; 2. Nap he so chia N = 24 = 0018h (4800 bps)\n    MOV DX, 03F8h\n    MOV AL, 18h         ; LSB\n    OUT DX, AL\n    MOV DX, 03F9h\n    MOV AL, 00h         ; MSB\n    OUT DX, AL\n\n    ; 3. Cai dat 8N1 va DLAB = 0 (3FBh = 03h)\n    MOV DX, 03FBh\n    MOV AL, 03h\n    OUT DX, AL\n\n    ; 4. Nhan 6 ky tu 'Hello!' luu vao mang DEM_NHAN\n    LEA DI, DEM_NHAN\n    MOV CX, 6\nLAP_NHAN:\n    MOV DX, 03FDh       ; Thanh ghi trang thai LSR\nCHO_NHAN:\n    IN AL, DX\n    TEST AL, 01h        ; Kiem tra bit D0 = 1 (du lieu san sang)\n    JZ CHO_NHAN\n\n    MOV DX, 03F8h       ; Doc thanh ghi dem thu (DLAB = 0)\n    IN AL, DX\n    MOV [DI], AL        ; Luu ky tu vao bo dem\n    INC DI\n    LOOP LAP_NHAN\n\n    MOV AH, 4Ch\n    INT 21h\n\nDEM_NHAN DB 10 DUP(?)\nCODE ENDS\nEND BEGIN",
+    "commonMistakes": [
+      "Kiểm tra nhầm bit `60h` (đệm phát rỗng, như lỗi đánh máy ở `p5.pdf` Câu 11) thay vì đúng bit **`D0 = 01h`** của thanh ghi `3FDh` khi **nhận** dữ liệu!"
+    ],
+    "relatedLinks": [
+      {
+        "label": "Mở Công cụ UART 8250",
+        "route": "#/tools?tool=timer8253"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 3_BaiTap_LT-4d.pdf",
+        "pages": "Trang 3",
+        "pageNum": 3
+      },
+      {
+        "file": "14_TTNOiTIEP.pdf",
+        "pages": "Slide 43–56",
+        "pageNum": 51
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P3-16",
+    "part": 3,
+    "number": 16,
+    "points": 4,
+    "level": "practice",
+    "levelLabel": "Cần luyện tập",
+    "topic": "UART 8250 Thu – Phát vọng lại liên tục (Echo)",
+    "question": "Lập trình hợp ngữ có phần mở rộng là .COM thiết lập trực tiếp tham số cho vi mạch UART 8250 trên máy tính có địa chỉ giải mã bắt đầu là 3F8h như sau: 8 bit data, 1 bits stop, không chẵn lẻ, tốc độ truyền là 2400 bps, với tần số clock là 1,8432MHz. Sau đó, kiểm tra thanh ghi dữ liệu nhận đã sẵn sàng (bit D0=1 của từ trạng thái 3FDh) thì đọc ký tự đã được truyền đến 8250 (đọc cổng 3F8h), sau khi đọc xong ghi lại ký tự nhận được ra 8250 (bit D6=1 của cổng 3FD thì ghi ra cổng 3F8h), quá trình trên đọc ký tự, ghi lại ký tự ra 8250 lặp lại liên tục đan xen.",
+    "quickAnswer": "Tính hệ số chia ở `2400 bps`: `N = 1,843,200 / (16 × 2400) = 48 = 0030h` (`LSB = 30h`, `MSB = 00h`). Thiết lập `LCR = 03h` (`8N1, DLAB=0`). Vòng lặp liên tục: (1) Chờ `3FDh` bit `D0=1` (`TEST AL, 01h`) → đọc `3F8h` và cất ký tự vào **`BL`**; (2) Chờ `3FDh` bit `D6=1` (`TEST AL, 40h`) → nạp lại `AL = BL` và ghi ra `3F8h`; (3) Nhảy quay lại bước 1.",
+    "detailedExplanation": [
+      "1. Tính hệ số chia baud 2400 bps (`Xin = 1.8432 MHz`): `N = 1,843,200 / (16 × 2400) = 48 = 0030h` (`LSB = 30h`, `MSB = 00h`).",
+      "2. Lưu ý quan trọng khi thu rồi phát đan xen: Sau khi đọc ký tự vào `AL` từ `3F8h`, **phải cất `AL` sang `BL`** trước khi đọc trạng thái `3FDh` vào `AL` để chờ bit `D6 = 1`; nếu không cất sang `BL`, lệnh `IN AL, DX` (đọc `3FDh`) sẽ ghi đè mất ký tự vừa thu được!"
+    ],
+    "formulas": [
+      "N = \\frac{1{,}843{,}200}{16 \\times 2400} = 48 = 0030_h"
+    ],
+    "diagramId": "uart_8250_lcr",
+    "image": "",
+    "example": "; P3-16: UART 8250 (3F8h, 2400bps, 8N1) doc ky tu va ghi lai lien tuc (Echo)\nCODE SEGMENT\nASSUME CS:CODE, DS:CODE\nORG 100h\nBEGIN:\n    ; 1. Dat DLAB = 1\n    MOV DX, 03FBh\n    MOV AL, 80h\n    OUT DX, AL\n\n    ; 2. Nap he so chia N = 48 = 0030h (2400 bps)\n    MOV DX, 03F8h\n    MOV AL, 30h         ; LSB = 48 (30h)\n    OUT DX, AL\n    MOV DX, 03F9h\n    MOV AL, 00h         ; MSB = 00h\n    OUT DX, AL\n\n    ; 3. Dat khung 8N1 va DLAB = 0\n    MOV DX, 03FBh\n    MOV AL, 03h\n    OUT DX, AL\n\nVONG_LAP:\n    ; 4. Cho du lieu nhan san sang (bit D0 = 1 cua 3FDh)\n    MOV DX, 03FDh\nCHO_NHAN:\n    IN AL, DX\n    TEST AL, 01h\n    JZ CHO_NHAN\n\n    ; Doc ky tu nhan tu 3F8h va cat vao BL\n    MOV DX, 03F8h\n    IN AL, DX\n    MOV BL, AL          ; Bao toan ky tu vua doc!\n\n    ; 5. Cho bo dem phat rong (bit D6 = 1 cua 3FDh)\n    MOV DX, 03FDh\nCHO_PHAT:\n    IN AL, DX\n    TEST AL, 40h\n    JZ CHO_PHAT\n\n    ; Ghi lai ky tu trong BL ra 3F8h\n    MOV AL, BL\n    MOV DX, 03F8h\n    OUT DX, AL\n\n    JMP VONG_LAP        ; Lap lien tuc dan xen\nCODE ENDS\nEND BEGIN",
+    "commonMistakes": [
+      "Quên cất ký tự vừa đọc vào `BL` trước khi gọi `IN AL, DX` kiểm tra `3FDh` → gửi nhầm byte trạng thái LSR ra cổng COM thay vì ký tự vừa thu!",
+      "Tính nhầm `48` sang HEX là `48h` (đúng là `30h`!)."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Mở Công cụ UART 8250",
+        "route": "#/tools?tool=timer8253"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 3_BaiTap_LT-4d.pdf",
+        "pages": "Trang 3–4",
+        "pageNum": 3
+      },
+      {
+        "file": "14_TTNOiTIEP.pdf",
+        "pages": "Slide 50–56",
+        "pageNum": 54
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P3-17",
+    "part": 3,
+    "number": 17,
+    "points": 4,
+    "level": "practice",
+    "levelLabel": "Cần luyện tập",
+    "topic": "Cài đặt Ngắt mềm INT 50h",
+    "question": "Lập trình cài đặt tạo ngắt mềm INT 50h thực hiện chức năng sau: Khi nạp cho thanh ghi AH=09h, DX trỏ đến địa chỉ đầu một chuỗi kết thúc bằng ký tự '#' thì gọi ngắt mềm INT 50h sẽ hiển thị chuỗi đó ra màn hình (không hiển thị ký tự '#'), trong ngắt INT 50h sử dụng ngắt INT 10h/AH=0Eh để hiển thị ký tự của chuỗi. Sau khi cài đặt xong ngắt mềm INT 50h hãy sử dụng ngắt này hiển thị chuỗi 'Cau truc may tinh#'.",
+    "quickAnswer": "Cài đặt vector `INT 50h` vào bảng vector ngắt (`50h × 4 = 140h` → `0000:0140h` ghi `OFFSET ISR_50`, `0000:0142h` ghi `CS`, nhớ bọc trong `CLI ... STI` — hoặc dùng `INT 21h/AH=25h, AL=50h`). Trong `ISR_50`: kiểm tra `CMP AH, 09h / JNE THOAT_ISR`, cất thanh ghi dùng (`PUSH AX, BX, SI`), `MOV SI, DX`, lặp đọc `AL = [SI]`, nếu `'#'` dừng, ngược lại gọi `INT 10h / AH=0Eh`, `INC SI`, khôi phục thanh ghi và kết thúc bằng **`IRET`**. Chương trình chính gọi `MOV AH, 09h / LEA DX, CHUOI / INT 50h` rồi thoát.",
+    "detailedExplanation": [
+      "1. Cài đặt địa chỉ `ISR_50` vào bảng vector ngắt (IVT) cho `INT 50h`:",
+      "   • Địa chỉ ô nhớ trong IVT: `50h × 4 = 140h` (`0000:0140h–0000:0141h` chứa Offset, `0000:0142h–0000:0143h` chứa Segment).",
+      "   • Cách 1 (ghi trực tiếp IVT, an toàn với `CLI/STI`): `CLI`, đặt `ES = 0000h`, ghi `WORD PTR ES:[140h] = OFFSET ISR_50`, `WORD PTR ES:[142h] = CS`, sau đó `STI`.",
+      "   • *(Cách 2 dùng hàm DOS `INT 21h / AH=25h, AL=50h, DS:DX = địa chỉ ISR_50` cũng hoàn toàn tương đương)*.",
+      "2. Thiết kế chương trình con phục vụ ngắt `ISR_50`:",
+      "   • Kiểm tra đúng chức năng `AH == 09h` mới thực thi.",
+      "   • Bảo toàn các thanh ghi bị sửa (`PUSH AX, BX, SI`).",
+      "   • Gán `SI = DX`, đọc `AL = [SI]`, so sánh `CMP AL, '#'`; nếu bằng thì thoát vòng lặp (không in `'#'`); nếu khác thì gọi `INT 10h / AH=0Eh` (`BH=0`) rồi `INC SI`.",
+      "   • Khôi phục thanh ghi (`POP SI, BX, AX`) và kết thúc bắt buộc bằng **`IRET`**."
+    ],
+    "formulas": [
+      "\\text{IVT}(\\text{INT } 50_h): 50_h \\times 4 = 140_h \\Rightarrow [0000:0140_h] = \\text{Offset},\\; [0000:0142_h] = \\text{CS}"
+    ],
+    "diagramId": "ivt_layout",
+    "image": "",
+    "example": "; P3-17: Cai dat ngat mem INT 50h (AH=09h in chuoi ket thuc '#') va goi thu\nCODE SEGMENT\nASSUME CS:CODE, DS:CODE\nORG 100h\nBEGIN:\n    ; 1. Cai dat vector ngat INT 50h vao bang IVT (50h * 4 = 140h)\n    CLI                         ; Cam ngat khi dang sua IVT\n    XOR AX, AX\n    MOV ES, AX                  ; ES = 0000h (doan bang vector ngat)\n    MOV WORD PTR ES:[140h], OFFSET ISR_50 ; 2 byte thap = Offset (IP)\n    MOV WORD PTR ES:[142h], CS            ; 2 byte cao = Segment (CS)\n    STI                         ; Cho phep ngat tro lai\n\n    ; 2. Goi ngat mem INT 50h de hien thi chuoi\n    MOV AH, 09h\n    LEA DX, CHUOI\n    INT 50h\n\n    MOV AH, 4Ch                 ; Ket thuc chuong trinh\n    INT 21h\n\n; --- Chuong trinh con phuc vu ngat INT 50h ---\nISR_50 PROC FAR\n    CMP AH, 09h                 ; Chi xu ly khi AH = 09h\n    JNE THOAT_ISR\n    PUSH AX\n    PUSH BX\n    PUSH SI\n\n    MOV SI, DX                  ; SI tro den dau chuoi trong DS:DX\n    MOV BH, 00h                 ; Trang video 0\nIN_LAP:\n    MOV AL, [SI]                ; Doc ky tu\n    CMP AL, '#'                 ; Gap '#' thi dung (khong in '#')\n    JE XONG_IN\n    MOV AH, 0Eh                 ; In ky tu bang INT 10h/AH=0Eh\n    INT 10h\n    INC SI\n    JMP IN_LAP\n\nXONG_IN:\n    POP SI\n    POP BX\n    POP AX\nTHOAT_ISR:\n    IRET                        ; Bat buoc dung IRET de tro ve!\nISR_50 ENDP\n\nCHUOI DB 'Cau truc may tinh#'\nCODE ENDS\nEND BEGIN",
+    "commonMistakes": [
+      "Dùng lệnh `RET` thay vì **`IRET`** ở cuối chương trình con ngắt (sẽ treo máy vì còn `FLAGS` trên Stack!).",
+      "Ghi ngược `CS` vào `140h` và `Offset` vào `142h` (nhớ: địa chỉ thấp `140h` là **Offset**, địa chỉ cao `142h` là **Segment**!).",
+      "Quên `CLI` trước và `STI` sau khi ghi trực tiếp vào bảng vector ngắt."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Mở Công cụ tính IVT",
+        "route": "#/tools?tool=ivt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 3_BaiTap_LT-4d.pdf",
+        "pages": "Trang 4",
+        "pageNum": 4
+      },
+      {
+        "file": "11.ngat8259 - Time.pdf",
+        "pages": "Phần Bảng vector ngắt",
+        "pageNum": 1
+      },
+      {
+        "file": "13 video - Time.pdf",
+        "pages": "Slide 40",
+        "pageNum": 40
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P3-18",
+    "part": 3,
+    "number": 18,
+    "points": 4,
+    "level": "practice",
+    "levelLabel": "Cần luyện tập",
+    "topic": "Khởi tạo PIC 8259A & Cài ISR cho IR0",
+    "question": "Cho địa chỉ giải mã của 8259 là 20h và 21h. Lập trình khởi tạo cho 8259 nếu CPU là 8088/86, có các ngắt kích phát sườn, chế độ đơn, IR0 được gán 'INT 60H', chế độ không đệm, kết thúc ngắt (EOI) tự động, có sử dụng ICW4, không lồng. Sau khi khởi tạo xong cho 8259, cài đặt địa chỉ chương trình con ngắt IR0 vào bảng véctơ ngắt và viết chương trình con phục vụ ngắt IR0 thực hiện đọc cổng 60h, rồi ghi ra cổng 61h.",
+    "quickAnswer": "Tính 3 từ lệnh khởi tạo 8259A (địa chỉ `20h` cho `ICW1`, `21h` cho `ICW2, ICW4`, không dùng `ICW3` vì chế độ đơn): **`ICW1 = 13h`** (`0001 0011b`: kích phát sườn `LTIM=0`, đơn `SNGL=1`, có ICW4 `IC4=1`), **`ICW2 = 60h`** (`IR0 = INT 60h`), **`ICW4 = 03h`** (`0000 0011b`: không lồng `SFNM=0`, không đệm `BUF=0`, Auto EOI `AEOI=1`, 8086 `uPM=1`). Cài vector `INT 60h` tại `60h × 4 = 180h` (`0000:0180h` = Offset `ISR_IR0`, `0000:0182h` = CS). Trong `ISR_IR0`: `PUSH AX / IN AL, 60h / OUT 61h, AL / POP AX / IRET` (không cần gửi lệnh EOI thủ công vì đã bật AEOI!).",
+    "detailedExplanation": [
+      "1. Xác định các từ lệnh khởi tạo `ICW` của 8259A (`11.ngat8259 - Time.pdf`, slide 41–46):",
+      "   • **Cổng `20h` (`A0 = 0`) – `ICW1`:** `D7..D5 = 000` (cho 8086), `D4 = 1` (nhận diện ICW1), `D3 (LTIM) = 0` (kích phát sườn), `D2 = 0`, `D1 (SNGL) = 1` (chế độ đơn), `D0 (IC4) = 1` (có dùng ICW4) → `0001 0011b = 13h`.",
+      "   • **Cổng `21h` (`A0 = 1`) – `ICW2`:** Gán `IR0 = INT 60h` → **`ICW2 = 60h`**.",
+      "   • **`ICW3`:** Không sử dụng vì chế độ đơn (`SNGL = 1`).",
+      "   • **Cổng `21h` (`A0 = 1`) – `ICW4`:** `D7..D5 = 000`, `D4 (SFNM) = 0` (không lồng đặc biệt), `D3 (BUF) = 0, D2 (MS) = 0` (chế độ không đệm), `D1 (AEOI) = 1` (EOI tự động), `D0 (PM) = 1` (CPU 8088/86) → `0000 0011b = 03h`.",
+      "   • *(Tùy chọn cho phép IR0 qua `OCW1` ở cổng `21h`: đặt bit `M0 = 0`, VD `MOV AL, 0FEh / OUT 21h, AL` để mở riêng IR0 hoặc xóa mặt nạ bit 0)*.",
+      "2. Cài đặt địa chỉ `ISR_IR0` vào bảng vector ngắt cho `INT 60h`:",
+      "   • Địa chỉ trong IVT = `60h × 4 = 180h` → `0000:0180h` chứa Offset `ISR_IR0`, `0000:0182h` chứa Segment `CS`.",
+      "3. Viết chương trình con phục vụ ngắt `ISR_IR0`:",
+      "   • Bảo toàn `AX` (`PUSH AX`), đọc cổng `60h` (`IN AL, 60h`), ghi ra cổng `61h` (`OUT 61h, AL`), khôi phục `AX` (`POP AX`) và trở về bằng **`IRET`**. Vì đã chọn chế độ **EOI tự động (`AEOI = 1`)**, không cần phát `OCW2` (`20h → cổng 20h`) trước `IRET`."
+    ],
+    "formulas": [
+      "\\text{ICW1} = (0001\\,0011)_2 = 13_h,\\quad \\text{ICW2} = 60_h,\\quad \\text{ICW4} = (0000\\,0011)_2 = 03_h",
+      "\\text{IVT}(\\text{INT } 60_h): 60_h \\times 4 = 180_h \\Rightarrow [0000:0180_h] = \\text{Offset},\\; [0000:0182_h] = \\text{CS}"
+    ],
+    "diagramId": "icw_8259",
+    "image": "",
+    "example": "; P3-18: Khoi tao PIC 8259A (20h/21h), cai ISR cho IR0 (INT 60h) doc 60h ghi 61h\nCODE SEGMENT\nASSUME CS:CODE, DS:CODE\nORG 100h\nBEGIN:\n    CLI                         ; Cam ngat trong qua trinh khoi tao\n\n    ; 1. Khoi tao 8259A (ICW1 -> 20h; ICW2, ICW4 -> 21h)\n    MOV AL, 13h                 ; ICW1: kich phat suon, don, co ICW4\n    OUT 20h, AL\n\n    MOV AL, 60h                 ; ICW2: IR0 -> INT 60h (IR1->61h...)\n    OUT 21h, AL\n\n    MOV AL, 03h                 ; ICW4: khong long, khong dem, AEOI, 8086\n    OUT 21h, AL\n\n    ; Mo mat na cho phep IR0 (OCW1 -> 21h: bit D0 = 0)\n    MOV AL, 0FEh                ; 1111 1110b: cho phep IR0, che IR1..IR7\n    OUT 21h, AL\n\n    ; 2. Cai dat dia chi ISR_IR0 vao bang vector ngat tai INT 60h (60h*4 = 180h)\n    XOR AX, AX\n    MOV ES, AX                  ; ES = 0000h\n    MOV WORD PTR ES:[180h], OFFSET ISR_IR0 ; 2 byte thap = Offset\n    MOV WORD PTR ES:[182h], CS             ; 2 byte cao = CS\n\n    STI                         ; Cho phep ngat cung hoat dong\n\n    ; Cho xu ly hoac thoat (TSR/vong lap cho ngat)\n    MOV AH, 4Ch\n    INT 21h\n\n; --- Chuong trinh con phuc vu ngat IR0 (INT 60h) ---\nISR_IR0 PROC FAR\n    PUSH AX                     ; Bao toan thanh ghi AX\n    IN AL, 60h                  ; Doc du lieu tu cong 60h\n    OUT 61h, AL                 ; Ghi du lieu ra cong 61h\n    POP AX                      ; Khoi phuc AX\n    IRET                        ; Ket thuc ngat (AEOI=1 nen khong can gui EOI)\nISR_IR0 ENDP\n\nCODE ENDS\nEND BEGIN",
+    "commonMistakes": [
+      "Ghi nhầm `ICW1` ra cổng `21h` (đúng: `ICW1` ra cổng chẵn **`20h`**; `ICW2, ICW3, ICW4, OCW1` ra cổng lẻ **`21h`**!).",
+      "Ghi thừa `ICW3` trong khi đề bài yêu cầu **chế độ đơn (`SNGL = 1`)**.",
+      "Tính nhầm bit `AEOI` (`D1`) và `uPM` (`D0`) trong `ICW4` (nhớ `0000 0011b = 03h`)."
+    ],
+    "relatedLinks": [
+      {
+        "label": "🔌 Mô phỏng mạch 74LS138 → 8259A (20h–21h)",
+        "route": "#/sim-decoder"
+      },
+      {
+        "label": "💻 Chạy từng bước code P3-18 (8259A) trên 8086",
+        "route": "#/sim-8086?preset=p3_q18_8259"
+      },
+      {
+        "label": "Mở Công cụ mã hóa ICW 8259A",
+        "route": "#/tools?tool=chips"
+      },
+      {
+        "label": "Mở Công cụ tính IVT",
+        "route": "#/tools?tool=ivt"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 3_BaiTap_LT-4d.pdf",
+        "pages": "Trang 4",
+        "pageNum": 4
+      },
+      {
+        "file": "11.ngat8259 - Time.pdf",
+        "pages": "Slide 40–47, 51–53",
+        "pageNum": 41
+      }
+    ],
+    "isSupplementary": false
+  }
+]

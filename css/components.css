@@ -1,0 +1,325 @@
+/* ==========================================================================
+   Reusable UI Components (Cards, Badges, Buttons, Tables, Simulators, Quiz)
+   ========================================================================== */
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.page-desc { color: var(--text-muted); font-size: 0.92rem; margin: 0; }
+
+/* Cards & Grids */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+  margin-bottom: 14px;
+}
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 960px) {
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+}
+
+/* Stat Cards */
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+.stat-label { font-size: 0.8rem; color: var(--text-muted); }
+.stat-value { font-size: 1.55rem; font-weight: 700; margin-top: 2px; }
+.stat-sub { font-size: 0.78rem; color: var(--text-muted); margin-top: 4px; }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  background: var(--primary);
+  color: #fff;
+  font-family: inherit;
+}
+.btn:hover { background: var(--primary-hover); text-decoration: none; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-sm { padding: 4px 10px; font-size: 0.82rem; }
+.btn-outline {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+.btn-outline:hover { background: var(--surface-alt); }
+.btn-success { background: var(--success); color: #fff; }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-warning { background: var(--warning); color: #fff; }
+.icon-btn {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 6px;
+  width: 34px; height: 34px;
+  align-items: center; justify-content: center;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+/* Badges */
+.badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 99px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.badge-must_memorize { background: var(--danger-soft); color: var(--danger); border-color: var(--danger); }
+.badge-understand { background: var(--info-soft); color: var(--info); border-color: var(--info); }
+.badge-practice { background: var(--warning-soft); color: var(--warning); border-color: var(--warning); }
+.badge-supplementary { background: var(--surface-alt); color: var(--text-muted); border-color: var(--border); }
+.badge-done { background: var(--success-soft); color: var(--success); }
+.badge-neutral { background: var(--surface-alt); color: var(--text-muted); border-color: var(--border); }
+
+/* Filters & Tabs */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.tab-group { display: flex; flex-wrap: wrap; gap: 6px; }
+.tab-btn {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+.tab-btn.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+/* Inputs */
+.input, select, textarea {
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+.input-mono { font-family: var(--font-mono); }
+.form-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin-bottom: 10px; }
+.form-field { display: flex; flex-direction: column; gap: 4px; min-width: 130px; }
+.form-field label { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); }
+
+/* Tables */
+.table-wrap { overflow-x: auto; margin: 8px 0; }
+table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+table.data-table th, table.data-table td {
+  border: 1px solid var(--border);
+  padding: 7px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+table.data-table th { background: var(--surface-alt); font-weight: 600; }
+
+/* Outline Question Cards */
+.q-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius);
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+.q-card.is-learned { border-left-color: var(--success); }
+.q-card.is-hard { border-left-color: var(--warning); }
+.q-header {
+  padding: 12px 16px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.q-header:hover { background: var(--surface-alt); }
+.q-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.q-id { font-family: var(--font-mono); font-weight: 700; font-size: 0.84rem; color: var(--primary); }
+.q-title { font-weight: 600; white-space: pre-line; }
+.q-body {
+  padding: 14px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+.q-section { margin-bottom: 12px; }
+.q-section-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--primary);
+  margin-bottom: 5px;
+}
+.quick-box {
+  background: var(--primary-soft);
+  border-left: 3px solid var(--primary);
+  padding: 10px 12px;
+  border-radius: 4px;
+}
+.mistake-box {
+  background: var(--danger-soft);
+  border-left: 3px solid var(--danger);
+  padding: 9px 12px;
+  border-radius: 4px;
+}
+.formula-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin: 5px 0;
+  overflow-x: auto;
+}
+.diagram-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px;
+  text-align: center;
+  overflow-x: auto;
+}
+.diagram-box svg { max-width: 100%; height: auto; }
+.diagram-box img { max-width: 100%; max-height: 360px; border-radius: 4px; border: 1px solid var(--border); }
+
+/* Alert boxes */
+.alert { padding: 10px 12px; border-radius: 6px; margin: 8px 0; font-size: 0.9rem; }
+.alert-ok { background: var(--success-soft); color: var(--success); border: 1px solid var(--success); }
+.alert-err { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger); }
+.alert-info { background: var(--info-soft); color: var(--info); border: 1px solid var(--info); }
+
+/* Simulator 8086 */
+.sim-grid { display: grid; grid-template-columns: 360px 1fr; gap: 14px; align-items: start; }
+@media (max-width: 960px) { .sim-grid { grid-template-columns: 1fr; } }
+.reg-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+.reg-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--surface-alt);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+.reg-item.changed { background: var(--warning-soft); border-color: var(--warning); }
+.reg-item input {
+  width: 72px;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  padding: 2px 5px;
+}
+.flag-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.flag-pill {
+  padding: 4px 8px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+.flag-pill.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+.flag-pill.changed { outline: 2px solid var(--warning); }
+.asm-line-list {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  max-height: 240px;
+  overflow-y: auto;
+}
+.asm-line {
+  padding: 4px 10px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: 10px;
+}
+.asm-line.active-ip { background: var(--primary-soft); font-weight: 700; }
+
+/* UART Waveform & Bit Strip */
+.uart-bits { display: flex; flex-wrap: wrap; gap: 4px; margin: 10px 0; }
+.uart-bit {
+  min-width: 54px;
+  padding: 6px 4px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  background: var(--surface-alt);
+}
+.uart-bit.bit-start { border-color: var(--warning); background: var(--warning-soft); }
+.uart-bit.bit-data { border-color: var(--primary); background: var(--primary-soft); }
+.uart-bit.bit-parity { border-color: var(--info); background: var(--info-soft); }
+.uart-bit.bit-stop { border-color: var(--success); background: var(--success-soft); }
+.uart-bit.bit-err { border-color: var(--danger); background: var(--danger-soft); }
+.uart-bit.bit-current { outline: 3px solid var(--danger); transform: scale(1.04); }
+
+/* Quiz Option */
+.quiz-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin-bottom: 6px;
+  cursor: pointer;
+}
+.quiz-opt:hover { background: var(--surface-alt); }
+.quiz-opt.opt-correct { background: var(--success-soft); border-color: var(--success); }
+.quiz-opt.opt-wrong { background: var(--danger-soft); border-color: var(--danger); }
+
+/* PDF Viewer Container */
+.pdf-stage {
+  background: #334155;
+  padding: 14px;
+  border-radius: var(--radius);
+  text-align: center;
+  overflow: auto;
+  min-height: 460px;
+}
+.pdf-stage canvas { max-width: 100%; height: auto; box-shadow: 0 4px 16px rgba(0,0,0,0.4); }

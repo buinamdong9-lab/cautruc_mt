@@ -1,0 +1,289 @@
+{
+  "pdfs": [
+    {
+      "name": "Phan 1_BVXL_HTHT-3d.pdf",
+      "title": "Đề cương chính thức Phần 1: Cấu trúc VXL & HT hỗ trợ (28 câu)",
+      "category": "Đề cương chính thức",
+      "pages": 4,
+      "protected": false,
+      "path": "tailieu/Phan 1_BVXL_HTHT-3d.pdf"
+    },
+    {
+      "name": "Phan 2_VaoRa-3d.pdf",
+      "title": "Đề cương chính thức Phần 2: Vào ra (20 câu)",
+      "category": "Đề cương chính thức",
+      "pages": 3,
+      "protected": false,
+      "path": "tailieu/Phan 2_VaoRa-3d.pdf"
+    },
+    {
+      "name": "Phan 3_BaiTap_LT-4d.pdf",
+      "title": "Đề cương chính thức Phần 3: Bài tập lập trình Assembly (18 câu)",
+      "category": "Đề cương chính thức",
+      "pages": 4,
+      "protected": false,
+      "path": "tailieu/Phan 3_BaiTap_LT-4d.pdf"
+    },
+    {
+      "name": "01_HeMTCB - Copy.pdf",
+      "title": "Bài 1: Hệ máy tính cơ bản & Kiến trúc Von Neumann",
+      "category": "Bài giảng",
+      "pages": 30,
+      "protected": false,
+      "path": "tailieu/01_HeMTCB - Copy.pdf"
+    },
+    {
+      "name": "02_8086 Time.pdf",
+      "title": "Bài 2: Bộ vi xử lý Intel 8086/8088, Thanh ghi, Cờ & Chu kỳ Bus",
+      "category": "Bài giảng",
+      "pages": 91,
+      "protected": false,
+      "path": "tailieu/02_8086 Time.pdf"
+    },
+    {
+      "name": "03_Cacbo_VXL_Tientien - Time.pdf",
+      "title": "Bài 3: Các bộ vi xử lý tiên tiến của Intel",
+      "category": "Bài giảng",
+      "pages": 73,
+      "protected": false,
+      "path": "tailieu/03_Cacbo_VXL_Tientien - Time.pdf"
+    },
+    {
+      "name": "4. HOTROVXL_1.pdf",
+      "title": "Bài 4.1: Hệ thống hỗ trợ vi xử lý (8284)",
+      "category": "Bài giảng",
+      "pages": 17,
+      "protected": false,
+      "path": "tailieu/4. HOTROVXL_1.pdf"
+    },
+    {
+      "name": "4.HOTROBUS_2.pdf",
+      "title": "Bài 4.2: Hệ thống hỗ trợ Bus (8288, 74LS373, 74LS245)",
+      "category": "Bài giảng",
+      "pages": 15,
+      "protected": false,
+      "path": "tailieu/4.HOTROBUS_2.pdf"
+    },
+    {
+      "name": "4_Chipset - Time.pdf",
+      "title": "Bài 4.3: Bộ vi mạch tổng hợp Chipset (Cầu Bắc & Cầu Nam)",
+      "category": "Bài giảng",
+      "pages": 25,
+      "protected": false,
+      "path": "tailieu/4_Chipset - Time.pdf"
+    },
+    {
+      "name": "5-6.bonho.pdf",
+      "title": "Bài 5: Bộ nhớ bán dẫn SRAM/DRAM, Parity & Giải mã 74LS138",
+      "category": "Bài giảng",
+      "pages": 32,
+      "protected": false,
+      "path": "tailieu/5-6.bonho.pdf"
+    },
+    {
+      "name": "5-6_Bonho - Time_2.pdf",
+      "title": "Bài 6: Tổ chức bản đồ bộ nhớ IBM PC/XT 1 MB",
+      "category": "Bài giảng",
+      "pages": 35,
+      "protected": false,
+      "path": "tailieu/5-6_Bonho - Time_2.pdf"
+    },
+    {
+      "name": "05_Lap trinh hop ngu.pdf",
+      "title": "Bài 7: Lập trình hợp ngữ Assembly 8086",
+      "category": "Bài giảng",
+      "pages": 64,
+      "protected": false,
+      "path": "tailieu/05_Lap trinh hop ngu.pdf"
+    },
+    {
+      "name": "8_Bus_MT - Time.pdf",
+      "title": "Bài 8: Tổ chức Bus máy tính, Dải thông, ISA/PCI/AGP/PCIe",
+      "category": "Bài giảng",
+      "pages": 49,
+      "protected": false,
+      "path": "tailieu/8_Bus_MT - Time.pdf"
+    },
+    {
+      "name": "9.IO_8255 s1 - Time.pdf",
+      "title": "Bài 9: Vào/ra và Vi mạch điều khiển vào/ra song song 8255A",
+      "category": "Bài giảng",
+      "pages": 68,
+      "protected": false,
+      "path": "tailieu/9.IO_8255 s1 - Time.pdf"
+    },
+    {
+      "name": "10_Dinhthoi_8253 - Time.pdf",
+      "title": "Bài 10: Bộ định thời 8253 & Điều khiển loa PC",
+      "category": "Bài giảng",
+      "pages": 53,
+      "protected": false,
+      "path": "tailieu/10_Dinhthoi_8253 - Time.pdf"
+    },
+    {
+      "name": "11.ngat8259 - Time.pdf",
+      "title": "Bài 11: Ngắt, Bảng Vector Ngắt & Chip điều khiển ngắt 8259A",
+      "category": "Bài giảng",
+      "pages": 70,
+      "protected": false,
+      "path": "tailieu/11.ngat8259 - Time.pdf"
+    },
+    {
+      "name": "13 ban phim - Time.pdf",
+      "title": "Bài 13a: Bàn phím, Mã quét & Byte trạng thái bàn phím",
+      "category": "Bài giảng",
+      "pages": 100,
+      "protected": false,
+      "path": "tailieu/13 ban phim - Time.pdf"
+    },
+    {
+      "name": "13 video - Time.pdf",
+      "title": "Bài 13b: Video, Card Video, INT 10h & Bus AGP",
+      "category": "Bài giảng",
+      "pages": 111,
+      "protected": false,
+      "path": "tailieu/13 video - Time.pdf"
+    },
+    {
+      "name": "14_TTNOiTIEP.pdf",
+      "title": "Bài 14a: Truyền dữ liệu nối tiếp, RS-232, INT 14h & UART 8250",
+      "category": "Bài giảng",
+      "pages": 90,
+      "protected": false,
+      "path": "tailieu/14_TTNOiTIEP.pdf"
+    },
+    {
+      "name": "14_USB s2 - Time.pdf",
+      "title": "Bài 14b: Giao diện USB & Kỹ thuật truyền vi sai",
+      "category": "Bài giảng",
+      "pages": 45,
+      "protected": false,
+      "path": "tailieu/14_USB s2 - Time.pdf"
+    },
+    {
+      "name": "Huong dan EMUx86.pdf",
+      "title": "Tài liệu thực hành phần mềm mô phỏng EMU8086",
+      "category": "Thực hành",
+      "pages": 18,
+      "protected": false,
+      "path": "tailieu/Huong dan EMUx86.pdf"
+    },
+    {
+      "name": "LTHTDKTB.pdf",
+      "title": "Giáo trình tham khảo Lập trình hệ thống & Điều khiển thiết bị",
+      "category": "Tham khảo",
+      "pages": 147,
+      "protected": false,
+      "path": "tailieu/LTHTDKTB.pdf"
+    },
+    {
+      "name": "p1.pdf",
+      "title": "Đề thi & Đáp án cũ Phần 1: VXL 8086 & HT hỗ trợ (có mật khẩu)",
+      "category": "Đề thi & Đáp án cũ",
+      "pages": 16,
+      "protected": true,
+      "path": "tailieu/p1.pdf"
+    },
+    {
+      "name": "p2.pdf",
+      "title": "Đề thi & Đáp án cũ Phần 2: Bộ nhớ & Giải mã (có mật khẩu)",
+      "category": "Đề thi & Đáp án cũ",
+      "pages": 13,
+      "protected": true,
+      "path": "tailieu/p2.pdf"
+    },
+    {
+      "name": "p3.pdf",
+      "title": "Đề thi & Đáp án cũ Phần 3: Vào ra, Ngắt, DMA, RS-232 (có mật khẩu)",
+      "category": "Đề thi & Đáp án cũ",
+      "pages": 18,
+      "protected": true,
+      "path": "tailieu/p3.pdf"
+    },
+    {
+      "name": "p4.pdf",
+      "title": "Đề thi & Đáp án cũ Phần 4: Video, Bàn phím, USB, Bus (có mật khẩu)",
+      "category": "Đề thi & Đáp án cũ",
+      "pages": 14,
+      "protected": true,
+      "path": "tailieu/p4.pdf"
+    },
+    {
+      "name": "p5.pdf",
+      "title": "Đề thi & Đáp án cũ Phần 5: Bài tập lập trình Assembly (có mật khẩu)",
+      "category": "Đề thi & Đáp án cũ",
+      "pages": 16,
+      "protected": true,
+      "path": "tailieu/p5.pdf"
+    }
+  ],
+  "images": [
+    {
+      "title": "EMU8086 — Cửa sổ mô phỏng thanh ghi & menu Flags",
+      "source": "Huong dan EMUx86.pdf (Trang 8)",
+      "path": "assets/images/extracted/emu8086_registers.png"
+    },
+    {
+      "title": "EMU8086 — Cửa sổ xem 8 cờ trạng thái & điều khiển",
+      "source": "Huong dan EMUx86.pdf (Trang 8)",
+      "path": "assets/images/extracted/emu8086_p8_1.png"
+    },
+    {
+      "title": "EMU8086 — Trình biên dịch & thông báo lỗi cú pháp",
+      "source": "Huong dan EMUx86.pdf (Trang 4)",
+      "path": "assets/images/extracted/emu8086_p4_1.png"
+    },
+    {
+      "title": "EMU8086 — Cửa sổ khởi động soạn thảo",
+      "source": "Huong dan EMUx86.pdf (Trang 2)",
+      "path": "assets/images/extracted/emu8086_p2_0.png"
+    },
+    {
+      "title": "EMU8086 — Giao diện trình giả lập chính",
+      "source": "Huong dan EMUx86.pdf (Trang 4)",
+      "path": "assets/images/extracted/emu8086_emulator.png"
+    },
+    {
+      "title": "Chuẩn đầu nối USB 4 chân (Type A & Type B)",
+      "source": "14_USB s2 - Time.pdf (Slide 25)",
+      "path": "assets/images/extracted/usb_p25_0.jpg"
+    }
+  ],
+  "asmSamples": [
+    {
+      "name": "hello.asm",
+      "path": "tailieu/CTMT/KT_Laptrinh - Gui SV/KT_Laptrinh - Gui SV/Vidu/hello.asm",
+      "code": ";--------------------- Day la chuong trinh Hello World ---------------------------\n.MODEL Small\n.STACK 100h\n.DATA\n\tMsg DB 'Hello Word','$'\n.CODE\n Start:\n\tMOV AX,@DATA\n\tMOV DS,AX\n\tMOV AH,09h\n\tMOV DX,Offset Msg\n\tINT 21h\n\tMOV AH,4Ch\n\tINT 21h\nEND Start"
+    },
+    {
+      "name": "inbangma.asm",
+      "path": "tailieu/CTMT/KT_Laptrinh - Gui SV/KT_Laptrinh - Gui SV/Vidu/inbangma.asm",
+      "code": ";-----------Chuong trinh in toan bo cac ky tu trong bang ma ASCII---------------\n.MODEL Small\n.STACK 100h\n.DATA\n.CODE\n\tMOV AX,@DATA\n\tMOV DS,AX\n Start:\n\tMOV CX,256\n\tMOV DL,0\n\tMOV AH,2\n   Lap1:\n\tINT 21h\n\tMOV BL,DL\n\tMOV DL,32\n\tINT 21h\n\tMOV DL,BL\n\tINC DL\n\tLOOP Lap1\n\tMOV AH,4Ch\n\tINT 21h\nEND Start"
+    },
+    {
+      "name": "inketiep.asm",
+      "path": "tailieu/CTMT/KT_Laptrinh - Gui SV/KT_Laptrinh - Gui SV/Vidu/inketiep.asm",
+      "code": ";-----Chuong trinh nhap vao mot ky tu nhung in ra man hinh ky tu ke tiep------\n.MODEL Small\n.STACK 100h\n.DATA\n.CODE\n\tMOV AX,@DATA\n\tMOV DS,AX\n Start:\n\tMOV AH,08h\n\tINT 21h\n\tMOV DL,AL\n\tINC DL\n\tMOV AH,02h\n\tINT 21h\n\tMOV AH,4Ch\n\tINT 21h\n END Start"
+    },
+    {
+      "name": "innguoc.asm",
+      "path": "tailieu/CTMT/KT_Laptrinh - Gui SV/KT_Laptrinh - Gui SV/Vidu/innguoc.asm",
+      "code": ";-------Chuong trinh in nguoc day ky tu-----------\n.MODEL Small\n.STACK 100h\n.DATA\n\tNhapxau DB 'Nhap vao day ky tu:  ','$'\n\tInxau DB 'Day ky tu in ra theo thu tu nguoc lai la:  ','$'\n\tXuongdong DB 13, 10, '$'\n.CODE\n Start:\n\tMOV AX,@DATA\n\tMOV DS,AX\n\tMOV AH,9\n\tMOV DX,Offset Nhapxau\n\tINT 21h\n\tXOR CX,CX\n\tMOV AH,1\n Docvao:\n\tINT 21h\n\tCMP AL,13\n\tJE Thoidoc\n\tPUSH AX\n\tINC CX\n\tJMP Docvao\n Thoidoc:\n\tMOV AH,9\n\tMOV DX,Offset Xuongdong\n\tINT 21h\n\tMOV DX,Offset Inxau\n\tINT 21h\n\tMOV AH,2\n Hienthi:\n\tPOP DX\n\tINT 21h\n\tLOOP Hienthi\n\tMOV AH,4Ch\n\tINT 21h\n END Start"
+    },
+    {
+      "name": "inxau.asm",
+      "path": "tailieu/CTMT/KT_Laptrinh - Gui SV/KT_Laptrinh - Gui SV/Vidu/inxau.asm",
+      "code": ";-------------Chuong trinh nhap mot xau ky tu roi in ra-----------------\n.MODEL Small\n.STACK 100h\n.DATA\n\tXauIn DB 'Nhapxau: ', '$'\n\tXauOut DB 'Xau vua nhap la: ', '$'\n\tXuongdong DB 13, 10, 24h\n\tBuffer DB 100 DUP (?)\n.CODE\n Start:\n\tMOV AX, @DATA\n\tMOV DS, AX\n\tMOV AH, 9\n\tMOV DX, Offset XauIn\n\tINT 21h\n\tMOV AH, 0Ah\n\tMOV DX, Offset Buffer\n\tMOV BX, DX\t\t; Ca BX va DX cung tro den Buffer\n\tMOV Byte Ptr [BX], 100\t; Do dai lon nhat cua xau nhap vao\n\tINT 21h\n\tMOV AH, 9\n\tMOV DX, Offset Xuongdong\n\tINT 21h\n\tMOV DX, Offset XauOut\n\tINT 21h\n\tMOV DX, BX\n\tADD BL, [BX+1]\t\t; Cong vao do dai thuc cua xau\n\tADD BX, 2\t\t; Tro den byte cuoi cung\n\tMOV Byte Ptr [BX], '$'\t; Thay byte cuoi cung bang $\n\tADD DX, 2\t\t; Bo qua 2 byte dau\n\tINT 21h\t\t\t; In xau ra\n\tMOV AH, 4Ch\n\tINT 21h\n END Start"
+    },
+    {
+      "name": "pheptru.asm",
+      "path": "tailieu/CTMT/KT_Laptrinh - Gui SV/KT_Laptrinh - Gui SV/Vidu/pheptru.asm",
+      "code": ";--------------Chuong trinh tinh hieu cua hai so x va y---------------\n.MODEL Small\n.STACK 100h\n.DATA\n\tStringX DB 'x=  ','$'\n\tStringY DB 'y=  ','$'\n\tXuongdong DB 13, 10, '$'\n\tHieu DB 'x - y =  ','$'\n\tx DB ?\n\ty DB ?\n.CODE\n  Start PROC\n\tMOV AX, @DATA\n\tMOV DS, AX\n\tMOV AH, 9\n\tMOV DX, Offset StringX\n\tINT 21h\n\tCALL Nhap\n\tMOV x, AL\n\tMOV AH, 9\n\tMOV DX, Offset Xuongdong\n\tINT 21h\n\tMOV DX, Offset StringY\n\tINT 21h\n\tCALL Nhap\n\tMOV y, AL\n\tMOV AH, 9\n\tMOV DX, Offset Xuongdong\n\tINT 21h\n\tMOV DX, Offset Hieu\n\tINT 21h\n\tMOV DL, x\n\tCMP  DL, y\n\tJB Behon\n\tSUB DL, y\n\tCALL Inra\n\tJMP Ketthuc\n Behon:\n\tMOV AL, y\n\tSUB AL, x\n\tPUSH AX\n\tMOV AH, 2\n\tMOV DL, '-'\n\tINT 21h\n\tPOP AX\n\tMOV DL, AL\n\tCALL Inra\n Ketthuc:\n\tMOV AH, 4Ch\n\tINT 21h\nStart ENDP\n;-----------------------------------------------------------------------\nNhap PROC\n\tMOV AH, 1\n Nhaplai:\n\tINT 21h\n\tCMP AL, 30h\n\tJB Nhaplai\n\tCMP AL, 39h\n\tJA Nhaplai\n\tSUB AL, 30h\n\tRET\nNhap ENDP\n;------------------------------------------------------------------------\nInra PROC\n\tMOV AH, 2\n\tADD DL, 30h\n\tINT 21h\n\tRET\nInra ENDP\nEND Start"
+    },
+    {
+      "name": "thumuc.asm",
+      "path": "tailieu/CTMT/KT_Laptrinh - Gui SV/KT_Laptrinh - Gui SV/Vidu/thumuc.asm",
+      "code": "; -------------------Chuong trinh tao thu muc------------------\n.MODEL Small\n.STACK 100h\n.DATA\n\tTenthumuc DB 'Nhap ten thu muc: ', '$'\n\tOK DB 'Chuc mung, ban da tao thu muc thanh cong', '$'\n\tNotOK DB 'Tao thu muc khong thanh cong', '$'\n\tXuongdong DB 13, 10, 24h\n\tBuffer DB 100 DUP (?)\n.CODE\n Start:\n\tMOV AX, @DATA\n\tMOV DS, AX\n\tMOV AH, 9\n\tMOV DX, Offset Tenthumuc\n\tINT 21h\n\tMOV AH, 0Ah\t\t; Ham nhap xau\n\tMOV DX, Offset Buffer\n\tMOV BX, DX\t\t; BX va DX cung tro den Buffer\n\tMOV Byte Ptr [BX], 100\t; Ten thu muc khong dai qua 100 ky tu\n\tINT 21h\n\tMOV AH, 9\n\tMOV DX, Offset Xuongdong\n\tINT 21h\n\tMOV DX, BX\n\tADD BL, [BX+1]\n\tADD BX, 2\n\tMOV Byte Ptr [BX], ' '\n\tADD DX, 2\n\tMOV AH, 39h\t\t; Ham tao thu muc\n\tINT 21h\n\tJC Error\t\t\t; CF = 1 la loi\n\tMOV AH, 9\n\tMOV DX, Offset OK\n\tINT 21h\n\tJMP Ketthuc\n Error:\n\tMOV AH, 9\n\tMOV DX, Offset NotOK\n\tINT 21h\n Ketthuc:\n\tMOV AH, 4Ch\n\tINT 21h\nEND Start\n\t"
+    }
+  ]
+}

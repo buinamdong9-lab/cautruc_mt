@@ -1,0 +1,422 @@
+[
+  {
+    "id": "EX-ADDR",
+    "title": "Dạng 1: Địa chỉ vật lý 20-bit & Địa chỉ logic 8086",
+    "difficulty": "Cơ bản",
+    "outlineRef": [
+      "P1-02",
+      "P1-05",
+      "P1-06",
+      "P1-07",
+      "P1-08",
+      "P1-11"
+    ],
+    "knowledge": "Cơ chế phân đoạn bộ nhớ 8086/8088, 4 thanh ghi đoạn 16-bit (CS, DS, SS, ES) và quy tắc ghép cặp với IP, SP, BP, BX, SI, DI.",
+    "formulas": [
+      "\\text{PA} = \\text{Segment} \\times 16 + \\text{Offset} = (\\text{Segment} \\ll 4) + \\text{Offset}"
+    ],
+    "procedure": [
+      "Bước 1: Xác định đúng thanh ghi đoạn (mã lệnh → CS:IP, dữ liệu → DS:BX/SI/DI, ngăn xếp → SS:SP/BP).",
+      "Bước 2: Dịch trái thanh ghi đoạn 4 bit (thêm chữ số 0 vào cuối số HEX).",
+      "Bước 3: Cộng theo hệ thập lục phân (HEX) với địa chỉ Offset (cắt gọn về 20 bit nếu tràn FFFFFh)."
+    ],
+    "workedExample": "Cho `CS = 125Ah`, `IP = 0104h` (Phần 1 – Câu 2): `125A0h + 0104h = 126A4h`. Với `SS = 125Ah, SP = FFF8h`: `125A0h + FFF8h = 22598h`.",
+    "specialCases": [
+      "Lệnh đầu tiên sau khởi động: `FFFFh:0000h → FFFF0h`.",
+      "Địa chỉ quay vòng 20-bit trên 8086: `FFFFh:0020h → 100010h → 00010h` (vì 8086 không có chân A20)."
+    ],
+    "generatorType": "addr",
+    "fixedProblems": [
+      {
+        "id": "EX-ADDR-1",
+        "prompt": "Tính địa chỉ vật lý 20-bit (viết dạng HEX 5 chữ số, VD: 126A4h) của lệnh tại `CS = 125Ah`, `IP = 0104h` (Đề cương P1-02).",
+        "answer": "126A4h",
+        "accept": [
+          "126A4",
+          "126A4H",
+          "0X126A4"
+        ],
+        "hint": "Thêm số 0 vào cuối 125A thành 125A0h rồi cộng với 0104h trong hệ 16.",
+        "steps": [
+          "Dịch trái CS 4 bit: `125Ah × 10h = 125A0h`.",
+          "Cộng Offset `0104h`: `A + 1` ở hàng 16^1? Không, `0+4=4`, `A+0=A`, `5+1=6`, `2+0=2`, `1+0=1`.",
+          "Kết quả: **`126A4h`**."
+        ]
+      },
+      {
+        "id": "EX-ADDR-2",
+        "prompt": "Tính địa chỉ vật lý của đỉnh ngăn xếp khi `SS = 0700h`, `SP = FFFEh` (Đề cương P1-08).",
+        "answer": "16FFEh",
+        "accept": [
+          "16FFE",
+          "16FFEH",
+          "0X16FFE"
+        ],
+        "hint": "Tính `07000h + FFFEh` trong hệ 16 (chú ý `7 + F = 16h` ở hàng 16^3!).",
+        "steps": [
+          "Dịch trái SS 4 bit: `0700h × 10h = 07000h`.",
+          "Cộng `07000h + 0FFFEh`: 3 chữ số cuối là `FFE`; chữ số tiếp `7 + F = 16h` (viết 6 nhớ 1); hàng cao nhất là `1`.",
+          "Kết quả: **`16FFEh`**."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "EX-FLAGS",
+    "title": "Dạng 2: Xác định 6 cờ trạng thái 8086 (CF, PF, AF, ZF, SF, OF)",
+    "difficulty": "Trung bình",
+    "outlineRef": [
+      "P1-10"
+    ],
+    "knowledge": "Phép cộng/trừ nhị phân 8-bit, biểu diễn số bù 2 có dấu (-128..+127) và quy tắc lập 6 cờ trạng thái.",
+    "formulas": [
+      "\\text{OF} = C_{\\text{in}}(\\text{MSB}) \\oplus C_{\\text{out}}(\\text{MSB})"
+    ],
+    "procedure": [
+      "Bước 1: Đổi cả 2 toán hạng sang nhị phân 8-bit (tách thành 2 nibble 4-bit).",
+      "Bước 2: Thực hiện phép cộng/trừ từng bit, đánh dấu nhớ từ bit 3→4 (AF) và nhớ vào/ra bit 7 (CF, OF).",
+      "Bước 3: Xét 8 bit kết quả để đọc ZF (=0?), SF (bit 7), PF (đếm số bit 1 chẵn → 1, lẻ → 0)."
+    ],
+    "workedExample": "`MOV AL, 056h / ADD AL, 0AAh` (P1-10): `0101 0110 + 1010 1010 = (1) 0000 0000` → `AL=00h`, `CF=1, PF=1, AF=1, ZF=1, SF=0, OF=0`.",
+    "specialCases": [
+      "Kết quả `00h` có 0 bit `1` → 0 là số chẵn nên **`PF = 1`**.",
+      "Cộng hai số trái dấu không bao giờ sinh tràn có dấu (`OF` luôn `= 0`)."
+    ],
+    "generatorType": "flags",
+    "fixedProblems": [
+      {
+        "id": "EX-FLAGS-1",
+        "prompt": "Sau `MOV AL, 56h` rồi `ADD AL, 0AAh`, nhập chuỗi 6 bit cờ theo đúng thứ tự `CF,PF,AF,ZF,SF,OF` (không dấu cách, VD: `111100`).",
+        "answer": "111100",
+        "accept": [
+          "111100",
+          "1,1,1,1,0,0",
+          "1 1 1 1 0 0"
+        ],
+        "hint": "56h + AAh = 100h → AL = 00h; nhớ kiểm tra PF cho 00h là 1 và cộng 2 số trái dấu thì OF = 0!",
+        "steps": [
+          "`56h = 0101 0110b (+86)`, `AAh = 1010 1010b (-86)`.",
+          "Cộng 8-bit: `0101 0110 + 1010 1010 = (1) 0000 0000` → `AL = 00h`.",
+          "`CF=1` (nhớ bit 7), `PF=1` (0 bit 1 là chẵn), `AF=1` (`6+A=10h`), `ZF=1` (`AL=0`), `SF=0` (bit 7=0), `OF=0` (khác dấu) → **`111100`**."
+        ]
+      },
+      {
+        "id": "EX-FLAGS-2",
+        "prompt": "Sau `MOV AL, 7Fh` rồi `ADD AL, 01h`, nhập 6 bit cờ theo thứ tự `CF,PF,AF,ZF,SF,OF`.",
+        "answer": "001011",
+        "accept": [
+          "001011",
+          "0,0,1,0,1,1",
+          "0 0 1 0 1 1"
+        ],
+        "hint": "7Fh (+127) + 01h (+1) = 80h (-128 trong bù 2) → tràn có dấu OF=1 nhưng không tràn không dấu CF=0!",
+        "steps": [
+          "`7Fh = 0111 1111b`, `01h = 0000 0001b` → Tổng = `1000 0000b = 80h`.",
+          "`CF=0` (không nhớ ra bit 7), `PF=0` (có 1 bit 1 là lẻ), `AF=1` (nhớ qua bit 3→4).",
+          "`ZF=0` (`80h ≠ 0`), `SF=1` (bit 7=1), `OF=1` (cộng 2 số dương ra âm) → **`001011`**."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "EX-IVT",
+    "title": "Dạng 3: Xác định ô nhớ trong Bảng Vector Ngắt (IVT)",
+    "difficulty": "Cơ bản",
+    "outlineRef": [
+      "P2-06",
+      "P2-07",
+      "P3-17",
+      "P3-18"
+    ],
+    "knowledge": "IVT nằm tại 00000h–003FFh (1 KB), chứa 256 vector × 4 byte (2 byte thấp = IP, 2 byte cao = CS).",
+    "formulas": [
+      "\\text{Địa chỉ IP} = 4n,\\; 4n+1 \\quad | \\quad \\text{Địa chỉ CS} = 4n+2,\\; 4n+3"
+    ],
+    "procedure": [
+      "Bước 1: Đổi số hiệu ngắt `n` (HEX) sang thập phân hoặc nhân trực tiếp HEX với 4.",
+      "Bước 2: Ghi 2 ô đầu (`4n` và `4n+1`) chứa độ lệch `IP`.",
+      "Bước 3: Ghi 2 ô sau (`4n+2` và `4n+3`) chứa địa chỉ đoạn `CS`."
+    ],
+    "workedExample": "`INT 36h` (P2-06): `36h × 4 = D8h` → `000D8h–000D9h` (IP) và `000DAh–000DBh` (CS).",
+    "specialCases": [
+      "Số hiệu ngắt lớn nhất `INT FFh`: `FFh × 4 = 3FCh` → 4 ô cuối `003FCh..003FFh`."
+    ],
+    "generatorType": "ivt",
+    "fixedProblems": [
+      {
+        "id": "EX-IVT-1",
+        "prompt": "Xác định địa chỉ vật lý bắt đầu (5 chữ số HEX, VD: 000D8h) của vector ngắt `INT 36h` (Đề cương P2-06).",
+        "answer": "000D8h",
+        "accept": [
+          "000D8",
+          "000D8H",
+          "D8H",
+          "D8",
+          "00D8H",
+          "00D8"
+        ],
+        "hint": "Lấy 36h (= 54) nhân với 4 rồi đổi về HEX.",
+        "steps": [
+          "`36h = 3×16 + 6 = 54`.",
+          "`54 × 4 = 216 = 13×16 + 8 = D8h`.",
+          "4 ô nhớ: `000D8h, 000D9h` (IP) và `000DAh, 000DBh` (CS) → bắt đầu tại **`000D8h`**."
+        ]
+      },
+      {
+        "id": "EX-IVT-2",
+        "prompt": "Xác định địa chỉ vật lý bắt đầu của 2 byte chứa địa chỉ đoạn `CS` của `INT 27h` (Đề cương P2-07).",
+        "answer": "0009Eh",
+        "accept": [
+          "0009E",
+          "0009EH",
+          "9EH",
+          "9E",
+          "009EH",
+          "009E"
+        ],
+        "hint": "Tính 27h × 4 ra địa chỉ IP rồi cộng thêm 2 để ra địa chỉ bắt đầu của CS!",
+        "steps": [
+          "`27h = 39` → `39 × 4 = 156 = 9Ch` (đây là địa chỉ bắt đầu của IP: `0009Ch–0009Dh`).",
+          "Địa chỉ đoạn `CS` nằm sau 2 byte IP: `9Ch + 2 = 9Eh` (`0009Eh–0009Fh`).",
+          "Đáp án: **`0009Eh`**."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "EX-VRAM",
+    "title": "Dạng 4: Địa chỉ Video RAM & Byte thuộc tính màu",
+    "difficulty": "Cơ bản",
+    "outlineRef": [
+      "P1-23",
+      "P2-11",
+      "P2-17",
+      "P3-04",
+      "P3-05",
+      "P3-08"
+    ],
+    "knowledge": "Video RAM văn bản màu bắt đầu từ B8000h (đoạn B800h), mỗi ký tự = 2 byte (chẵn = ASCII, lẻ = thuộc tính).",
+    "formulas": [
+      "\\text{Offset}_{\\text{ASCII}} = (\\text{dòng} \\times \\text{số cột} + \\text{cột}) \\times 2"
+    ],
+    "procedure": [
+      "Bước 1: Xác định số cột (80 hoặc 40) và chỉ số dòng, cột (đánh số từ 0).",
+      "Bước 2: Tính `STT = dòng × số_cột + cột`, nhân 2 để ra Offset byte ký tự.",
+      "Bước 3: Đổi sang HEX ghép với đoạn `B800h` → `B800:Offset` (ký tự) và `B800:(Offset+1)` (thuộc tính)."
+    ],
+    "workedExample": "Dòng 12 cột 20 chế độ 80×25 (P2-17): `(12×80 + 20)×2 = 1960 = 07A8h` → `B800:07A8h` và `B800:07A9h`.",
+    "specialCases": [
+      "Góc dưới cùng bên trái 80×25 là dòng `24`, cột `0` → `(24×80 + 0)×2 = 3840 = 0F00h` (P1-23).",
+      "Nibble cao = màu nền, nibble thấp = màu chữ (chữ trắng nền đỏ = `47h`)."
+    ],
+    "generatorType": "vram",
+    "fixedProblems": [
+      {
+        "id": "EX-VRAM-1",
+        "prompt": "Chế độ 02 (`80×25`, `B8000h`), tìm địa chỉ logic (`B800:xxxx`) của byte ký tự tại dòng 12, cột 20 (tính từ 0, Đề cương P2-17).",
+        "answer": "B800:07A8",
+        "accept": [
+          "B800:07A8",
+          "B800:07A8H",
+          "B800:7A8",
+          "B800:7A8H"
+        ],
+        "hint": "Tính (12 × 80 + 20) × 2 rồi đổi 1960 sang hệ 16.",
+        "steps": [
+          "`STT = 12 × 80 + 20 = 980`.",
+          "`Offset = 980 × 2 = 1960 = 7×256 + 10×16 + 8 = 07A8h`.",
+          "Địa chỉ logic byte ký tự: **`B800:07A8`** (byte thuộc tính là `B800:07A9`)."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "EX-BUS",
+    "title": "Dạng 5: Chu kỳ Bus 4T, Wait-State & Dải thông Bus / AGP",
+    "difficulty": "Cơ bản",
+    "outlineRef": [
+      "P1-21",
+      "P1-25",
+      "P1-27",
+      "P2-12",
+      "P2-13"
+    ],
+    "knowledge": "Chu kỳ bus 8086/88 gồm 4 chu kỳ đồng hồ (4T); dải thông bus phụ thuộc độ rộng dữ liệu, tần số và giao thức.",
+    "formulas": [
+      "T_{\\text{CLK}} = \\frac{1}{f},\\quad T_{\\text{bus}} = (4 + k_W) \\cdot T_{\\text{CLK}},\\quad \\text{BW} = \\frac{W_{\\text{byte}} \\cdot f}{k}"
+    ],
+    "procedure": [
+      "Bước 1: Đổi tần số `f` (MHz) sang chu kỳ đồng hồ `T_CLK (ns) = 1000 / f(MHz)`.",
+      "Bước 2: Nhân 4 để ra thời gian chu kỳ bus 4T (cộng thêm `k_W × T_CLK` nếu có `k_W` chu kỳ chờ).",
+      "Bước 3: Với dải thông Bus/AGP, đổi độ rộng bus từ bit sang byte (`W/8`) rồi nhân tần số (và hệ số truyền 1x/2x/4x/8x)."
+    ],
+    "workedExample": "`f = 10 MHz` → `T = 100 ns` → `4T = 400 ns` (P1-21). AGP 1x (32-bit, 66 MHz): `4B × 66 MHz = 264 MB/s` (P2-12).",
+    "specialCases": [
+      "Chú ý phân biệt `MB/s` (byte/giây) và `Mbps` (bit/giây): `1 MB/s = 8 Mbps`."
+    ],
+    "generatorType": "bus",
+    "fixedProblems": [
+      {
+        "id": "EX-BUS-1",
+        "prompt": "Tính thời gian (đơn vị `ns`, chỉ nhập số) của 1 chu kỳ bus đọc/ghi bộ nhớ 8088 khi `f = 5 MHz` (không chu kỳ đợi, Đề cương P1-27).",
+        "answer": "800",
+        "accept": [
+          "800",
+          "800NS",
+          "800 NS"
+        ],
+        "hint": "T_CLK = 1000 / 5 = 200 ns; 1 chu kỳ bus gồm 4T.",
+        "steps": [
+          "`T_CLK = 1 / (5 × 10^6 Hz) = 200 ns`.",
+          "`T_bus = 4 × T_CLK = 4 × 200 = 800 ns`."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "EX-MEM",
+    "title": "Dạng 6: Giải mã chip nhớ RAM/ROM",
+    "difficulty": "Trung bình",
+    "outlineRef": [
+      "P1-24",
+      "P1-28"
+    ],
+    "knowledge": "Tổ chức chip nhớ `2^k × 8 bit`, phân tách đường địa chỉ chọn ô trong chip và đường địa chỉ chọn chip.",
+    "formulas": [
+      "N_{\\text{chip}} = \\frac{\\text{Dung lượng vùng nhớ}}{\\text{Dung lượng 1 chip}},\\quad k = \\log_2(\\text{số ô/chip})"
+    ],
+    "procedure": [
+      "Bước 1: Tính tổng dung lượng vùng nhớ từ dải địa chỉ (`End - Start + 1`).",
+      "Bước 2: Quy đổi dung lượng 1 chip nhớ sang KB (`4×8 kbits = 4 KB`, `8×8 kbits = 8 KB`).",
+      "Bước 3: Chia lấy số chip; tìm `k = log2(số ô/chip)` → `A0..A(k-1)` chọn ô trong chip, `Ak..A19` chọn chip."
+    ],
+    "workedExample": "Vùng `00000h–9FFFFh` (640 KB) dùng chip `4×8 kbits` (4 KB) (P1-28): `640/4 = 160` chip; `4K = 2^12` → `A0–A11` chọn ô, `A12–A19` chọn chip.",
+    "specialCases": [
+      "Đừng nhầm `kbits` (kilobit) với `KBytes` (kilobyte): `4×8 kbits = 4 KBytes` vì mỗi ô rộng 8 bit = 1 byte."
+    ],
+    "generatorType": "mem",
+    "fixedProblems": [
+      {
+        "id": "EX-MEM-1",
+        "prompt": "RAM từ `00000h` đến `9FFFFh` dùng vi mạch `4×8 kbits`. Nhập số lượng vi mạch nhớ cần dùng (Đề cương P1-28).",
+        "answer": "160",
+        "accept": [
+          "160",
+          "160 CHIP",
+          "160 VI MACH"
+        ],
+        "hint": "Vùng 00000h–9FFFFh là 640 KB; mỗi chip 4×8 kbits là 4 KB.",
+        "steps": [
+          "Dung lượng RAM = `9FFFFh - 00000h + 1 = A0000h = 640 KB`.",
+          "Dung lượng 1 chip `4K × 8 bit = 4 KB`.",
+          "Số chip nhớ = `640 KB / 4 KB = 160` vi mạch."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "EX-CHIPS",
+    "title": "Dạng 7: Lập trình vi mạch 8255A, 8253, 8259A & UART 8250",
+    "difficulty": "Nâng cao",
+    "outlineRef": [
+      "P2-02",
+      "P2-03",
+      "P3-10",
+      "P3-11",
+      "P3-14",
+      "P3-15",
+      "P3-16",
+      "P3-18"
+    ],
+    "knowledge": "Khuôn dạng thanh ghi từ điều khiển 8255A, 8253, ICW1–ICW4 của 8259A và hệ số chia baud của UART 8250.",
+    "formulas": [
+      "K_{8253} = \\frac{f_{\\text{CLK}}}{f_{\\text{out}}},\\quad N_{8250} = \\frac{1{,}843{,}200}{16 \\times \\text{Baud}}"
+    ],
+    "procedure": [
+      "Bước 1: Giải mã địa chỉ cổng từ tổ hợp bit địa chỉ cao kích chân /CS.",
+      "Bước 2: Lập bảng 8 bit từ điều khiển (8255A/8253/8259A) hoặc tính hệ số chia `K`/`N` rồi đổi sang HEX.",
+      "Bước 3: Ghi đúng trình tự cổng (VD 8253: từ ĐK trước rồi LSB → MSB; 8250: DLAB=1 → LSB/MSB → DLAB=0)."
+    ],
+    "workedExample": "8250 ở `4800 bps` (`1.8432 MHz`, P3-14): `N = 1,843,200 / (16 × 4800) = 24 = 0018h`. 8259A (P3-18): `ICW1=13h, ICW2=60h, ICW4=03h`.",
+    "specialCases": [
+      "8255A: bit `1` là Input, bit `0` là Output.",
+      "8259A chế độ đơn (`SNGL=1`): KHÔNG ghi `ICW3`."
+    ],
+    "generatorType": "chips",
+    "fixedProblems": [
+      {
+        "id": "EX-CHIPS-1",
+        "prompt": "Tìm từ điều khiển (HEX 2 chữ số) cho 8255A ở Mode 0: PA vào, PB ra, PCL vào, PCU ra (Đề cương P3-10).",
+        "answer": "91h",
+        "accept": [
+          "91",
+          "91H",
+          "0X91"
+        ],
+        "hint": "D7=1, D6D5=00, D4(PA)=1, D3(PCU)=0, D2=0, D1(PB)=0, D0(PCL)=1.",
+        "steps": [
+          "Lập 8 bit: `D7=1 | D6D5=00 | D4=1 | D3=0 | D2=0 | D1=0 | D0=1`.",
+          "Ghép nhị phân: `1001 0001b = 91h`."
+        ]
+      },
+      {
+        "id": "EX-CHIPS-2",
+        "prompt": "Tính hệ số chia `N` (dạng HEX 4 chữ số, VD: 0018h) cho UART 8250 với `Xin = 1.8432 MHz`, tốc độ `4800 bps` (Đề cương P3-14).",
+        "answer": "0018h",
+        "accept": [
+          "0018",
+          "0018H",
+          "18H",
+          "18"
+        ],
+        "hint": "N = 1,843,200 / (16 × 4800) = 115,200 / 4800 = 24, rồi đổi 24 sang HEX.",
+        "steps": [
+          "`N = 1,843,200 / (16 × 4800) = 24`.",
+          "Đổi `24` sang hệ 16: `24 = 1×16 + 8 = 0018h` (`LSB = 18h, MSB = 00h`)."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "EX-UART",
+    "title": "Dạng 8: Khung truyền RS-232, Bit Parity & Hiệu suất UART",
+    "difficulty": "Trung bình",
+    "outlineRef": [
+      "P2-04",
+      "P2-09",
+      "P2-20"
+    ],
+    "knowledge": "Khung truyền không đồng bộ Start–Data(LSB→MSB)–Parity–Stop, mức điện áp RS-232 và hiệu suất đường truyền.",
+    "formulas": [
+      "T_{\\text{frame}} = \\frac{N_{\\text{frame}}}{\\text{Baud}},\\quad \\eta = \\frac{N_{\\text{data}}}{N_{\\text{frame}}} \\times 100\\%"
+    ],
+    "procedure": [
+      "Bước 1: Đổi mã ASCII sang nhị phân (7 hoặc 8 bit), đảo ngược thứ tự để truyền từ LSB (`D0`) trước.",
+      "Bước 2: Đếm số bit `1` trong các bit dữ liệu để xác định bit Parity chẵn/lẻ.",
+      "Bước 3: Ghép Start(0) ở đầu và Stop(1) ở cuối; vẽ mức RS-232 (0 → `+12V`, 1 → `-12V`)."
+    ],
+    "workedExample": "Ký tự `'b' = 62h = 110 0010b` (7-E-1, P2-04): LSB→MSB là `0100011`, có 3 bit `1` → `P = 1`; tổng 10 bit/khung, hiệu suất `70%`.",
+    "specialCases": [
+      "RS-232 là logic âm: mức rảnh (Idle) và Stop bit (1) ở `-12V`, Start bit (0) nhảy lên `+12V`."
+    ],
+    "generatorType": "uart",
+    "fixedProblems": [
+      {
+        "id": "EX-UART-1",
+        "prompt": "Truyền ký tự `'C'` (`43h`) theo khung `7 bit data, Even parity, 2 bit stop` (Đề cương P2-09). Nhập tổng số bit của 1 khung và giá trị bit Parity cách nhau bằng dấu phẩy (VD: `11,1`).",
+        "answer": "11,1",
+        "accept": [
+          "11,1",
+          "11, 1",
+          "11 1"
+        ],
+        "hint": "1 Start + 7 Data + 1 Parity + 2 Stop = ?; đếm số bit 1 trong 43h = 100 0011b.",
+        "steps": [
+          "Tổng số bit khung: `1 + 7 + 1 + 2 = 11 bit`.",
+          "`43h = 100 0011b` có `3` bit `1` (số lẻ) → Parity chẵn `P = 1` để tổng là 4 bit `1`.",
+          "Đáp án: **`11,1`**."
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,839 @@
+[
+  {
+    "id": "T1",
+    "order": 1,
+    "title": "Hệ máy tính cơ bản & Kiến trúc Von Neumann",
+    "summary": "Sơ đồ khối hệ máy tính, chức năng CPU/Bộ nhớ/I/O, kiến trúc Von Neumann và nút thắt cổ chai.",
+    "outlineIds": [
+      "P1-01",
+      "P1-03",
+      "P1-04"
+    ],
+    "diagramId": "von_neumann",
+    "sources": [
+      {
+        "file": "01_HeMTCB - Copy.pdf",
+        "pages": "Slide 6–8, 17",
+        "pageNum": 7
+      },
+      {
+        "file": "p1.pdf",
+        "pages": "Trang 4–8",
+        "pageNum": 4
+      }
+    ],
+    "sections": [
+      {
+        "heading": "1. Sơ đồ khối & Chức năng các thành phần",
+        "bullets": [
+          "CPU (ALU + CU + Thanh ghi): nhận mã lệnh từ bộ nhớ, giải mã thành xung điều khiển và thực hiện phép toán số học/logic.",
+          "Bộ nhớ chính (ROM, RAM): lưu trữ mã chương trình và dữ liệu dưới dạng bit nhị phân; ROM lưu chương trình khởi động/BIOS, RAM lưu HĐH và ứng dụng.",
+          "Khối phối ghép Vào/Ra (I/O): kết nối máy tính với thiết bị vào (bàn phím, chuột, máy quét) và thiết bị ra (màn hình, máy in, loa) thông qua các cổng.",
+          "Hệ thống Bus: Bus địa chỉ (1 chiều từ CPU), Bus dữ liệu (2 chiều, 3 trạng thái), Bus điều khiển (2 chiều theo nhóm)."
+        ]
+      },
+      {
+        "heading": "2. Đặc trưng và hạn chế của kiến trúc Von Neumann",
+        "bullets": [
+          "Chương trình và dữ liệu lưu chung trong một bộ nhớ và truyền chung qua một hệ thống Bus.",
+          "Ưu điểm: đơn giản, kinh tế, linh hoạt khi lập trình.",
+          "Hạn chế lớn nhất (Von Neumann Bottleneck): không thể đồng thời vừa đọc mã lệnh vừa đọc/ghi dữ liệu trên cùng một bus, làm hạn chế tốc độ thực thi."
+        ]
+      }
+    ],
+    "keyTables": [
+      {
+        "title": "So sánh 3 nhóm Bus trong hệ máy tính",
+        "headers": [
+          "Loại Bus",
+          "Hướng truyền",
+          "Chức năng chính",
+          "Độ rộng quyết định"
+        ],
+        "rows": [
+          [
+            "Bus địa chỉ",
+            "1 chiều (từ CPU)",
+            "Chọn ô nhớ hoặc cổng I/O",
+            "Dung lượng bộ nhớ tối đa (2^n ô)"
+          ],
+          [
+            "Bus dữ liệu",
+            "2 chiều (3 trạng thái)",
+            "Truyền mã lệnh và dữ liệu",
+            "Độ rộng từ nhớ / lượng dữ liệu 1 lần truyền"
+          ],
+          [
+            "Bus điều khiển",
+            "2 chiều (theo nhóm)",
+            "Điều phối đọc/ghi, I/O vs Mem, ngắt, DMA",
+            "Cơ chế đồng bộ và điều khiển hệ thống"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T2",
+    "order": 2,
+    "title": "Vi xử lý Intel 8086/8088, Đường ống & Địa chỉ hóa",
+    "summary": "Cấu trúc EU/BIU, hàng đợi lệnh, tập thanh ghi 16-bit, 6 cờ trạng thái và địa chỉ vật lý 20-bit.",
+    "outlineIds": [
+      "P1-02",
+      "P1-05",
+      "P1-06",
+      "P1-07",
+      "P1-08",
+      "P1-09",
+      "P1-10",
+      "P1-11",
+      "P1-14"
+    ],
+    "diagramId": "cpu_8086_pipeline",
+    "sources": [
+      {
+        "file": "02_8086 Time.pdf",
+        "pages": "Slide 9–20, 38–52",
+        "pageNum": 10
+      },
+      {
+        "file": "Huong dan EMUx86.pdf",
+        "pages": "Trang 4, 8",
+        "pageNum": 8
+      }
+    ],
+    "sections": [
+      {
+        "heading": "1. Cấu trúc bên trong EU/BIU & Xử lý đường ống",
+        "bullets": [
+          "BIU (Bus Interface Unit): tính địa chỉ 20-bit, quản lý bus ngoài và đọc trước lệnh vào Hàng đợi lệnh FIFO (6 byte ở 8086, 4 byte ở 8088).",
+          "EU (Execution Unit): gồm ALU, tập thanh ghi đa năng/con trỏ, thanh ghi cờ và khối điều khiển; lấy lệnh từ hàng đợi lệnh để giải mã và thực thi.",
+          "Nhờ BIU và EU hoạt động song song qua hàng đợi lệnh, 8086 thực hiện xử lý đường ống (Pipeline): vừa thực thi lệnh hiện tại vừa nạp trước lệnh kế tiếp."
+        ]
+      },
+      {
+        "heading": "2. Phân đoạn bộ nhớ & Địa chỉ vật lý 20-bit",
+        "bullets": [
+          "Địa chỉ vật lý (20-bit): PA = Segment × 16 + Offset (dịch trái thanh ghi đoạn 4 bit rồi cộng Offset 16-bit).",
+          "Mỗi đoạn dài tối đa 64 KB (2^16 byte), hai đoạn kế tiếp cách nhau 16 byte → một ô vật lý có tối đa 4096 địa chỉ logic và tối thiểu 1 (tại 00000h–0000Fh nếu không tính wrap-around).",
+          "Khi khởi động/Reset: CS = FFFFh, IP = 0000h → PA = FFFF0h (ROM BIOS)."
+        ]
+      },
+      {
+        "heading": "3. Thanh ghi cờ FLAGS (6 cờ trạng thái + 3 cờ điều khiển)",
+        "bullets": [
+          "6 cờ trạng thái: CF (nhớ/mượn MSB), PF (số bit 1 byte thấp chẵn), AF (nhớ/mượn nibble thấp bit 3→4), ZF (kết quả = 0), SF (bit dấu MSB), OF (tràn số bù 2 có dấu).",
+          "3 cờ điều khiển: TF (bẫy chạy từng bước), IF (cho phép ngắt cứng INTR — CLI/STI), DF (hướng xử lý chuỗi — CLD/STD)."
+        ]
+      }
+    ],
+    "keyTables": [
+      {
+        "title": "Quy tắc ghép cặp Thanh ghi đoạn : Offset chuẩn của 8086",
+        "headers": [
+          "Thanh ghi đoạn",
+          "Offset mặc định",
+          "Vùng làm việc",
+          "Ghi đè đoạn?"
+        ],
+        "rows": [
+          [
+            "CS",
+            "IP",
+            "Mã lệnh (Code)",
+            "Không"
+          ],
+          [
+            "SS",
+            "SP",
+            "Đỉnh ngăn xếp (Stack)",
+            "Không"
+          ],
+          [
+            "SS",
+            "BP",
+            "Tham số / biến trong Stack",
+            "Có"
+          ],
+          [
+            "DS",
+            "BX, SI, DI, [disp]",
+            "Dữ liệu chính (Data)",
+            "Có"
+          ],
+          [
+            "ES",
+            "DI (lệnh chuỗi)",
+            "Dữ liệu đích chuỗi (Extra)",
+            "Không (với đích chuỗi)"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T3",
+    "order": 3,
+    "title": "Hệ thống hỗ trợ Bus, Chu kỳ Bus 4T & Chipset",
+    "summary": "Tách bus bằng 74LS373/74LS245, 8288 chế độ cực đại, chu kỳ đọc/ghi 4T, Wait-state, dải thông Bus và Cầu Bắc/Cầu Nam.",
+    "outlineIds": [
+      "P1-12",
+      "P1-13",
+      "P1-15",
+      "P1-16",
+      "P1-20",
+      "P1-21",
+      "P1-25",
+      "P1-27",
+      "P2-13",
+      "P2-16"
+    ],
+    "diagramId": "bus_max_mode",
+    "sources": [
+      {
+        "file": "4.HOTROBUS_2.pdf",
+        "pages": "Slide 2–10",
+        "pageNum": 2
+      },
+      {
+        "file": "02_8086 Time.pdf",
+        "pages": "Slide 85–91",
+        "pageNum": 86
+      },
+      {
+        "file": "8_Bus_MT - Time.pdf",
+        "pages": "Slide 8–10, 34–42",
+        "pageNum": 36
+      },
+      {
+        "file": "4_Chipset - Time.pdf",
+        "pages": "Slide 8–12, 24",
+        "pageNum": 8
+      }
+    ],
+    "sections": [
+      {
+        "heading": "1. Ghép nối Bus 8088 chế độ cực đại (PC/XT) & Tách địa chỉ/dữ liệu",
+        "bullets": [
+          "8284: tạo xung CLK, RESET, đồng bộ READY.",
+          "8288: giải mã S0–S2 tạo bus điều khiển (MEMR, MEMW, IOR, IOW, INTA, ALE, /DEN, DT/R).",
+          "74LS373: chốt địa chỉ 20-bit từ đường dồn kênh AD nhờ sườn xuống của xung ALE (tích cực cao ở T1).",
+          "74LS245: đệm thu phát 2 chiều cho bus dữ liệu, mở bởi /DEN (tích cực thấp ở T2–T4), chọn chiều bởi DT/R."
+        ]
+      },
+      {
+        "heading": "2. Chu kỳ Bus đọc/ghi 4T & Trạng thái chờ TW",
+        "bullets": [
+          "Mỗi chu kỳ đọc hoặc ghi chuẩn gồm 4 chu kỳ đồng hồ T1, T2, T3, T4 → T_bus = 4 × T_CLK = 4 / f.",
+          "T1: phát địa chỉ + xung ALE; T2: phát /RD hoặc /WR và /DEN; T3: truyền/ổn định dữ liệu và thăm dò chân READY (nếu READY=0 chèn thêm TW); T4: đọc dữ liệu và kết thúc.",
+          "Lệnh đọc mã lệnh / MOV AL,[SI] → MEMR tích cực; ghi bộ nhớ → MEMW; đọc cổng → IOR; ghi cổng → IOW."
+        ]
+      },
+      {
+        "heading": "3. Dải thông Bus & Kiến trúc Chipset (Cầu Bắc – Cầu Nam)",
+        "bullets": [
+          "Dải thông Bus (MB/s) phụ thuộc 3 yếu tố: Tần số bus, Độ rộng bus dữ liệu và Giao thức bus.",
+          "Cùng tần số truyền: bus song song 8-bit có dải thông gấp 8 lần bus nối tiếp 1-bit.",
+          "Chipset có 2 cầu nối: Cầu Bắc (North Bridge/GMCH) nối CPU–RAM–AGP/PCIe x16; Cầu Nam (South Bridge/ICH) nối PCI, ISA (chia tần số PCI 33MHz → ISA 8MHz), IDE/SATA, USB, Audio, Super I/O."
+        ]
+      }
+    ],
+    "keyTables": [
+      {
+        "title": "So sánh dải thông các chuẩn Bus tiêu biểu (8_Bus_MT, slide 42)",
+        "headers": [
+          "Chuẩn Bus",
+          "Độ rộng dữ liệu",
+          "Tần số",
+          "Dải thông tiêu biểu",
+          "Plug & Play"
+        ],
+        "rows": [
+          [
+            "ISA",
+            "16 bit",
+            "8 MHz",
+            "8 MB/s",
+            "Không"
+          ],
+          [
+            "EISA",
+            "32 bit",
+            "8.3 MHz",
+            "16–33 MB/s",
+            "Một phần"
+          ],
+          [
+            "PCI",
+            "32 / 64 bit",
+            "33 / 66 MHz",
+            "66–133 MB/s (32-bit)",
+            "Có"
+          ],
+          [
+            "AGP 1x/2x/4x/8x",
+            "32 bit",
+            "66 MHz",
+            "266 MB/s → 2.1 GB/s",
+            "Có"
+          ],
+          [
+            "PCIe 1.1 / 2.0",
+            "Nối tiếp đa lane",
+            "Tốc độ cao",
+            "250 MB/s/lane → 8+ GB/s",
+            "Có"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T4",
+    "order": 4,
+    "title": "Tổ chức Bộ nhớ IBM PC/XT, DRAM/SRAM & Giải mã địa chỉ",
+    "summary": "Bản đồ bộ nhớ 1MB, bộ nhớ quy ước/Video/ROM BIOS, so sánh SRAM/DRAM, bit chẵn lẻ kiểm tra lỗi và giải mã 74LS138.",
+    "outlineIds": [
+      "P1-17",
+      "P1-18",
+      "P1-19",
+      "P1-22",
+      "P1-23",
+      "P1-24",
+      "P1-26",
+      "P1-28"
+    ],
+    "diagramId": "memory_map_pcxt",
+    "sources": [
+      {
+        "file": "5-6_Bonho - Time_2.pdf",
+        "pages": "Slide 11–16",
+        "pageNum": 12
+      },
+      {
+        "file": "5-6.bonho.pdf",
+        "pages": "Slide 12–19, 28–31",
+        "pageNum": 19
+      }
+    ],
+    "sections": [
+      {
+        "heading": "1. Bản đồ bộ nhớ 1 MB của IBM PC/XT (00000h–FFFFFh)",
+        "bullets": [
+          "Bộ nhớ quy ước (00000h–9FFFFh, 640 KB DRAM): 1 KB đầu (00000h–003FFh) chứa Bảng Vector Ngắt; 00400h–004FFh dữ liệu BIOS; 00500h–005FFh dữ liệu DOS; phần còn lại chứa HĐH & ứng dụng.",
+          "Bộ nhớ hiển thị Video RAM (A0000h–BFFFFh, 128 KB): A0000h đồ họa VGA, B0000h MDA, B8000h văn bản màu CGA/VGA.",
+          "Bộ nhớ ROM (C0000h–FFFFFh, 256 KB): ROM mở rộng, ROM đĩa cứng, 32 KB ROM BASIC (F6000h–FDFFFh) và 8 KB ROM BIOS ở vùng cao nhất (FE000h–FFFFFh)."
+        ]
+      },
+      {
+        "heading": "2. So sánh DRAM và SRAM & Bit Parity phát hiện lỗi RAM",
+        "bullets": [
+          "DRAM (1 tụ + 1 transistor): mật độ cao, giá rẻ, ít tốn điện → làm RAM chính; nhưng chậm hơn và phải làm tươi (Refresh) định kỳ do tụ tự phóng điện (qua 8253 kênh 1 + DMA 0).",
+          "SRAM (Flip-Flop 6 transistor): rất nhanh, không cần làm tươi → làm Cache; nhưng đắt và dung lượng nhỏ.",
+          "Phát hiện lỗi đọc/ghi RAM: bổ sung bit thứ 9 (bit chẵn lẻ Parity) cho mỗi byte; khi đọc kiểm tra sai Parity sẽ kích ngắt không che NMI."
+        ]
+      },
+      {
+        "heading": "3. Nguyên tắc giải mã địa chỉ chọn chip nhớ",
+        "bullets": [
+          "Chip dung lượng 2^k × 8 bit cần k đường địa chỉ thấp A0..A(k-1) để chọn ô nhớ bên trong chip.",
+          "Các đường địa chỉ cao còn lại A(k)..A19 đưa qua bộ giải mã (như 74LS138 3→8) để kích chân /CS chọn đúng 1 chip nhớ.",
+          "Số vi mạch = Tổng dung lượng vùng nhớ / Dung lượng 1 chip (khi độ rộng từ bằng bus dữ liệu)."
+        ]
+      }
+    ],
+    "keyTables": [
+      {
+        "title": "Tra nhanh vùng địa chỉ quan trọng trên PC/XT",
+        "headers": [
+          "Vùng địa chỉ",
+          "Dung lượng",
+          "Chức năng"
+        ],
+        "rows": [
+          [
+            "00000h – 003FFh",
+            "1 KB",
+            "Bảng Vector Ngắt (IVT: 256 × 4 byte)"
+          ],
+          [
+            "00400h – 004FFh",
+            "256 B",
+            "Vùng dữ liệu BIOS (COM/LPT ở 0400h–040Fh, phím ở 0417h–043Dh)"
+          ],
+          [
+            "00000h – 9FFFFh",
+            "640 KB",
+            "Bộ nhớ quy ước (Conventional Memory)"
+          ],
+          [
+            "A0000h – BFFFFh",
+            "128 KB",
+            "Bộ nhớ hiển thị Video RAM (văn bản màu từ B8000h)"
+          ],
+          [
+            "C0000h – FFFFFh",
+            "256 KB",
+            "Bộ nhớ ROM (ROM BIOS 8 KB: FE000h – FFFFFh)"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T5",
+    "order": 5,
+    "title": "Lập trình Hợp ngữ Assembly 8086 & Cấu trúc .COM / .EXE",
+    "summary": "Phân biệt .COM và .EXE, các chế độ địa chỉ toán hạng, tập lệnh cốt lõi và hướng dẫn sử dụng EMU8086.",
+    "outlineIds": [
+      "P1-02",
+      "P1-06",
+      "P1-08",
+      "P3-07"
+    ],
+    "diagramId": "com_memory_layout",
+    "image": "assets/images/extracted/emu8086_registers.png",
+    "sources": [
+      {
+        "file": "05_Lap trinh hop ngu.pdf",
+        "pages": "Toàn bộ slide",
+        "pageNum": 1
+      },
+      {
+        "file": "Huong dan EMUx86.pdf",
+        "pages": "Trang 1–8",
+        "pageNum": 4
+      }
+    ],
+    "sections": [
+      {
+        "heading": "1. Khung chương trình .COM chuẩn dùng cho 18 bài tập Phần 3",
+        "bullets": [
+          "Toàn bộ mã lệnh, dữ liệu và ngăn xếp nằm chung 1 đoạn 64 KB: CS = DS = SS = ES.",
+          "Bắt buộc có chỉ thị `ORG 100h` (256 byte đầu `0000h–00FFh` là PSP); khi chạy ban đầu `IP = 0100h`, `SP = FFFEh`.",
+          "Kết thúc chương trình sạch về DOS bằng `MOV AH, 4Ch / INT 21h` (hoặc `INT 20h`)."
+        ]
+      },
+      {
+        "heading": "2. Các chế độ định địa chỉ toán hạng bộ nhớ",
+        "bullets": [
+          "Trực tiếp: `MOV AL, [0200h]` hoặc `MOV AL, BIEN`.",
+          "Gián tiếp qua thanh ghi: chỉ dùng `BX, BP, SI, DI`, VD `MOV AL, [BX]`.",
+          "Cơ sở / Chỉ số / Cơ sở–Chỉ số có độ dời: `[BX+10]`, `[SI+5]`, `[BX+DI+8]`."
+        ]
+      }
+    ],
+    "keyTables": [
+      {
+        "title": "So sánh nhanh tệp .COM và .EXE",
+        "headers": [
+          "Tiêu chí",
+          "Tệp .COM",
+          "Tệp .EXE"
+        ],
+        "rows": [
+          [
+            "Thanh ghi đoạn",
+            "CS = DS = SS = ES (1 đoạn duy nhất)",
+            "CS, DS, SS có thể khác nhau (nhiều đoạn)"
+          ],
+          [
+            "Kích thước tối đa",
+            "≤ 64 KB (trừ 256 B PSP)",
+            "Lớn hơn 64 KB (có Header)"
+          ],
+          [
+            "Điểm bắt đầu IP",
+            "Cố định IP = 0100h (ORG 100h)",
+            "Thường IP = 0000h (theo nhãn END)"
+          ],
+          [
+            "Đỉnh ngăn xếp SP",
+            "Cuối đoạn: SP = FFFEh",
+            "Theo khai báo .STACK (VD 100h)"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T6",
+    "order": 6,
+    "title": "Hệ thống Vào/Ra, Vi mạch 8255A & Bộ định thời 8253",
+    "summary": "Lệnh IN/OUT, vào/ra không gian riêng vs ánh xạ bộ nhớ, 8255A (60h–63h, 99h), 8253 (40h–43h, Mode 0–5) và điều khiển loa PC.",
+    "outlineIds": [
+      "P2-01",
+      "P2-02",
+      "P2-03",
+      "P2-05",
+      "P2-10",
+      "P3-09",
+      "P3-10",
+      "P3-11"
+    ],
+    "diagramId": "cw_8255",
+    "sources": [
+      {
+        "file": "9.IO_8255 s1 - Time.pdf",
+        "pages": "Slide 6–18, 59–64",
+        "pageNum": 18
+      },
+      {
+        "file": "10_Dinhthoi_8253 - Time.pdf",
+        "pages": "Slide 6–16, 37–48",
+        "pageNum": 9
+      }
+    ],
+    "sections": [
+      {
+        "heading": "1. Truy cập cổng I/O trong 8086",
+        "bullets": [
+          "Lệnh IN/OUT: trực tiếp 8-bit (00h–FFh → 256 cổng) và gián tiếp qua DX 16-bit (0000h–FFFFh → 65,536 cổng).",
+          "Tín hiệu điều khiển không gian riêng: /IOR (đọc), /IOW (ghi), đều tích cực mức thấp.",
+          "Ghép nối phần cứng đơn giản: cổng vào dùng đệm 74LS244 (/CS + /IOR), cổng ra dùng chốt 74LS373 (/CS + /IOW).",
+          "Giải mã địa chỉ I/O trên Mainboard PC/XT dùng chung 1 IC 74LS138 (A5–A7 → A,B,C; A8 → /G2A; A9 → /G2B; /AEN → G1): Y0 chọn DMA 8237 (00h–1Fh), Y1 chọn PIC 8259A (20h–21h), Y2 chọn PIT 8253 (40h–43h), Y3 chọn PPI 8255A (60h–63h)."
+        ]
+      },
+      {
+        "heading": "2. Vi mạch vào/ra song song 8255A",
+        "bullets": [
+          "3 cổng 8-bit (PA, PB, PC = PCU + PCL) + 1 thanh ghi điều khiển; 4 chế độ: Mode 0, Mode 1, Mode 2 và BSR (D7=0).",
+          "Trên PC/XT: địa chỉ 60h (PA), 61h (PB), 62h (PC), 63h (ĐK); khởi tạo Mode 0 (PA vào, PB ra, PC vào) → CW = 99h.",
+          "Điều khiển loa PC trên cổng 61h: bật loa `OR AL, 03h` (PB1=PB0=1); tắt loa `AND AL, 0FCh` (PB1=PB0=0)."
+        ]
+      },
+      {
+        "heading": "3. Vi mạch định thời 8253",
+        "bullets": [
+          "3 bộ đếm giảm 16-bit (C0, C1, C2) + 1 thanh ghi ĐK; 6 chế độ Mode 0–5 (Mode 2: xung tỷ lệ; Mode 3: xung vuông).",
+          "Trên PC/XT: địa chỉ 40h–43h, CLK = 1.19318 MHz: C0 (Mode 3, 18.2 Hz → IRQ0), C1 (Mode 2, 66.278 kHz → DMA0 làm tươi DRAM), C2 (Mode 3 → loa).",
+          "Công thức hệ số chia: K = f_vào / f_ra; khi RL=11 bắt buộc nạp LSB trước, MSB sau."
+        ]
+      }
+    ],
+    "keyTables": [
+      {
+        "title": "Các mẫu Từ điều khiển 8255A & 8253 hay gặp trong đề thi",
+        "headers": [
+          "Vi mạch",
+          "Cấu hình",
+          "Nhị phân",
+          "Giá trị HEX"
+        ],
+        "rows": [
+          [
+            "8255A (PC/XT)",
+            "Mode 0: PA vào, PB ra, PCU vào, PCL vào",
+            "1001 1001",
+            "99h"
+          ],
+          [
+            "8255A (P3-10)",
+            "Mode 0: PA vào, PB ra, PCU ra, PCL vào",
+            "1001 0001",
+            "91h"
+          ],
+          [
+            "8253 (C0 Mode 3)",
+            "C0, nạp LSB-MSB, xung vuông, nhị phân",
+            "0011 0110",
+            "36h"
+          ],
+          [
+            "8253 (C1 Mode 3)",
+            "C1, nạp LSB-MSB, xung vuông, nhị phân",
+            "0111 0110",
+            "76h"
+          ],
+          [
+            "8253 (C2 Mode 3)",
+            "C2, nạp LSB-MSB, xung vuông, nhị phân",
+            "1011 0110",
+            "B6h"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T7",
+    "order": 7,
+    "title": "Hệ thống Ngắt, Stack, Bảng Vector Ngắt & PIC 8259A",
+    "summary": "Hỏi vòng vs Ngắt, ngắt cứng/mềm, IVT (4×n), Stack LIFO, cờ IF (CLI/STI) và khởi tạo ICW1–ICW4 của 8259A.",
+    "outlineIds": [
+      "P2-06",
+      "P2-07",
+      "P2-08",
+      "P2-15",
+      "P3-17",
+      "P3-18"
+    ],
+    "diagramId": "icw_8259",
+    "sources": [
+      {
+        "file": "11.ngat8259 - Time.pdf",
+        "pages": "Slide 40–53",
+        "pageNum": 41
+      },
+      {
+        "file": "p3.pdf",
+        "pages": "Trang 7–12",
+        "pageNum": 8
+      }
+    ],
+    "sections": [
+      {
+        "heading": "1. Bảng Vector Ngắt (IVT) & Quy trình xử lý ngắt",
+        "bullets": [
+          "8086 quản lý 256 ngắt (00h–FFh). IVT nằm ở 0000:0000h–0000:03FFh (1 KB), mỗi vector 4 byte: 2 byte thấp = IP (Offset), 2 byte cao = CS (Segment).",
+          "Địa chỉ bắt đầu của INT n trong IVT là 4 × n (VD: INT 36h → 000D8h; INT 27h → 0009Ch; INT 50h → 00140h; INT 60h → 00180h).",
+          "Khi xảy ra ngắt: CPU cất FLAGS → CS → IP vào Stack (SP giảm 6), xóa IF=TF=0, nạp IP/CS từ IVT, chạy ISR, cuối ISR gặp IRET khôi phục IP → CS → FLAGS."
+        ]
+      },
+      {
+        "heading": "2. Vi mạch điều khiển ngắt 8259A (20h / 21h trên PC/XT)",
+        "bullets": [
+          "Cổng chẵn (A0=0, 20h): ghi ICW1, OCW2, OCW3. Cổng lẻ (A0=1, 21h): ghi ICW2, ICW3 (chỉ khi nối tầng), ICW4, OCW1 (mặt nạ ngắt: 0=mở, 1=che).",
+          "Trên IBM PC/XT, chân /CS của 8259A nối với ngõ ra Y1 của bộ giải mã 74LS138 (khi AEN=0, A9A8=00, A7A6A5=001 → Y1=0), còn chân A0 của bus hệ thống nối vào A0 của 8259A tạo ra cặp địa chỉ 20h và 21h (11.ngat8259, slide 51–52).",
+          "Trên PC/XT (1 chip 8259): 8 ngắt cứng IR0–IR7 ánh xạ thành INT 08h–0Fh (ICW2=08h). Trên PC/AT ghép nối tầng 2 chip cho 15 ngắt cứng.",
+          "Nếu ICW4 bật AEOI=1 (EOI tự động) thì cuối ISR không cần gửi lệnh EOI (20h → cổng 20h) trước IRET."
+        ]
+      }
+    ],
+    "keyTables": [
+      {
+        "title": "Ánh xạ 8 ngắt cứng PC/XT (11.ngat8259, Bảng 11-7)",
+        "headers": [
+          "Đường vào",
+          "Số hiệu INT",
+          "Thiết bị trên IBM PC/XT"
+        ],
+        "rows": [
+          [
+            "IR0",
+            "INT 08h",
+            "Bộ định thời 8253 kênh 0 (18.2 Hz)"
+          ],
+          [
+            "IR1",
+            "INT 09h",
+            "Bàn phím (Keyboard)"
+          ],
+          [
+            "IR2",
+            "INT 0Ah",
+            "Dự phòng / nối tầng 8259 tớ ở PC/AT"
+          ],
+          [
+            "IR3 / IR4",
+            "INT 0Bh / 0Ch",
+            "Cổng nối tiếp COM2 / COM1"
+          ],
+          [
+            "IR5 / IR6 / IR7",
+            "INT 0Dh / 0Eh / 0Fh",
+            "Ổ đĩa cứng (XT) / Ổ đĩa mềm / Cổng máy in LPT1"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T8",
+    "order": 8,
+    "title": "Video, Bàn phím & Truy cập bộ nhớ trực tiếp DMA 8237",
+    "summary": "Video RAM B8000h, byte thuộc tính, INT 10h, Bus AGP, mã quét & byte trạng thái bàn phím 0040:0017h, DMA 8237 (64KB/128KB).",
+    "outlineIds": [
+      "P2-11",
+      "P2-12",
+      "P2-17",
+      "P2-18",
+      "P2-19",
+      "P3-01",
+      "P3-02",
+      "P3-03",
+      "P3-04",
+      "P3-05",
+      "P3-06",
+      "P3-08"
+    ],
+    "diagramId": "video_attr_byte",
+    "sources": [
+      {
+        "file": "13 video - Time.pdf",
+        "pages": "Slide 15–44, 85–105",
+        "pageNum": 35
+      },
+      {
+        "file": "13 ban phim - Time.pdf",
+        "pages": "Phần mã quét & bộ đệm",
+        "pageNum": 1
+      },
+      {
+        "file": "14_DMA_BF_ODIA.PPT",
+        "pages": "Phần DMA 8237",
+        "pageNum": 1
+      }
+    ],
+    "sections": [
+      {
+        "heading": "1. Card Video & Các hàm ngắt BIOS INT 10h trọng tâm",
+        "bullets": [
+          "Chế độ văn bản (00h/02h/03h): mỗi ký tự = 2 byte (chẵn = ASCII, lẻ = Byte thuộc tính [BL R_n G_n B_n | I R_c G_c B_c]). Công thức Offset (từ dòng 0, cột 0): (dòng × số_cột + cột) × 2.",
+          "Chế độ đồ họa 13h: 320×200, 256 màu; vẽ điểm ảnh dùng AH=0Ch (CX=cột X, DX=hàng Y, AL=màu, BH=0).",
+          "Hàm văn bản hay thi: AH=00h (đổi mode), AH=02h (đặt con trỏ DH=dòng, DL=cột), AH=06h (xóa màn hình), AH=09h (in CX ký tự có màu BL), AH=0Eh (in 1 ký tự AL tiến con trỏ), AH=13h (in chuỗi ES:BP dài CX có màu BL tại DH, DL)."
+        ]
+      },
+      {
+        "heading": "2. Bàn phím & Bộ đệm bàn phím",
+        "bullets": [
+          "Phím bấm sinh 1 mã quét (Scan code) qua cổng 60h → kích INT 09h.",
+          "INT 09h tra 2 byte trạng thái tại 0040:0017h và 0040:0018h (Shift, CapsLock, Ctrl, Alt) để phân biệt 'a' (61h) và 'A' (41h), rồi lưu vào bộ đệm 32 byte (0041Eh–0043Dh) cho INT 16h đọc."
+        ]
+      },
+      {
+        "heading": "3. Truy cập bộ nhớ trực tiếp DMA 8237",
+        "bullets": [
+          "Truyền trực tiếp ngoại vi ↔ RAM không qua CPU (4–10T/byte so với 39T/byte của 8088) thông qua bắt tay DREQ → HRQ/HOLD → HLDA → DACK.",
+          "Thanh ghi địa chỉ & đếm của 8237 rộng 16 bit (2^16 = 65,536 lần): kênh 8-bit truyền tối đa 64 KB; kênh 16-bit (chuyển 2 byte/lần) truyền tối đa 128 KB."
+        ]
+      }
+    ],
+    "keyTables": [
+      {
+        "title": "Tra nhanh các hàm INT 10h xuất hiện trong Đề cương Phần 3",
+        "headers": [
+          "Hàm AH",
+          "Chức năng",
+          "Thanh ghi đầu vào chính"
+        ],
+        "rows": [
+          [
+            "AH = 00h",
+            "Thiết lập chế độ màn hình",
+            "AL = 00h (40×25), 02h/03h (80×25), 13h (320×200)"
+          ],
+          [
+            "AH = 02h",
+            "Đặt vị trí con trỏ",
+            "BH = trang (0), DH = dòng, DL = cột"
+          ],
+          [
+            "AH = 09h",
+            "In ký tự có thuộc tính màu",
+            "AL = ASCII, BH = 0, BL = thuộc tính, CX = số lần"
+          ],
+          [
+            "AH = 0Ch",
+            "Vẽ 1 điểm ảnh đồ họa",
+            "AL = màu, BH = 0, CX = cột (X), DX = hàng (Y)"
+          ],
+          [
+            "AH = 0Eh",
+            "In ký tự teletype (tự tăng con trỏ)",
+            "AL = ASCII, BH = 0"
+          ],
+          [
+            "AH = 13h",
+            "In chuỗi có thuộc tính màu",
+            "AL = 0/1, BH = 0, BL = màu, CX = dài, DH/DL = vị trí, ES:BP = chuỗi"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T9",
+    "order": 9,
+    "title": "Truyền thông nối tiếp (RS-232, UART 8250, INT 14h) & USB",
+    "summary": "Giao thức không đồng bộ, mức điện áp RS-232, DTE/DCE, MAX232, lập trình INT 14h & UART 8250 (3F8h–3FDh) và giao diện USB.",
+    "outlineIds": [
+      "P2-04",
+      "P2-09",
+      "P2-14",
+      "P2-20",
+      "P3-12",
+      "P3-13",
+      "P3-14",
+      "P3-15",
+      "P3-16"
+    ],
+    "diagramId": "dte_dce_wiring",
+    "image": "assets/images/extracted/usb_p25_0.jpg",
+    "sources": [
+      {
+        "file": "14_TTNOiTIEP.pdf",
+        "pages": "Slide 15–56",
+        "pageNum": 43
+      },
+      {
+        "file": "14_USB s2 - Time.pdf",
+        "pages": "Slide 5–25",
+        "pageNum": 23
+      }
+    ],
+    "sections": [
+      {
+        "heading": "1. Chuẩn RS-232 & Ghép nối DTE / DCE",
+        "bullets": [
+          "Điện áp RS-232 (logic âm): Logic 1 = -3V..-25V (-12V), Logic 0 = +3V..+25V (+12V), chuyển đổi sang TTL (0V/+5V) bằng MAX232 hoặc MC1488/MC1489.",
+          "Khung không đồng bộ: 1 Start (0) + 5–8 Data (LSB trước) + 0/1 Parity + 1/1.5/2 Stop (1).",
+          "DTE–DCE nối thẳng (2–2, 3–3, 5–5); DTE–DTE nối chéo Null-Modem (2–3, 3–2, 5–5)."
+        ]
+      },
+      {
+        "heading": "2. Lập trình COM1 bằng INT 14h và trực tiếp UART 8250 (3F8h)",
+        "bullets": [
+          "INT 14h (DX=0 cho COM1): AH=00h khởi tạo (9600-N-8-1 → AL=E3h), AH=01h phát, AH=02h thu, AH=03h đọc trạng thái vào AH (D0=01h thu sẵn sàng, D6=40h phát rỗng).",
+          "UART 8250 (3F8h, Xin = 1.8432 MHz): N = 1,843,200 / (16 × Baud) = 115,200 / Baud (9600→12=000Ch; 4800→24=0018h; 2400→48=0030h).",
+          "Trình tự khởi tạo 8250: (1) 80h → 3FBh (DLAB=1); (2) LSB → 3F8h, MSB → 3F9h; (3) LCR (8N1 & DLAB=0 = 03h) → 3FBh; (4) Hỏi vòng LSR 3FDh (D0=01h thu, D6=40h phát)."
+        ]
+      },
+      {
+        "heading": "3. Giao diện USB",
+        "bullets": [
+          "Truyền nối tiếp, cắm nóng Hot Plug & Play, cấp nguồn +5V/0.5A; tốc độ 1.5 / 12 Mbps (USB 1.1) và 480 Mbps (USB 2.0).",
+          "Tô-pô hình sao dạng cây chủ–tớ (tối đa 5 tầng), quản lý tối đa 127 thiết bị (địa chỉ 7 bit).",
+          "Cáp 4 dây (Vbus, GND, cặp xoắn D+/D-), dài tối đa 5m (30m qua Hub), chống nhiễu bằng truyền vi sai triệt tiêu nhiễu đồng pha."
+        ]
+      }
+    ],
+    "keyTables": [
+      {
+        "title": "Bảng thanh ghi UART 8250 cổng COM1 (3F8h–3FDh)",
+        "headers": [
+          "Địa chỉ",
+          "Điều kiện DLAB",
+          "Tên thanh ghi & Chức năng"
+        ],
+        "rows": [
+          [
+            "3F8h",
+            "DLAB = 0",
+            "Thanh ghi đệm thu (đọc) / đệm phát (ghi)"
+          ],
+          [
+            "3F8h",
+            "DLAB = 1",
+            "Byte thấp hệ số chia tốc độ baud (LSB)"
+          ],
+          [
+            "3F9h",
+            "DLAB = 1",
+            "Byte cao hệ số chia tốc độ baud (MSB)"
+          ],
+          [
+            "3FBh",
+            "—",
+            "LCR – Thanh ghi điều khiển đường truyền (D7=DLAB, D5..3=Parity, D2=Stop, D1..0=Data)"
+          ],
+          [
+            "3FDh",
+            "—",
+            "LSR – Thanh ghi trạng thái đường (D0=Data Ready, D2=PE, D3=FE, D5=THRE, D6=TSRE)"
+          ]
+        ]
+      }
+    ]
+  }
+]

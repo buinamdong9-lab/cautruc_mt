@@ -1,0 +1,1612 @@
+[
+  {
+    "id": "P1-01",
+    "part": 1,
+    "number": 1,
+    "points": 3,
+    "level": "must_memorize",
+    "levelLabel": "Bắt buộc phải nhớ",
+    "topic": "Hệ máy tính & Kiến trúc Von Neumann",
+    "question": "Vẽ sơ đồ cấu trúc của hệ thống máy tính? Nêu chức năng của từng bộ phận? Nêu hạn chế lớn nhất của máy tính theo kiến trúc của Von Neumann.",
+    "quickAnswer": "Hệ máy tính gồm 4 thành phần chính: CPU (ALU + CU + Thanh ghi), Bộ nhớ chính (RAM, ROM), Khối phối ghép Vào/Ra (I/O) nối Thiết bị vào/ra, liên kết qua Hệ thống Bus (Bus địa chỉ 1 chiều, Bus dữ liệu 2 chiều, Bus điều khiển 2 chiều). Hạn chế lớn nhất của Von Neumann là hiện tượng 'thắt cổ chai' (Von Neumann bottleneck): mã lệnh và dữ liệu dùng chung bộ nhớ và bus nên không thể vừa nhận lệnh vừa đọc/ghi dữ liệu cùng lúc.",
+    "detailedExplanation": [
+      "1. Sơ đồ cấu trúc hệ máy tính cơ bản: CPU nối với Bộ nhớ (RAM/ROM) và Khối phối ghép Vào/Ra (I/O) thông qua 3 loại Bus: Bus địa chỉ (Address Bus), Bus dữ liệu (Data Bus) và Bus điều khiển (Control Bus). Khối I/O kết nối tới Thiết bị vào (bàn phím, chuột, máy quét...) và Thiết bị ra (màn hình, máy in, loa...).",
+      "2. Bộ xử lý trung tâm (CPU): Đóng vai trò chủ đạo ('đầu não'), nhận mã lệnh từ bộ nhớ, giải mã thành các dãy tín hiệu điều khiển (CU), thực hiện các phép toán số học và logic (ALU) và lưu tạm dữ liệu trong các thanh ghi.",
+      "3. Bộ nhớ trong (Memory - RAM, ROM): Lưu trữ chương trình và dữ liệu dưới dạng bit nhị phân. ROM chứa chương trình khởi động/BIOS khi bật máy; RAM lưu hệ điều hành, chương trình ứng dụng và dữ liệu đang xử lý.",
+      "4. Khối phối ghép Vào/Ra (I/O) và Thiết bị ngoại vi: Tạo cầu nối giao tiếp giữa máy tính và thế giới bên ngoài thông qua các cổng (port). Thiết bị vào biến đổi tín hiệu tự nhiên sang mã máy; thiết bị ra biến đổi mã máy sang dạng người dùng hiểu được hoặc điều khiển cơ cấu bên ngoài.",
+      "5. Hệ thống Bus: Bus địa chỉ (1 chiều từ CPU) chọn ô nhớ hoặc cổng I/O; Bus dữ liệu (2 chiều, đầu ra 3 trạng thái) truyền lệnh/dữ liệu; Bus điều khiển (2 chiều theo nhóm) truyền tín hiệu đọc/ghi, phân biệt bộ nhớ/I/O, ngắt, đồng bộ.",
+      "6. Hạn chế lớn nhất của kiến trúc Von Neumann: Mã chương trình và dữ liệu bố trí trong cùng một bộ nhớ và dùng chung Bus địa chỉ, Bus dữ liệu → gây xung đột ('nút thắt cổ chai'), CPU không thể đồng thời nhận lệnh và đọc/ghi dữ liệu, làm giảm tốc độ xử lý."
+    ],
+    "formulas": [],
+    "diagramId": "von_neumann",
+    "image": "",
+    "example": "Trong chu kỳ thực hiện lệnh `MOV AL, [BX]`: CPU phải thực hiện chu kỳ bus đọc mã lệnh trước, sau đó mới dùng lại chính bus đó để thực hiện chu kỳ bus đọc dữ liệu tại `[BX]`.",
+    "commonMistakes": [
+      "Vẽ sai chiều mũi tên Bus: Bus địa chỉ phải là 1 chiều đi ra từ CPU; Bus dữ liệu là 2 chiều.",
+      "Quên nêu hạn chế 'thắt cổ chai' do dùng chung bộ nhớ và bus giữa lệnh và dữ liệu."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Xem Lý thuyết Chuyên đề 1",
+        "route": "#/theory?topic=T1"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 1_BVXL_HTHT-3d.pdf",
+        "pages": "Trang 1",
+        "pageNum": 1
+      },
+      {
+        "file": "01_HeMTCB - Copy.pdf",
+        "pages": "Slide 6–8, 17",
+        "pageNum": 7
+      },
+      {
+        "file": "p1.pdf",
+        "pages": "Trang 4–5 (Câu 1)",
+        "pageNum": 4
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P1-02",
+    "part": 1,
+    "number": 2,
+    "points": 3,
+    "level": "practice",
+    "levelLabel": "Cần luyện tập",
+    "topic": "Địa chỉ 8086 & Chương trình .COM/.EXE",
+    "question": "Giả sử tại thời điểm máy tính thực hiện chương trình, giá trị của các thanh ghi trong CPU như sau: DS=CS=SS=ES=125Ah; IP =0104h, SP=FFF8h, SI=0000h, DI = 0000h. Hãy cho biết: - Chương trình này có phần mở rộng là .COM hay .EXE? Tại sao? - Mã của lệnh chương trình trên nằm trong khu vực nào của bộ nhớ làm việc? Tại vị trí có địa chỉ vật lý nào? Chỉ rõ cách xác định? - Đỉnh ngăn xếp nằm trong khu vực nào của bộ nhớ làm việc? Tại vị trí có địa chỉ vật lý nào? Chỉ rõ cách xác định?",
+    "quickAnswer": "Chương trình là `.COM` (vì `CS=DS=SS=ES=125Ah`, mã lệnh bắt đầu gần `0100h`, đỉnh stack gần cuối đoạn `FFFEh`). Mã lệnh nằm trong Bộ nhớ quy ước (Conventional Memory, `00000h–9FFFFh`) tại `CS:IP = 125Ah:0104h` → địa chỉ vật lý `126A4h`. Đỉnh ngăn xếp cũng nằm trong Bộ nhớ quy ước tại `SS:SP = 125Ah:FFF8h` → địa chỉ vật lý `22598h`.",
+    "detailedExplanation": [
+      "1. Xác định phần mở rộng `.COM` hay `.EXE`: Chương trình có phần mở rộng là `.COM`. Lý do: Cả 4 thanh ghi đoạn đều có giá trị bằng nhau (`CS = DS = SS = ES = 125Ah`) — tức mã lệnh, dữ liệu và ngăn xếp dùng chung một đoạn 64KB duy nhất; đồng thời `IP = 0104h` (sau PSP `0000h–00FFh`, điểm vào `.COM` là `0100h`) và `SP = FFF8h` (gần đỉnh cuối đoạn `FFFEh` do đã cất vài word lên Stack).",
+      "2. Khu vực và địa chỉ vật lý của mã lệnh: Khi lấy mã lệnh, CPU dùng cặp `CS:IP = 125Ah:0104h`. Áp dụng công thức `PA = CS × 16 + IP` (dịch trái `CS` 4 bit rồi cộng `IP`): `125A0h + 0104h = 126A4h`. Vì `00000h ≤ 126A4h ≤ 9FFFFh`, mã lệnh nằm trong **Bộ nhớ quy ước (Conventional Memory – 640KB RAM)**.",
+      "3. Khu vực và địa chỉ vật lý của đỉnh ngăn xếp: CPU xác định đỉnh ngăn xếp qua cặp `SS:SP = 125Ah:FFF8h`. Tính địa chỉ vật lý: `PA = SS × 16 + SP = 125A0h + FFF8h = 22598h`. Vì `00000h ≤ 22598h ≤ 9FFFFh`, đỉnh ngăn xếp cũng nằm trong **Bộ nhớ quy ước (Conventional Memory)**."
+    ],
+    "formulas": [
+      "\\text{PA}_{\\text{lệnh}} = \\text{CS} \\times 16 + \\text{IP} = 125\\text{A}0_h + 0104_h = 126\\text{A}4_h",
+      "\\text{PA}_{\\text{stack}} = \\text{SS} \\times 16 + \\text{SP} = 125\\text{A}0_h + \\text{FFF8}_h = 22598_h"
+    ],
+    "diagramId": "com_memory_layout",
+    "image": "",
+    "example": "Kiểm tra cộng HEX từng cột: `125A0h + FFF8h`: `0+8=8`, `A+F=19h` (viết `9` nhớ `1`), `5+F+1=15h` (viết `5` nhớ `1`), `2+F+1=12h` (viết `2` nhớ `1`), `1+1=2` → `22598h`.",
+    "commonMistakes": [
+      "Cộng nhầm hệ 10 thay vì hệ 16 khi tính `125A0h + FFF8h`.",
+      "Quên trả lời ý 'nằm trong khu vực nào của bộ nhớ làm việc' (phải nêu rõ Bộ nhớ quy ước / Conventional Memory 00000h–9FFFFh)."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Mở Công cụ tính địa chỉ 8086",
+        "route": "#/tools?tool=addr"
+      },
+      {
+        "label": "Chạy trên Mô phỏng 8086",
+        "route": "#/sim-8086?preset=com_stack"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 1_BVXL_HTHT-3d.pdf",
+        "pages": "Trang 1",
+        "pageNum": 1
+      },
+      {
+        "file": "02_8086 Time.pdf",
+        "pages": "Slide 15–20",
+        "pageNum": 15
+      },
+      {
+        "file": "05_Lap trinh hop ngu.pdf",
+        "pages": "Phần cấu trúc .COM/.EXE",
+        "pageNum": 1
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P1-03",
+    "part": 1,
+    "number": 3,
+    "points": 3,
+    "level": "must_memorize",
+    "levelLabel": "Bắt buộc phải nhớ",
+    "topic": "Hệ máy tính & Kiến trúc Von Neumann",
+    "question": "Các máy tính cá nhân (PC) hiện nay được thiết kế theo kiến trúc nào? Theo kiến trúc này, máy tính gồm những bộ phận gì? Nêu chức năng của từng bộ phận? Nhược điểm chính của kiến trúc này là gì?",
+    "quickAnswer": "Máy tính PC được thiết kế theo kiến trúc **Von Neumann** (chương trình lưu trong bộ nhớ). Gồm: Bộ nhớ chính (RAM), Đơn vị tính toán số học & logic (ALU), Đơn vị điều khiển (CU) — ALU và CU hợp thành CPU — và Hệ thống Vào/Ra (I/O) kết nối qua Bus chung. Nhược điểm chính: nút thắt cổ chai Von Neumann (không thể vừa đọc lệnh vừa đọc/ghi dữ liệu đồng thời).",
+    "detailedExplanation": [
+      "1. Kiến trúc của máy tính PC: Kiến trúc **Von Neumann** — đặc trưng bởi việc lưu trữ cả mã lệnh chương trình và dữ liệu trong cùng một bộ nhớ chính và truyền qua một hệ thống bus dùng chung.",
+      "2. Các bộ phận và chức năng:",
+      "   • **Bộ nhớ máy tính (Memory / RAM):** Lưu trữ tạm thời các chỉ thị (mã lệnh) của chương trình và dữ liệu sẽ được xử lý. Bộ nhớ chia thành nhiều ô nhớ, mỗi ô có địa chỉ riêng.",
+      "   • **Đơn vị tính toán số học/logic (ALU):** Thực hiện tất cả các phép toán số học (cộng, trừ, nhân, chia) và phép toán logic/so sánh (AND, OR, XOR, NOT, CMP).",
+      "   • **Đơn vị điều khiển (CU):** Thực hiện chu trình: (1) tìm và nhận chỉ thị kế tiếp từ bộ nhớ, (2) giải mã chỉ thị, (3) phát tín hiệu điều khiển tới ALU, bộ nhớ và hệ thống I/O.",
+      "   • **Hệ thống Vào/Ra (I/O):** Cho phép máy tính tương tác với người dùng và thiết bị ngoại vi (bàn phím, màn hình, máy in) cũng như lưu trữ lâu dài qua ổ đĩa.",
+      "3. Nhược điểm chính: Quá trình tương tác với mã lệnh và quá trình tương tác với dữ liệu không thể thực hiện đồng thời vì dùng chung bộ nhớ và bus (hiện tượng thắt cổ chai Von Neumann)."
+    ],
+    "formulas": [],
+    "diagramId": "von_neumann",
+    "image": "",
+    "example": "Các bộ vi xử lý sau này giảm nhẹ hạn chế Von Neumann bằng cách bổ sung hàng đợi lệnh (8086 BIU), bộ nhớ đệm Cache tách L1I/L1D (kiến trúc Harvard cải biên bên trong CPU — *Kiến thức bổ sung*).",
+    "commonMistakes": [
+      "Nhầm sang kiến trúc Harvard (chỉ phổ biến ở vi điều khiển tách bộ nhớ lệnh và dữ liệu độc lập).",
+      "Quên tách chức năng của ALU và CU khi trình bày phần CPU."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Xem Lý thuyết Chuyên đề 1",
+        "route": "#/theory?topic=T1"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 1_BVXL_HTHT-3d.pdf",
+        "pages": "Trang 1",
+        "pageNum": 1
+      },
+      {
+        "file": "01_HeMTCB - Copy.pdf",
+        "pages": "Slide 6–8",
+        "pageNum": 6
+      },
+      {
+        "file": "p1.pdf",
+        "pages": "Trang 6–7 (Câu 3)",
+        "pageNum": 6
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P1-04",
+    "part": 1,
+    "number": 4,
+    "points": 3,
+    "level": "must_memorize",
+    "levelLabel": "Bắt buộc phải nhớ",
+    "topic": "Hệ thống Bus",
+    "question": "Bộ xử lý trung tâm (CPU) của máy tính liên kết với các bộ phận khác của hệ thống máy tính (các cổng vào/ra và bộ nhớ) bằng những nhóm tín hiệu nào? Nêu chức năng, hướng truyền của các nhóm tín hiệu đó? Khi CPU nhận lệnh để thực hiện, thì mã lệnh chuyển từ đâu tới đâu, theo đường nào?",
+    "quickAnswer": "CPU liên kết với bộ nhớ và cổng I/O qua **Hệ thống Bus** gồm 3 nhóm tín hiệu: **Bus địa chỉ** (1 chiều từ CPU, chọn ô nhớ/cổng I/O), **Bus dữ liệu** (2 chiều, truyền dữ liệu & mã lệnh), **Bus điều khiển** (2 chiều theo nhóm, điều phối đọc/ghi, chọn bộ nhớ/I/O, ngắt). Khi nhận lệnh, mã lệnh chuyển **từ Bộ nhớ vào CPU (qua BIU) theo Bus dữ liệu**.",
+    "detailedExplanation": [
+      "1. Liên kết tổng quát: CPU kết nối với bộ nhớ chính và các cổng vào/ra qua **Hệ thống Bus** (gồm bus hệ thống nối CPU–bộ nhớ/chipset và bus vào/ra nối ngoại vi), được chia thành 3 nhóm tín hiệu chức năng:",
+      "2. **Bus địa chỉ (Address Bus):** Chức năng truyền địa chỉ để chọn chính xác ô nhớ hoặc cổng vào/ra cần truy cập. **Hướng truyền:** Một chiều (xuất phát từ CPU ra ngoài; hoặc từ bộ điều khiển DMA khi DMA làm chủ bus).",
+      "3. **Bus dữ liệu (Data Bus):** Chức năng truyền dữ liệu và mã lệnh giữa CPU với bộ nhớ hoặc cổng I/O (độ rộng thường là 8, 16, 32, 64 bit). **Hướng truyền:** Hai chiều (các đầu ra nối trực tiếp bus dữ liệu đều dùng mạch 3 trạng thái).",
+      "4. **Bus điều khiển (Control Bus):** Chức năng truyền các tín hiệu điều khiển và trạng thái (như `MEMR`, `MEMW`, `IOR`, `IOW`, `RD`, `WR`, `IO/M`, `ALE`, `READY`, `INTR`, `HOLD`...). **Hướng truyền:** Xét riêng từng dây là 1 chiều, nhưng xét cả nhóm Bus điều khiển là **hai chiều**.",
+      "5. Đường đi khi CPU nhận lệnh: CPU đưa địa chỉ vật lý (`CS:IP`) lên Bus địa chỉ và phát tín hiệu đọc bộ nhớ (`MEMR`) trên Bus điều khiển; khi đó **mã lệnh chuyển từ Bộ nhớ chính vào CPU (vào hàng đợi lệnh của BIU) thông qua Bus dữ liệu**."
+    ],
+    "formulas": [],
+    "diagramId": "von_neumann",
+    "image": "",
+    "example": "Trong 8088, khi nhận lệnh: địa chỉ 20-bit đi ra trên `A0–A19`, tín hiệu `MEMR` tích cực thấp, từng byte mã lệnh đi từ RAM vào hàng đợi 4 byte của 8088 qua 8 đường dữ liệu `D0–D7`.",
+    "commonMistakes": [
+      "Nhầm lẫn mã lệnh chuyển theo Bus điều khiển hoặc Bus địa chỉ (thực tế mã lệnh chuyển theo **Bus dữ liệu**).",
+      "Ghi sai hướng Bus địa chỉ là 2 chiều."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Xem Lý thuyết Chuyên đề 3 (Bus)",
+        "route": "#/theory?topic=T3"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 1_BVXL_HTHT-3d.pdf",
+        "pages": "Trang 1",
+        "pageNum": 1
+      },
+      {
+        "file": "p1.pdf",
+        "pages": "Trang 7–8 (Câu 4)",
+        "pageNum": 7
+      },
+      {
+        "file": "01_HeMTCB - Copy.pdf",
+        "pages": "Slide 17",
+        "pageNum": 17
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P1-05",
+    "part": 1,
+    "number": 5,
+    "points": 3,
+    "level": "understand",
+    "levelLabel": "Cần hiểu bản chất",
+    "topic": "Địa chỉ hóa 8086/8088",
+    "question": "Phân biệt địa chỉ logic và địa chỉ vật lý của một ngăn nhớ? Nêu phương pháp CPU xác định địa chỉ vật lý dựa trên địa chỉ logic? Hãy cho biết lệnh đầu tiên sau khi máy tính khởi động xong có địa chỉ logic bằng bao nhiêu? Tính địa chỉ vật lý của lệnh đó? Một địa chỉ vật lý có tối đa/tối thiểu bao nhiêu địa chỉ logic/ Vì sao?",
+    "quickAnswer": "Địa chỉ logic dạng `Segment:Offset` (hai số 16-bit); địa chỉ vật lý là số thứ tự 20-bit thực tế của ô nhớ (`00000h–FFFFFh`). Công thức: `PA = Segment × 16 + Offset`. Lệnh đầu sau khởi động: `CS:IP = FFFFh:0000h` → `PA = FFFF0h` (trong ROM BIOS). Trong không gian 1MB (không tính wrap-around), một địa chỉ vật lý có tối đa **4096** địa chỉ logic và tối thiểu **1** địa chỉ logic (tại vùng `00000h–0000Fh`).",
+    "detailedExplanation": [
+      "1. Phân biệt địa chỉ logic và địa chỉ vật lý:",
+      "   • **Địa chỉ logic:** Biểu diễn dưới dạng cặp `Segment:Offset` (địa chỉ đoạn : độ lệch), mỗi thành phần dài 16 bit, dùng trong lập trình để định vị ô nhớ trong đoạn 64KB.",
+      "   • **Địa chỉ vật lý:** Số thứ tự duy nhất (20 bit, từ `00000h` đến `FFFFFh`) của ngăn nhớ trong bộ nhớ 1MB, được CPU đưa trực tiếp lên 20 đường Bus địa chỉ `A0–A19`.",
+      "2. Phương pháp tạo địa chỉ vật lý của CPU 8086/8088 (trong bộ cộng địa chỉ của BIU): Dịch trái giá trị thanh ghi đoạn (16 bit) sang trái 4 bit (tức nhân với `16 = 10h`, tương đương thêm một chữ số `0` vào cuối dạng HEX) rồi cộng với thanh ghi độ lệch (16 bit): `PA = Segment × 10h + Offset`.",
+      "3. Lệnh đầu tiên sau khi máy tính khởi động (Reset): CPU 8086/8088 tự động nạp `CS = FFFFh`, `IP = 0000h` → địa chỉ logic là `FFFFh:0000h`. Địa chỉ vật lý: `FFFFh × 16 + 0000h = FFFF0h` (nằm ở 16 byte cuối cùng của ROM BIOS, tại đây có lệnh nhảy FAR tới chương trình khởi động POST/BIOS).",
+      "4. Số địa chỉ logic ứng với một địa chỉ vật lý: Vì mỗi đoạn bắt đầu tại bội của 16 byte (1 paragraph = `10h`) và dài `64KB = 65536 byte`, khi tăng `Segment` thêm 1 và giảm `Offset` đi 16 ta vẫn được cùng một địa chỉ vật lý (`(S+1)×16 + (O-16) = S×16 + O`).",
+      "   • **Tối đa:** `65536 / 16 = 4096` (`1000h`) địa chỉ logic khác nhau (với các ô nhớ từ `0FFF0h` đến `FFFFFh`, ví dụ `10000h` có từ `0001:FFF0` đến `1000:0000`).",
+      "   • **Tối thiểu:** `1` địa chỉ logic (với các ô nhớ ở đoạn đầu `00000h–0000Fh`, khi không xét hiện tượng quay vòng địa chỉ 20-bit — ví dụ `00005h` chỉ có `0000h:0005h`). *(Ghi chú bổ sung: nếu tính cả quay vòng modulo 1MB trên 8086 thì mọi ô nhớ đều có đúng 4096 cặp logic)*."
+    ],
+    "formulas": [
+      "\\text{PA} = \\text{Segment} \\times 16 + \\text{Offset} = (\\text{Segment} \\ll 4) + \\text{Offset}",
+      "\\text{PA}_{\\text{reset}} = \\text{FFFF}_h \\times 10_h + 0000_h = \\text{FFFF0}_h",
+      "N_{\\max} = \\frac{2^{16}}{16} = \\frac{65536}{16} = 4096 \\text{ địa chỉ logic}"
+    ],
+    "diagramId": "biu_address",
+    "image": "",
+    "example": "Ô nhớ `00010h` có 2 địa chỉ logic (không wrap): `0000:0010` và `0001:0000`. Ô nhớ `00005h` chỉ có 1 địa chỉ logic: `0000:0005`. Ô nhớ `12345h` có 4096 địa chỉ logic: `1234:0005`, `1233:0015`, ..., `0235:FFF5`.",
+    "commonMistakes": [
+      "Quên nhân 16 (dịch trái 4 bit) mà cộng thẳng `FFFFh + 0000h`.",
+      "Trả lời lệnh khởi động là `0000:0000` (sai! `0000:0000` là bảng vector ngắt; khởi động là `FFFF:0000 → FFFF0h`)."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Mở Công cụ tính địa chỉ 8086",
+        "route": "#/tools?tool=addr"
+      },
+      {
+        "label": "Luyện Bài tập Địa chỉ 8086",
+        "route": "#/exercises?type=EX-ADDR"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 1_BVXL_HTHT-3d.pdf",
+        "pages": "Trang 1",
+        "pageNum": 1
+      },
+      {
+        "file": "02_8086 Time.pdf",
+        "pages": "Slide 15–20",
+        "pageNum": 15
+      },
+      {
+        "file": "5-6_Bonho - Time_2.pdf",
+        "pages": "Slide 13",
+        "pageNum": 13
+      },
+      {
+        "file": "p1.pdf",
+        "pages": "Trang 8–9 (Câu 5)",
+        "pageNum": 8
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P1-06",
+    "part": 1,
+    "number": 6,
+    "points": 3,
+    "level": "practice",
+    "levelLabel": "Cần luyện tập",
+    "topic": "Vi xử lý 8086/8088 & Địa chỉ hóa",
+    "question": "Bộ vi xử lý 8086/88 có bus địa chỉ và dữ liệu bao nhiêu bit? Nó có thể truy cập tối đa được bao nhiêu ô nhớ? Mỗi ô nhớ chứa bao nhiêu bit? Khi CPU thực hiện lệnh: MOV [DI], AL ô nhớ được truy cập có địa chỉ là bao nhiêu? Cho biết giá trị các thanh ghi bên trong CPU trước lúc thực hiện lệnh là: AX = 0000; BX = 0000; CX = 0000; DX = 0000; SP = FFEE; BP=0; SI =0; DI=0; DS=127Ch; ES=127Ch; SS=127Ch; CS=127Ch; IP=0100h. Chương trình đang được thực hiện sẽ có phần mở rộng là *.COM hay *.EXE? Tại sao?",
+    "quickAnswer": "Bus địa chỉ 8086 và 8088 đều là **20 bit**; Bus dữ liệu: 8086 là **16 bit**, 8088 là **8 bit**. Truy cập tối đa `2^20 = 1,048,576` ô nhớ (`1 MB`), mỗi ô nhớ chứa **8 bit (1 byte)**. Lệnh `MOV [DI], AL` truy cập địa chỉ logic `DS:DI = 127Ch:0000h` → địa chỉ vật lý `127C0h`. Chương trình là `*.COM` vì 4 thanh ghi đoạn bằng nhau (`127Ch`), `IP = 0100h`, `SP = FFEEh` ở cuối đoạn.",
+    "detailedExplanation": [
+      "1. Độ rộng Bus của 8086 và 8088:",
+      "   • **Intel 8086:** Bus địa chỉ 20 bit (`A0–A19`), Bus dữ liệu 16 bit (`D0–D15`).",
+      "   • **Intel 8088:** Bus địa chỉ 20 bit (`A0–A19`), Bus dữ liệu 8 bit (`D0–D7`).",
+      "2. Không gian nhớ & kích thước ô nhớ: Với 20 đường địa chỉ, 8086/8088 quản lý tối đa `2^20 = 1,048,576` ô nhớ (`1 MB`, đánh số từ `00000h` đến `FFFFFh`). Mỗi ô nhớ chứa **8 bit (1 byte)**.",
+      "3. Xác định địa chỉ ô nhớ khi thực hiện `MOV [DI], AL`: Lệnh này sử dụng chế độ địa chỉ gián tiếp qua thanh ghi `DI`, thanh ghi đoạn ngầm định là `DS` (không phải chuỗi `STOSB` dùng `ES`). Do đó:",
+      "   • Địa chỉ logic: `DS:DI = 127Ch:0000h`.",
+      "   • Địa chỉ vật lý: `PA = 127Ch × 16 + 0000h = 127C0h`.",
+      "4. Phân biệt `.COM` hay `.EXE`: Chương trình có phần mở rộng là **`*.COM`**, vì cả 4 thanh ghi đoạn bằng nhau (`CS = DS = SS = ES = 127Ch`), điểm bắt đầu thực thi `IP = 0100h` (ngay sau vùng PSP 256 byte) và con trỏ ngăn xếp `SP = FFEEh` nằm sát đỉnh cuối đoạn 64KB."
+    ],
+    "formulas": [
+      "N_{\\text{ô nhớ}} = 2^{20} = 1{,}048{,}576 \\text{ byte} = 1\\text{ MB}",
+      "\\text{PA} = \\text{DS} \\times 16 + \\text{DI} = 127\\text{C}0_h + 0000_h = 127\\text{C}0_h"
+    ],
+    "diagramId": "biu_address",
+    "image": "",
+    "example": "Nếu lệnh là `MOV AL, [BX]` với `DS=1369h, BX=0000h` (như `p1.pdf` Câu 6) thì địa chỉ vật lý là `13690h`.",
+    "commonMistakes": [
+      "Nhầm `MOV [DI], AL` dùng thanh ghi đoạn `ES` (chỉ các lệnh xử lý chuỗi như `MOVSB`, `STOSB`, `SCASB` mới mặc định `ES:DI`; còn lệnh `MOV [DI], AL` thông thường mặc định `DS:DI`).",
+      "Nhầm mỗi ô nhớ của 8086 là 16 bit (thực tế bộ nhớ 8086 định địa chỉ theo byte — mỗi ô nhớ chứa 8 bit)."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Chạy thử trên Mô phỏng 8086",
+        "route": "#/sim-8086?preset=p1_q6"
+      },
+      {
+        "label": "Mở Công cụ tính địa chỉ 8086",
+        "route": "#/tools?tool=addr"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 1_BVXL_HTHT-3d.pdf",
+        "pages": "Trang 1",
+        "pageNum": 1
+      },
+      {
+        "file": "02_8086 Time.pdf",
+        "pages": "Slide 16–18",
+        "pageNum": 16
+      },
+      {
+        "file": "p1.pdf",
+        "pages": "Trang 9–10 (Câu 6)",
+        "pageNum": 9
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P1-07",
+    "part": 1,
+    "number": 7,
+    "points": 3,
+    "level": "practice",
+    "levelLabel": "Cần luyện tập",
+    "topic": "Phân đoạn bộ nhớ 8086",
+    "question": "Đoạn bộ nhớ là gì? Địa chỉ đoạn bộ nhớ chứa trong các thanh ghi nào? Độ dài của các thanh ghi địa chỉ của đoạn là bao nhiêu bit? Hãy cho biết ngăn nhớ có địa chỉ vật lý là 256A3h có thể nằm trong những đoạn bộ nhớ nào, địa chỉ độ lệch bao nhiêu (hãy viết ra ít nhất 3 địa chỉ logic của địa chỉ vật lý trên)? Viết công thức liên hệ giữa địa chỉ vật lý và địa chỉ logic?",
+    "quickAnswer": "Đoạn bộ nhớ (Segment) là vùng nhớ liên tiếp dài tối đa **64 KB (`2^16` byte)** bắt đầu tại địa chỉ chia hết cho 16. Địa chỉ đoạn chứa trong 4 thanh ghi đoạn **16 bit**: `CS, DS, SS, ES`. Công thức: `PA = Segment × 16 + Offset`. Ba địa chỉ logic của `256A3h`: **`256Ah:0003h`**, **`2560h:00A3h`**, **`2500h:06A3h`** (hoặc `2000h:56A3h`).",
+    "detailedExplanation": [
+      "1. Khái niệm đoạn bộ nhớ: Là một vùng gồm `2^16 = 65,536 byte` (`64 KB`) các ô nhớ liên tiếp trong không gian 1MB, được xác định bởi địa chỉ đầu đoạn (bội số của 16 byte). Trong mỗi đoạn, các ô nhớ được đánh địa chỉ độ lệch (Offset) từ `0000h` đến `FFFFh`.",
+      "2. Các thanh ghi đoạn & độ dài: Có **4 thanh ghi đoạn**, mỗi thanh ghi dài **16 bit**: `CS` (Code Segment – đoạn mã), `DS` (Data Segment – đoạn dữ liệu), `SS` (Stack Segment – đoạn ngăn xếp), `ES` (Extra Segment – đoạn dữ liệu phụ). Có tối đa `2^16 = 65,536` đoạn có thể đánh địa chỉ (các đoạn có thể gối lên nhau).",
+      "3. Công thức liên hệ: `Địa chỉ vật lý (20 bit) = Địa chỉ đoạn (16 bit) × 16 + Địa chỉ độ lệch (16 bit)`.",
+      "4. Tìm các địa chỉ logic của ngăn nhớ `256A3h`: Chọn `Segment` sao cho `Segment × 10h ≤ 256A3h` và `Offset = 256A3h - Segment × 10h ≤ FFFFh` (tức `156Bh ≤ Segment ≤ 256Ah`). Các ví dụ tiêu biểu:",
+      "   • `256Ah:0003h` (kiểm tra: `256A0h + 0003h = 256A3h`)",
+      "   • `2560h:00A3h` (kiểm tra: `25600h + 00A3h = 256A3h`)",
+      "   • `2500h:06A3h` (kiểm tra: `25000h + 06A3h = 256A3h`)",
+      "   • `2000h:56A3h` (kiểm tra: `20000h + 56A3h = 256A3h`)"
+    ],
+    "formulas": [
+      "\\text{PA} = \\text{Segment} \\times 16 + \\text{Offset}",
+      "256\\text{A}3_h = 256\\text{A}_h \\times 10_h + 0003_h = 2560_h \\times 10_h + 00\\text{A}3_h = 2500_h \\times 10_h + 06\\text{A}3_h"
+    ],
+    "diagramId": "biu_address",
+    "image": "",
+    "example": "Miền hợp lệ của Segment cho `256A3h`: từ `156Bh` (`156B:FFF3`) đến `256Ah` (`256A:0003`), tổng cộng đúng `256Ah - 156Bh + 1 = 1000h = 4096` địa chỉ logic.",
+    "commonMistakes": [
+      "Chọn `Segment` quá nhỏ khiến `Offset > FFFFh` (ví dụ `1000h:156A3h` là SAI vì Offset chỉ có 16 bit!).",
+      "Viết thiếu chữ số 0 khi nhân Segment với 16."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Mở Công cụ sinh địa chỉ logic 8086",
+        "route": "#/tools?tool=addr"
+      },
+      {
+        "label": "Luyện Bài tập Địa chỉ 8086",
+        "route": "#/exercises?type=EX-ADDR"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 1_BVXL_HTHT-3d.pdf",
+        "pages": "Trang 2",
+        "pageNum": 2
+      },
+      {
+        "file": "02_8086 Time.pdf",
+        "pages": "Slide 15–18",
+        "pageNum": 15
+      },
+      {
+        "file": "p1.pdf",
+        "pages": "Trang 10 (Câu 7)",
+        "pageNum": 10
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P1-08",
+    "part": 1,
+    "number": 8,
+    "points": 3,
+    "level": "practice",
+    "levelLabel": "Cần luyện tập",
+    "topic": "Tổ chức bộ nhớ chương trình .COM",
+    "question": "Giả sử máy tính thực hiện chương trình có phần mở rộng là .COM. Với trạng thái ban đầu các thanh ghi đoạn và con trỏ chỉ số trong CPU như sau: CS=DS=SS=ES=0700H; IP=0100; AX=0000; BX=0000; CX=0000; DX=0000; BP=0000; SP=FFFE; SI=0000; DI=0000. Hỏi: Khi CPU nhận mã lệnh từ bộ nhớ, nó sử dụng những thanh ghi gì để xác định địa chỉ của lệnh cần đọc vào? Vẽ bản đồ phân bố các vùng mã lệnh, ngăn xếp. CPU tính địa chỉ vật lý của lệnh trên cơ sở nội dung của các thanh ghi đó theo công thức nào? Một địa chỉ vật lý có tối đa/tối thiểu bao nhiêu địa chỉ logic? Tại sao? Xác định địa chỉ vật lý của ô nhớ chứa mã lệnh, ô nhớ đỉnh ngăn xếp.",
+    "quickAnswer": "CPU dùng cặp thanh ghi **`CS` và `IP`** để đọc mã lệnh. Công thức: `PA = CS × 16 + IP`. Một địa chỉ vật lý có tối đa **4096** và tối thiểu **1** địa chỉ logic (không xét wrap-around). Với trạng thái đã cho: ô nhớ chứa mã lệnh đầu tiên là `0700h:0100h → 07100h`; ô nhớ đỉnh ngăn xếp là `0700h:FFFEh → 16FFEh`.",
+    "detailedExplanation": [
+      "1. Thanh ghi dùng khi nhận mã lệnh: CPU sử dụng cặp thanh ghi **`CS` (Code Segment)** chứa địa chỉ đoạn mã lệnh và **`IP` (Instruction Pointer)** chứa địa chỉ độ lệch của lệnh sắp đọc vào.",
+      "2. Bản đồ phân bố các vùng của chương trình `.COM` trong đoạn `0700h` (64KB, từ `07000h` đến `16FFFh`):",
+      "   • `0700:0000h – 0700:00FFh` (256 byte): Vùng PSP (Program Segment Prefix) do DOS tạo.",
+      "   • Từ `0700:0100h` tăng dần lên: Vùng mã lệnh và dữ liệu của chương trình `.COM`.",
+      "   • Tại `0700:FFFEh` (và giảm dần xuống địa chỉ thấp khi `PUSH`): Vùng ngăn xếp (Stack); 2 byte đỉnh `FFFEh–FFFFh` chứa `0000h` để lệnh `RET` có thể nhảy về `INT 20h` ở đầu PSP.",
+      "3. Công thức tính địa chỉ vật lý: `PA = Thanh ghi đoạn × 16 + Thanh ghi lệch` (`PA = CS × 16 + IP`).",
+      "4. Số địa chỉ logic tối đa/tối thiểu: Tối đa **4096** (`65536 / 16 = 4096`, vì hai đoạn kế tiếp cách nhau 16 byte nên khi `Seg+1, Off-16` vẫn cùng một ô vật lý) và tối thiểu **1** (tại 16 byte đầu `00000h–0000Fh` nếu không tính quay vòng 20-bit).",
+      "5. Tính địa chỉ vật lý cụ thể:",
+      "   • Ô nhớ chứa mã lệnh đầu tiên (`CS:IP = 0700h:0100h`): `07000h + 0100h = 07100h`.",
+      "   • Ô nhớ đỉnh ngăn xếp (`SS:SP = 0700h:FFFEh`): `07000h + FFFEh = 16FFEh`."
+    ],
+    "formulas": [
+      "\\text{PA}_{\\text{mã lệnh}} = 0700_h \\times 10_h + 0100_h = 07100_h",
+      "\\text{PA}_{\\text{đỉnh stack}} = 0700_h \\times 10_h + \\text{FFFE}_h = 16\\text{FFE}_h"
+    ],
+    "diagramId": "com_memory_layout",
+    "image": "",
+    "example": "Khi lệnh `PUSH AX` được thực hiện tiếp theo, `SP` giảm 2 còn `FFFCh` → đỉnh ngăn xếp mới có địa chỉ vật lý `07000h + FFFCh = 16FFCh`.",
+    "commonMistakes": [
+      "Quên vẽ vùng PSP (`0000h–00FFh`) ở đầu đoạn `.COM` trước điểm vào `0100h`.",
+      "Tính sai `07000h + FFFEh` (nhớ rằng `07 + 0F = 16h` ở hàng cao → `16FFEh`)."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Chạy trên Mô phỏng 8086",
+        "route": "#/sim-8086?preset=com_stack"
+      },
+      {
+        "label": "Mở Công cụ tính địa chỉ 8086",
+        "route": "#/tools?tool=addr"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 1_BVXL_HTHT-3d.pdf",
+        "pages": "Trang 2",
+        "pageNum": 2
+      },
+      {
+        "file": "02_8086 Time.pdf",
+        "pages": "Slide 16",
+        "pageNum": 16
+      },
+      {
+        "file": "p1.pdf",
+        "pages": "Trang 10–11 (Câu 8)",
+        "pageNum": 10
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P1-09",
+    "part": 1,
+    "number": 9,
+    "points": 3,
+    "level": "understand",
+    "levelLabel": "Cần hiểu bản chất",
+    "topic": "Kiến trúc bên trong 8086 & Xử lý đường ống",
+    "question": "Mô tả quá trình (các bước) thực hiện một lệnh của CPU? Xử lý đường ống là gì? Do có cấu trúc bên trong nào mà bộ vi xử lý 8086 có khả năng thực hiện chương trình theo kiểu đường ống? Giả sử các lệnh đều có thời gian nhận lệnh, giải mã và thực thi là 1 chu kỳ CPU. Vẽ biểu đồ để định thời gian để CPU hoàn thành 5 lệnh theo cơ chế xử lý đường ống của bộ vi xử lý 8086.",
+    "quickAnswer": "Quá trình thực hiện lệnh gồm: **Nhận lệnh (Fetch) → Giải mã (Decode) → Thực thi (Execute) → Ghi kết quả**. Xử lý đường ống (Pipeline) là cơ chế thực hiện gối đầu các công đoạn của nhiều lệnh kế tiếp nhau. 8086 làm được nhờ tách 2 khối hoạt động song song tương đối độc lập: **BIU** (có **hàng đợi lệnh 6 byte**; 8088 là 4 byte) và **EU**. Với 5 lệnh, mỗi bước F/D/E mất 1 chu kỳ: nếu tuần tự mất `15` chu kỳ, còn theo pipeline 3 tầng chỉ mất **`7` chu kỳ** (theo mô hình 2 khối BIU nhận 1T / EU giải mã+thực thi 2T của 8086 mất `1 + 5×2 = 11` chu kỳ; cần trình bày rõ theo giả thiết đề bài).",
+    "detailedExplanation": [
+      "1. Các bước thực hiện một lệnh của CPU:",
+      "   • Bước 1 – **Nhận lệnh (Fetch):** Xác định địa chỉ lệnh qua `CS:IP`, đọc mã lệnh từ bộ nhớ đưa vào hàng đợi lệnh/thanh ghi lệnh và cập nhật `IP`.",
+      "   • Bước 2 – **Giải mã lệnh (Decode):** Bộ giải mã lệnh phân tích mã thao tác (opcode) và xác định toán hạng nguồn/đích.",
+      "   • Bước 3 – **Thực thi lệnh (Execute):** ALU và khối điều khiển thực hiện phép toán hoặc truyền dữ liệu.",
+      "   • Bước 4 – **Ghi kết quả (Write-back):** Ghi kết quả vào thanh ghi đích hoặc bộ nhớ và cập nhật thanh ghi cờ.",
+      "2. Xử lý đường ống (Pipelining): Là kỹ thuật chia quá trình thực hiện lệnh thành nhiều công đoạn để trong khi CPU đang thực hiện lệnh hiện tại thì đồng thời có thể nhận trước và xử lý công đoạn đầu của các lệnh kế tiếp.",
+      "3. Cấu trúc bên trong giúp 8086 xử lý đường ống: 8086 chia thành **2 đơn vị hoạt động song song, tương đối độc lập**:",
+      "   • **Đơn vị giao tiếp Bus (BIU – Bus Interface Unit):** Tính địa chỉ 20-bit, quản lý bus ngoài và đọc trước mã lệnh cất vào **Hàng đợi lệnh (Instruction Queue)** 6 byte (4 byte ở 8088) theo nguyên tắc FIFO.",
+      "   • **Đơn vị thực hiện (EU – Execution Unit):** Lấy mã lệnh từ hàng đợi lệnh, giải mã và thực thi bằng ALU & tập thanh ghi. Nhờ hàng đợi lệnh làm đệm, trong lúc EU thực thi lệnh, BIU vẫn tranh thủ nạp trước lệnh mới.",
+      "4. Biểu đồ thời gian hoàn thành 5 lệnh (`I1..I5`) với mỗi công đoạn Nhận (F), Giải mã (D), Thực thi (E) đều bằng 1 chu kỳ CPU:",
+      "   • Chu kỳ 1: `I1(F)`",
+      "   • Chu kỳ 2: `I1(D)`, `I2(F)`",
+      "   • Chu kỳ 3: `I1(E)`, `I2(D)`, `I3(F)` → xong I1",
+      "   • Chu kỳ 4: `I2(E)`, `I3(D)`, `I4(F)` → xong I2",
+      "   • Chu kỳ 5: `I3(E)`, `I4(D)`, `I5(F)` → xong I3",
+      "   • Chu kỳ 6: `I4(E)`, `I5(D)` → xong I4",
+      "   • Chu kỳ 7: `I5(E)` → hoàn thành cả 5 lệnh sau **7 chu kỳ** (so với `5 × 3 = 15` chu kỳ nếu không dùng đường ống!).",
+      "   • *(Lưu ý thêm theo cấu trúc 2 khối BIU/EU của 8086 trong `p1.pdf` Câu 9: nếu EU làm tuần tự cả D+E = 2T trong khi BIU nhận F = 1T song song, thì `I1` xong ở T3, `I2` xong ở T5, `I3` ở T7, `I4` ở T9, `I5` ở T11 → 11 chu kỳ thay vì 15 chu kỳ. Nên vẽ biểu đồ pipeline 3 tầng = 7 chu kỳ và chú thích rõ mô hình 2 khối BIU/EU để đạt điểm tuyệt đối)*."
+    ],
+    "formulas": [
+      "T_{\\text{tuần tự}} = n \\times k = 5 \\times 3 = 15 \\text{ chu kỳ}",
+      "T_{\\text{pipeline 3 tầng}} = k + (n - 1) = 3 + 4 = 7 \\text{ chu kỳ}"
+    ],
+    "diagramId": "cpu_8086_pipeline",
+    "image": "",
+    "example": "Trong `p1.pdf` Câu 9: 3 lệnh (`F=1T, E=2T`), CPU 8085 không pipeline cần `3 × 3 = 9T`, còn 8086 chỉ cần `7T` (BIU nạp `I2, I3` song song khi EU đang thực thi `I1`).",
+    "commonMistakes": [
+      "Quên nhắc tới **Hàng đợi lệnh (Instruction Queue)** — đây là cầu nối bắt buộc giữa BIU và EU.",
+      "Nhầm kích thước hàng đợi lệnh: 8086 là **6 byte**, còn 8088 là **4 byte**."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Xem Lý thuyết Chuyên đề 2 (8086)",
+        "route": "#/theory?topic=T2"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 1_BVXL_HTHT-3d.pdf",
+        "pages": "Trang 2",
+        "pageNum": 2
+      },
+      {
+        "file": "02_8086 Time.pdf",
+        "pages": "Slide 9–14, 38",
+        "pageNum": 10
+      },
+      {
+        "file": "p1.pdf",
+        "pages": "Trang 11–12 (Câu 9)",
+        "pageNum": 11
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P1-10",
+    "part": 1,
+    "number": 10,
+    "points": 3,
+    "level": "practice",
+    "levelLabel": "Cần luyện tập",
+    "topic": "Thanh ghi cờ 8086",
+    "question": "Hãy cho biết tên, ký hiệu và ý nghĩa của 6 cờ chỉ thị trạng thái của kết quả trong CPU? Xác định giá trị các cờ đó sau khi bộ vi xử lý 8086 thực hiện lệnh sau:\nMOV AL, 056H\nADD AL, 0AAH\n(Biết rằng trước đó giá trị các bit cờ trên và thanh ghi AL bằng 0).",
+    "quickAnswer": "6 cờ trạng thái: **CF** (Carry – nhớ/mượn MSB), **PF** (Parity – số bit 1 byte thấp chẵn), **AF** (Auxiliary – nhớ/mượn nibble thấp bit 3→4), **ZF** (Zero – kết quả = 0), **SF** (Sign – bit dấu MSB), **OF** (Overflow – tràn số có dấu). Sau `MOV AL, 56h` và `ADD AL, AAh`: `56h + AAh = 100h` → `AL = 00h`, kết quả cờ: **`CF=1, PF=1, AF=1, ZF=1, SF=0, OF=0`**.",
+    "detailedExplanation": [
+      "1. Tên, ký hiệu và ý nghĩa 6 cờ trạng thái trong thanh ghi FLAGS (16-bit) của 8086:",
+      "   • **CF (Carry Flag – bit 0):** Cờ nhớ. `CF = 1` khi có nhớ ra khỏi hoặc mượn vào bit cao nhất (MSB: bit 7 với 8-bit, bit 15 với 16-bit) — báo tràn phép toán **không dấu**.",
+      "   • **PF (Parity Flag – bit 2):** Cờ chẵn lẻ. `PF = 1` khi số lượng bit `1` trong **8 bit thấp** của kết quả là số chẵn; `PF = 0` nếu là số lẻ.",
+      "   • **AF (Auxiliary Carry Flag – bit 4):** Cờ nhớ phụ. `AF = 1` khi có nhớ từ bit 3 sang bit 4 (hoặc mượn từ bit 4 sang bit 3), dùng cho phép toán số BCD.",
+      "   • **ZF (Zero Flag – bit 6):** Cờ bằng 0. `ZF = 1` khi kết quả phép toán bằng `0`; ngược lại `ZF = 0`.",
+      "   • **SF (Sign Flag – bit 7):** Cờ dấu. Bằng đúng giá trị bit cao nhất (MSB) của kết quả (`SF = 1` nếu kết quả âm theo số bù 2, `SF = 0` nếu không âm).",
+      "   • **OF (Overflow Flag – bit 11):** Cờ tràn có dấu. `OF = 1` khi kết quả vượt quá miền biểu diễn số bù 2 có dấu (8-bit: `-128..+127`; 16-bit: `-32768..+32767`), tức `C_in(MSB) ⊕ C_out(MSB) = 1`.",
+      "2. Phân tích lệnh `MOV AL, 056h` và `ADD AL, 0AAh`:",
+      "   • Lệnh `MOV AL, 056h` không làm thay đổi cờ; `AL = 56h = 0101 0110b`.",
+      "   • `0AAh = 1010 1010b`.",
+      "   • Cộng nhị phân 8-bit: `0101 0110 + 1010 1010 = (1) 0000 0000` → `AL = 00h`.",
+      "3. Xác định từng cờ sau lệnh `ADD`:",
+      "   • **`CF = 1`**: Có nhớ `1` vượt ra khỏi bit 7 (MSB).",
+      "   • **`PF = 1`**: Byte kết quả `0000 0000` có 0 bit `1` (0 là số chẵn).",
+      "   • **`AF = 1`**: Nibble thấp `0110 + 1010 = (1) 0000` có nhớ từ bit 3 sang bit 4.",
+      "   • **`ZF = 1`**: Kết quả `AL = 00h` bằng 0.",
+      "   • **`SF = 0`**: Bit dấu (bit 7) của `0000 0000` bằng `0`.",
+      "   • **`OF = 0`**: `56h = +86`, `AAh = -86` (bù 2). Tổng hai số khác dấu `(+86) + (-86) = 0` nằm trong `[-128, +127]` nên không tràn có dấu (về mạch: nhớ vào bit 7 là `1` và nhớ ra bit 7 là `1`, `1 ⊕ 1 = 0`)."
+    ],
+    "formulas": [
+      "0101\\,0110_2 + 1010\\,1010_2 = (1)\\,0000\\,0000_2 \\Rightarrow \\text{AL} = 00_h",
+      "\\text{OF} = C_{\\text{in}}(\\text{MSB}) \\oplus C_{\\text{out}}(\\text{MSB}) = 1 \\oplus 1 = 0"
+    ],
+    "diagramId": "flags_8086",
+    "image": "assets/images/extracted/emu8086_p8_1.png",
+    "example": "Thử đối chiếu trong Mô phỏng 8086 (Preset P1-10) hoặc trên EMU8086 thật: sau khi bước qua `ADD AL, 0AAh`, cửa sổ Flags hiển thị đúng `CF=1, ZF=1, SF=0, OF=0, PF=1, AF=1`.",
+    "commonMistakes": [
+      "Nhầm `PF = 0` khi kết quả bằng `00h` (thực tế 0 là số chẵn nên `PF = 1`!).",
+      "Nhầm `OF = 1` vì thấy `CF = 1` (phải phân biệt: `CF` là tràn không dấu, `OF` là tràn có dấu; cộng hai số trái dấu không bao giờ sinh `OF = 1`)."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Chạy trực tiếp trên Mô phỏng 8086",
+        "route": "#/sim-8086?preset=p1_q10"
+      },
+      {
+        "label": "Luyện Bài tập Tính cờ 8086",
+        "route": "#/exercises?type=EX-FLAGS"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 1_BVXL_HTHT-3d.pdf",
+        "pages": "Trang 2",
+        "pageNum": 2
+      },
+      {
+        "file": "02_8086 Time.pdf",
+        "pages": "Slide 48–52",
+        "pageNum": 48
+      },
+      {
+        "file": "p1.pdf",
+        "pages": "Trang 12–13 (Câu 10)",
+        "pageNum": 12
+      },
+      {
+        "file": "Huong dan EMUx86.pdf",
+        "pages": "Trang 8",
+        "pageNum": 8
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P1-11",
+    "part": 1,
+    "number": 11,
+    "points": 3,
+    "level": "must_memorize",
+    "levelLabel": "Bắt buộc phải nhớ",
+    "topic": "Cơ chế địa chỉ hóa 20-bit",
+    "question": "Tại sao trong Bộ vi xử lý 8086 của Intel tất cả các thanh ghi địa chỉ (đoạn và độ lệch) có dài tối đa là 16 bits nhưng địa chỉ vật lý CPU tạo ra có độ dài 20 bits (từ A0 đến A19). Hãy cho biết các cặp thanh ghi (đoạn và độ lệch) tương ứng để địa chỉ hóa mã lệnh, dữ liệu và ngăn xếp? Xác định tên các thanh ghi chứa địa chỉ logic của ô nhớ chứa mã lệnh nằm trong đoạn bộ nhớ có địa chỉ là 1034h và độ lệch là 0200h? Tính địa chỉ vật lý của ô nhớ chứa mã lệnh nói trên?",
+    "quickAnswer": "Bộ cộng địa chỉ trong BIU dịch trái thanh ghi đoạn 16-bit đi 4 bit (nhân `16`) rồi cộng với thanh ghi lệch 16-bit để tạo địa chỉ vật lý 20-bit (`A0–A19`). Cặp thanh ghi: Mã lệnh `CS:IP`, Dữ liệu `DS:BX/SI/DI` (và `ES:DI` cho chuỗi đích), Ngăn xếp `SS:SP/BP`. Với mã lệnh tại `1034h:0200h`: dùng **`CS = 1034h`, `IP = 0200h`** → địa chỉ vật lý **`10540h`**.",
+    "detailedExplanation": [
+      "1. Tại sao thanh ghi 16-bit tạo ra địa chỉ vật lý 20-bit: Nếu chỉ dùng 1 thanh ghi 16-bit thì chỉ định địa chỉ tối đa `2^16 = 64KB`. Để mở rộng không gian quản lý lên `2^20 = 1MB` mà vẫn giữ kiến trúc thanh ghi 16-bit gọn nhẹ, Intel dùng cơ chế **phân đoạn bộ nhớ** trong đơn vị BIU: lấy thanh ghi đoạn 16-bit dịch trái 4 bit (tạo địa chỉ cơ sở 20-bit có 4 bit cuối là `0000`) rồi cộng với thanh ghi độ lệch 16-bit → cho ra địa chỉ vật lý 20-bit (`A0–A19`).",
+      "2. Các cặp thanh ghi đoạn : độ lệch chuẩn của 8086:",
+      "   • **Địa chỉ hóa mã lệnh:** `CS : IP`",
+      "   • **Địa chỉ hóa dữ liệu:** `DS : BX`, `DS : SI`, `DS : DI` (hoặc độ dời trực tiếp `[disp]`); và `ES : DI` làm đích cho các lệnh chuỗi.",
+      "   • **Địa chỉ hóa ngăn xếp (Stack):** `SS : SP` (đỉnh ngăn xếp) và `SS : BP` (truy cập tham số/biến cục bộ trong ngăn xếp).",
+      "3. Xác định thanh ghi cho ô nhớ **chứa mã lệnh** có đoạn `1034h`, độ lệch `0200h`: Vì là **mã lệnh**, CPU sử dụng **`CS = 1034h`** và **`IP = 0200h`**.",
+      "4. Tính địa chỉ vật lý: `PA = CS × 16 + IP = 10340h + 0200h = 10540h`."
+    ],
+    "formulas": [
+      "\\text{PA} = \\text{CS} \\times 16 + \\text{IP} = 10340_h + 0200_h = 10540_h"
+    ],
+    "diagramId": "biu_address",
+    "image": "",
+    "example": "Lưu ý phân biệt: ở `p1.pdf` cũ Câu 11 hỏi 'byte dữ liệu' nên dùng `DS:BX`; còn ở đề cương chính thức `Phan 1_BVXL_HTHT-3d.pdf` Câu 11 hỏi **'ô nhớ chứa mã lệnh'** nên phải trả lời là **`CS` và `IP`**!",
+    "commonMistakes": [
+      "Chép máy móc `DS` và `BX` từ đề cũ thay vì đọc kỹ đề cương chính thức hỏi 'ô nhớ chứa mã lệnh' (`CS:IP`)."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Mở Công cụ tính địa chỉ 8086",
+        "route": "#/tools?tool=addr"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 1_BVXL_HTHT-3d.pdf",
+        "pages": "Trang 2",
+        "pageNum": 2
+      },
+      {
+        "file": "02_8086 Time.pdf",
+        "pages": "Slide 15–18",
+        "pageNum": 16
+      },
+      {
+        "file": "p1.pdf",
+        "pages": "Trang 13–14 (Câu 11)",
+        "pageNum": 13
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P1-12",
+    "part": 1,
+    "number": 12,
+    "points": 3,
+    "level": "understand",
+    "levelLabel": "Cần hiểu bản chất",
+    "topic": "Hệ thống hỗ trợ Bus & Chu kỳ ghi",
+    "question": "Bus hệ thống của máy tính nối Bộ vi xử lý Intel 8088 với bộ nhớ và các cổng vào/ra gồm những bus con gì? Vẽ sơ đồ tạo các bus con trong máy tính PC/XT dùng vi xử lý 8088? Trình bày một chu kỳ bus ghi bộ nhớ?",
+    "quickAnswer": "Bus hệ thống gồm 3 bus con: **Bus địa chỉ** (`A0–A19`), **Bus dữ liệu** (`D0–D7`), **Bus điều khiển** (`MEMR, MEMW, IOR, IOW, INTA...`). Ở chế độ cực đại (PC/XT), sơ đồ tạo bus gồm: **8284** (tạo clock/reset/ready), **8288** (giải mã `S0–S2` tạo bus điều khiển), **74LS373** (chốt địa chỉ nhờ `ALE`) và **74LS245** (đệm thu phát dữ liệu 2 chiều nhờ `DEN`, `DT/R`). Chu kỳ ghi bộ nhớ gồm 4 chu kỳ đồng hồ `T1–T4`.",
+    "detailedExplanation": [
+      "1. Các bus con của Bus hệ thống nối 8088 với bộ nhớ & I/O: Bus địa chỉ (20 đường `A0–A19`), Bus dữ liệu (8 đường `D0–D7`), và Bus điều khiển (`MEMR, MEMW, IOR, IOW, INTA, ALE, DEN, DT/R`).",
+      "2. Sơ đồ tạo các bus con trong PC/XT (chế độ cực đại `MN/MX = 0`):",
+      "   • **Chip tạo xung nhịp 8284:** Cung cấp xung `CLK`, tín hiệu `RESET` và đồng bộ `READY` cho 8088 & 8288.",
+      "   • **Chip điều khiển Bus 8288:** Nhận 3 bit trạng thái `S0, S1, S2` từ 8088 để giải mã và phát các tín hiệu Bus điều khiển (`MEMR, MEMW, IOR, IOW, INTA, ALE, DEN, DT/R`).",
+      "   • **Vi mạch chốt 74LS373 (3 chip cho 20 bit):** Nhận xung `ALE` để chốt và tách 20 bit địa chỉ từ các đường dồn kênh `AD0–AD7`, `A8–A15`, `A16/S3–A19/S6` ra Bus địa chỉ ổn định suốt chu kỳ bus.",
+      "   • **Vi mạch thu phát 2 chiều 74LS245:** Đệm cho Bus dữ liệu 8-bit `D0–D7`, mở đệm bằng `DEN` và chọn chiều truyền bằng `DT/R`.",
+      "3. Diễn biến một chu kỳ bus ghi bộ nhớ (4 chu kỳ đồng hồ `T1–T4`):",
+      "   • **T1:** CPU đặt địa chỉ 20-bit lên `AD0–AD7`, `A8–A15`, `A16–A19`; tín hiệu `ALE` lên mức cao rồi sườn xuống chốt địa chỉ vào `74LS373`; `DT/R = 1` (chiều phát từ CPU), `IO/M = 0` (chọn bộ nhớ ở 8088).",
+      "   • **T2:** CPU đặt dữ liệu cần ghi lên `AD0–AD7`, phát tín hiệu ghi bộ nhớ (`WR` / `MEMW` tích cực mức thấp) và `DEN` tích cực mức thấp để mở đệm `74LS245` đưa dữ liệu tới RAM.",
+      "   • **T3:** Dữ liệu giữ ổn định trên Bus dữ liệu để bộ nhớ chốt và ghi vào ô nhớ. CPU kiểm tra chân `READY`: nếu `READY = 0` sẽ chèn thêm chu kỳ chờ `TW`; nếu `READY = 1` chuyển sang `T4`.",
+      "   • **T4:** Các tín hiệu `MEMW`/`WR` và `DEN` trở về mức không tích cực (mức cao), các đường dữ liệu chuyển sang trở kháng cao, kết thúc chu kỳ ghi."
+    ],
+    "formulas": [
+      "T_{\\text{bus ghi}} = 4 \\times T_{\\text{CLK}} \\quad (\\text{không có } T_W)"
+    ],
+    "diagramId": "bus_max_mode",
+    "image": "",
+    "example": "Trong PC/XT (8088 chạy ở 4.77 MHz), mỗi chu kỳ đồng hồ `T ≈ 210 ns`, nên một chu kỳ ghi bộ nhớ 4T tốn khoảng `840 ns`.",
+    "commonMistakes": [
+      "Nhầm vai trò `74LS373` (chốt địa chỉ) với `74LS245` (đệm thu phát dữ liệu 2 chiều).",
+      "Quên kiểm tra tín hiệu `READY` ở chu kỳ `T3`."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Xem Lý thuyết Chuyên đề 3 (Bus)",
+        "route": "#/theory?topic=T3"
+      },
+      {
+        "label": "Mở Công cụ tính Chu kỳ Bus",
+        "route": "#/tools?tool=bus"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 1_BVXL_HTHT-3d.pdf",
+        "pages": "Trang 2",
+        "pageNum": 2
+      },
+      {
+        "file": "4.HOTROBUS_2.pdf",
+        "pages": "Slide 2–10",
+        "pageNum": 2
+      },
+      {
+        "file": "02_8086 Time.pdf",
+        "pages": "Slide 91",
+        "pageNum": 91
+      },
+      {
+        "file": "p1.pdf",
+        "pages": "Trang 15 (Câu 12)",
+        "pageNum": 15
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P1-13",
+    "part": 1,
+    "number": 13,
+    "points": 3,
+    "level": "must_memorize",
+    "levelLabel": "Bắt buộc phải nhớ",
+    "topic": "Hệ thống Bus",
+    "question": "Trình bày chức năng của các bus địa chỉ, bus dữ liệu, bus điều khiển. Thế nào gọi là độ rộng Bus? Độ rộng của bus địa chỉ và bus dữ liệu có ý nghĩa như thế nào?",
+    "quickAnswer": "Bus địa chỉ chọn ô nhớ/cổng I/O; Bus dữ liệu truyền mã lệnh và dữ liệu; Bus điều khiển truyền tín hiệu điều phối đọc/ghi, trạng thái, ngắt. **Độ rộng Bus** là số đường dây dẫn song song hợp thành bus (đơn vị: bit). Độ rộng bus địa chỉ (`n` bit) quyết định không gian địa chỉ tối đa (`2^n` ô nhớ); độ rộng bus dữ liệu quyết định lượng dữ liệu truyền trong 1 lần (tốc độ/dải thông truyền).",
+    "detailedExplanation": [
+      "1. Chức năng 3 loại Bus:",
+      "   • **Bus địa chỉ (Address Bus):** Mang địa chỉ từ CPU để xác định ô nhớ hoặc cổng I/O cần truy nhập (1 chiều).",
+      "   • **Bus dữ liệu (Data Bus):** Mang dữ liệu thực sự và mã lệnh trao đổi giữa CPU với bộ nhớ hoặc thiết bị ngoại vi (2 chiều).",
+      "   • **Bus điều khiển (Control Bus):** Mang các tín hiệu điều khiển quá trình trao đổi: phân biệt đọc/ghi (`RD, WR`), phân biệt bộ nhớ/I/O (`IO/M`), đồng bộ (`CLK, ALE, READY`), yêu cầu ngắt (`INTR, INTA`) và DMA (`HOLD, HLDA`).",
+      "2. Định nghĩa Độ rộng Bus: Là **số lượng đường dây dẫn** (số bit truyền song song cùng lúc) hợp thành bus đó.",
+      "3. Ý nghĩa độ rộng của Bus địa chỉ và Bus dữ liệu:",
+      "   • **Độ rộng Bus địa chỉ (`n` bit):** Mỗi dây biểu diễn 2 trạng thái (0 hoặc 1), nên `n` đường địa chỉ định vị tối đa **`2^n` ô nhớ** (quy định dung lượng bộ nhớ tối đa mà CPU quản lý trực tiếp được). VD: 8086 có 20 bit → `2^20 = 1 MB`; 80386 có 32 bit → `2^32 = 4 GB`.",
+      "   • **Độ rộng Bus dữ liệu (`m` bit, thường bội của 8: 8, 16, 32, 64 bit):** Quy định số bit/byte truyền được trong **1 chu kỳ bus** (1, 2, 4, 8 byte/lần). Bus dữ liệu càng rộng thì tốc độ truyền và dải thông hệ thống càng cao."
+    ],
+    "formulas": [
+      "\\text{Số ô nhớ tối đa} = 2^{n_{\\text{địa chỉ}}}",
+      "\\text{Lượng dữ liệu / lần truyền} = \\frac{m_{\\text{dữ liệu}}}{8} \\text{ (byte)}"
+    ],
+    "diagramId": "von_neumann",
+    "image": "",
+    "example": "8086 (bus dữ liệu 16-bit) đọc một word 16-bit tại địa chỉ chẵn chỉ mất 1 chu kỳ bus, trong khi 8088 (bus dữ liệu 8-bit) phải mất 2 chu kỳ bus.",
+    "commonMistakes": [
+      "Nhầm độ rộng bus (số đường dây) với dải thông bus (tốc độ truyền MB/s)."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Xem Lý thuyết Chuyên đề 3 (Bus)",
+        "route": "#/theory?topic=T3"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 1_BVXL_HTHT-3d.pdf",
+        "pages": "Trang 2",
+        "pageNum": 2
+      },
+      {
+        "file": "8_Bus_MT - Time.pdf",
+        "pages": "Slide 8",
+        "pageNum": 8
+      },
+      {
+        "file": "p4.pdf",
+        "pages": "Trang 9–10 (Câu 7)",
+        "pageNum": 9
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P1-14",
+    "part": 1,
+    "number": 14,
+    "points": 3,
+    "level": "must_memorize",
+    "levelLabel": "Bắt buộc phải nhớ",
+    "topic": "Thanh ghi đoạn & Con trỏ chỉ số",
+    "question": "Các thanh ghi đoạn CS, DS, SS, ES được kết hợp với các thanh ghi con trỏ chỉ số (SI, DI, SP, BP, IP.v.v.) theo quy tắc như thế nào để tạo được địa chỉ 20 bits tương ứng với các vùng làm việc khác nhau của bộ nhớ RAM khi thực hiện các lệnh của Hệ điều hành hay các chương trình ứng dụng?",
+    "quickAnswer": "Công thức chung: `PA = Segment × 16 + Offset`. Quy tắc ghép cặp chuẩn: **CS:IP** (vùng mã lệnh — không thể ghi đè đoạn), **SS:SP** và **SS:BP** (vùng ngăn xếp), **DS:BX / DS:SI / DS:DI** (vùng dữ liệu chính), **ES:DI** (vùng dữ liệu phụ làm đích trong các lệnh xử lý chuỗi). Các truy cập dữ liệu `DS`/`SS` (trừ `CS:IP`, `SS:SP`, `ES:DI` của lệnh chuỗi) có thể dùng tiền tố ghi đè đoạn.",
+    "detailedExplanation": [
+      "1. Quy tắc toán học tạo địa chỉ 20-bit: Bộ cộng địa chỉ của BIU lấy nội dung thanh ghi đoạn 16-bit dịch trái 4 bit (nhân `10h`) rồi cộng với giá trị Offset 16-bit (từ thanh ghi con trỏ/chỉ số hoặc địa chỉ hiệu dụng EA): `PA = Segment × 16 + Offset`.",
+      "2. Quy tắc ghép cặp mặc định tương ứng với 4 vùng làm việc trong RAM:",
+      "   • **Đoạn mã lệnh (`CS`):** Luôn kết hợp với **`IP`** (`CS:IP`) để trỏ tới lệnh kế tiếp cần nạp. Không thể thay đổi đoạn mặc định này.",
+      "   • **Đoạn ngăn xếp (`SS`):** Kết hợp với **`SP`** (`SS:SP`) cho mọi thao tác đỉnh stack (`PUSH, POP, CALL, RET, INT, IRET` — không thể ghi đè) và mặc định kết hợp với **`BP`** (`SS:BP`, `[BP+disp]`) để truy cập biến cục bộ/tham số trong stack frame (có thể ghi đè đoạn).",
+      "   • **Đoạn dữ liệu (`DS`):** Kết hợp mặc định với **`BX, SI, DI`** (hoặc địa chỉ trực tiếp `[offset]`) khi truy cập biến, mảng trong vùng dữ liệu (`DS:BX`, `DS:SI`, `DS:DI`) và làm nguồn `DS:SI` trong các lệnh xử lý chuỗi (`MOVSB`, `LODSB`...). Có thể ghi đè sang `CS:`, `SS:`, `ES:`.",
+      "   • **Đoạn phụ (`ES`):** Kết hợp cố định với **`DI`** (`ES:DI`) làm địa chỉ đích trong các lệnh xử lý chuỗi (`MOVSB, STOSB, SCASB, CMPSB`) hoặc dùng qua tiền tố ghi đè `ES:[...]` (VD: trỏ `ES = B800h` tới Video RAM)."
+    ],
+    "formulas": [
+      "\\text{PA} = \\text{Seg} \\times 16 + \\text{Off} \\quad (\\text{CS:IP},\\; \\text{SS:SP/BP},\\; \\text{DS:BX/SI/DI},\\; \\text{ES:DI})"
+    ],
+    "diagramId": "biu_address",
+    "image": "",
+    "example": "Lệnh `MOVSB` cùng lúc dùng hai cặp: đọc byte nguồn tại `DS:SI` và ghi tới byte đích tại `ES:DI`, sau đó tự động tăng/giảm cả `SI` và `DI` theo cờ hướng `DF`.",
+    "commonMistakes": [
+      "Nhầm thanh ghi cơ sở `BP` mặc định đi với `DS` (đúng ra `BP` mặc định đi với **`SS`**!).",
+      "Quên nêu trường hợp đặc biệt của `ES:DI` trong các lệnh chuỗi."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Xem Lý thuyết Chuyên đề 2 (8086)",
+        "route": "#/theory?topic=T2"
+      },
+      {
+        "label": "Mở Công cụ tính địa chỉ 8086",
+        "route": "#/tools?tool=addr"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 1_BVXL_HTHT-3d.pdf",
+        "pages": "Trang 3",
+        "pageNum": 3
+      },
+      {
+        "file": "02_8086 Time.pdf",
+        "pages": "Slide 15–16 (Bảng 2.5)",
+        "pageNum": 16
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P1-15",
+    "part": 1,
+    "number": 15,
+    "points": 3,
+    "level": "understand",
+    "levelLabel": "Cần hiểu bản chất",
+    "topic": "Tách Bus Địa chỉ / Dữ liệu 8086/8088",
+    "question": "BXL 8086/88 có chung các đường địa chỉ/số liệu AD0 – AD7 và AD0 – AD15. Làm cách nào nó có thể tách địa chỉ và số liệu ra riêng biệt. Vai trò của các tín hiệu ALE và /DEN.",
+    "quickAnswer": "8086/88 sử dụng kỹ thuật **dồn kênh theo thời gian** (T1 truyền địa chỉ, T2–T4 truyền dữ liệu). Để tách riêng, phần cứng dùng **mạch chốt địa chỉ `74LS373`** (kích bởi `ALE`) để giữ địa chỉ ổn định suốt chu kỳ, và **mạch đệm thu phát dữ liệu `74LS245`** (mở bởi `/DEN`, chọn chiều bởi `DT/R`) để tách bus dữ liệu. **`ALE`** báo hiệu thông tin trên bus là địa chỉ và kích chốt `74LS373` tại T1; **`/DEN`** (tích cực thấp) cho phép mở đệm `74LS245` trong khoảng T2–T4 khi truyền dữ liệu.",
+    "detailedExplanation": [
+      "1. Nguyên lý tách địa chỉ và dữ liệu (phân chia theo thời gian – Time Multiplexing): Để giảm số chân vỏ chip (40 chân DIP), 8088 dùng chung `AD0–AD7` (và 8086 dùng chung `AD0–AD15`, `A16/S3–A19/S6`). Trong mỗi chu kỳ bus 4T:",
+      "   • **Ở chu kỳ T1:** CPU đưa địa chỉ lên các chân `AD`. Tín hiệu `ALE` lên mức cao rồi hạ xuống mức thấp → **mạch chốt 8-bit `74LS373`** (3 chip cho 20 bit) chốt và giữ nguyên giá trị địa chỉ 20-bit trên Bus địa chỉ hệ thống trong suốt phần còn lại của chu kỳ (`T2–T4`).",
+      "   • **Ở các chu kỳ T2–T4:** Các chân `AD` được giải phóng để truyền dữ liệu đọc hoặc ghi. **Mạch đệm thu phát 2 chiều `74LS245`** được mở để kết nối `AD` với Bus dữ liệu hệ thống.",
+      "2. Vai trò tín hiệu **`ALE` (Address Latch Enable – tích cực mức cao):** Xuất hiện ở chu kỳ `T1`, báo hiệu trên các đường `AD` đang có địa chỉ hợp lệ; sườn xuống của `ALE` khóa (chốt) địa chỉ vào thanh ghi chốt `74LS373` để địa chỉ không bị mất khi `AD` chuyển sang truyền dữ liệu.",
+      "3. Vai trò tín hiệu **`/DEN` (Data Enable – tích cực mức thấp):** Xuất hiện trong `T2–T4`, dùng để mở (enable) bộ đệm dữ liệu `74LS245` cho phép dữ liệu đi qua giữa CPU và Bus dữ liệu hệ thống, đồng thời cách ly bus dữ liệu ở `T1` để tránh địa chỉ lọt sang Bus dữ liệu."
+    ],
+    "formulas": [],
+    "diagramId": "bus_max_mode",
+    "image": "",
+    "example": "Trong chu kỳ đọc bộ nhớ (`02_8086 Time.pdf`, tr.86): `ALE = 1` tại `T1` để chốt địa chỉ; sang `T2`, `ALE = 0` và `/DEN = 0`, `/RD = 0` để dữ liệu đi qua `74LS245` vào CPU.",
+    "commonMistakes": [
+      "Nhầm mức tích cực: `ALE` tích cực **mức cao** (chốt ở sườn xuống), còn `/DEN` tích cực **mức thấp** (có gạch ngang trên đầu).",
+      "Quên tên 2 vi mạch thực hiện tách bus: `74LS373` (chốt địa chỉ) và `74LS245` (đệm dữ liệu)."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Xem Lý thuyết Chuyên đề 3 (Bus)",
+        "route": "#/theory?topic=T3"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 1_BVXL_HTHT-3d.pdf",
+        "pages": "Trang 3",
+        "pageNum": 3
+      },
+      {
+        "file": "02_8086 Time.pdf",
+        "pages": "Slide 85–89",
+        "pageNum": 85
+      },
+      {
+        "file": "4.HOTROBUS_2.pdf",
+        "pages": "Slide 5–10",
+        "pageNum": 5
+      },
+      {
+        "file": "p2.pdf",
+        "pages": "Trang 10 (Câu 9)",
+        "pageNum": 10
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P1-16",
+    "part": 1,
+    "number": 16,
+    "points": 3,
+    "level": "understand",
+    "levelLabel": "Cần hiểu bản chất",
+    "topic": "Tần số hệ thống & Chipset",
+    "question": "Nói rằng trên các máy tính hiện nay CPU, các vi mạch nhớ và các thiết bị ngoại vi không làm việc ở cùng 1 tần số là đúng hay sai? Giải thích tại sao?",
+    "quickAnswer": "Khẳng định đó là **ĐÚNG**. Trên các máy tính hiện đại, CPU chạy ở tốc độ rất cao (hàng GHz nhờ kỹ thuật nhân xung nội **Clock Doubling / Clock Multiplier**), bộ nhớ RAM chạy ở tốc độ bus bộ nhớ trung gian, còn các thiết bị ngoại vi chạy ở tần số thấp hơn nhiều (PCI 33/66 MHz, ISA 8 MHz, USB...). Nếu ép chạy cùng tần số thấp nhất của ngoại vi sẽ lãng phí năng lực CPU; ngược lại ngoại vi không thể đáp ứng tần số của CPU. Các khối này được đồng bộ và phân tách tần số nhờ **Chipset (Cầu Bắc & Cầu Nam – Bridge)**.",
+    "detailedExplanation": [
+      "1. Kết luận: Phát biểu 'CPU, các vi mạch nhớ và các thiết bị ngoại vi không làm việc ở cùng 1 tần số' là **ĐÚNG**.",
+      "2. Giải thích lịch sử và nguyên nhân kỹ thuật:",
+      "   • Chỉ trên máy **IBM PC/XT (8086/8088)** ban đầu thì CPU, RAM và I/O mới nối chung 1 bus và chạy cùng 1 tần số (4.77 MHz).",
+      "   • Từ năm 1987 (máy 80286/80386), tốc độ CPU và RAM tăng nhanh vượt xa tốc độ thiết bị ngoại vi (bus ISA chỉ ~8 MHz). Compaq đề xuất tách đồng hồ hệ thống làm 2 miền riêng: CPU+RAM chạy tốc độ cao, I/O chạy tốc độ thấp hơn, kết nối qua **Cầu nối (Bridge)**.",
+      "   • Từ thế hệ **80486** trở đi, Intel áp dụng kỹ thuật **Clock Doubling** (nhân tần bên trong CPU: tần số lõi CPU gấp 2, 4, 10, 12... lần tần số bus ngoài).",
+      "   • Trên máy tính hiện đại, **Chipset (Cầu Bắc / IMC và Cầu Nam)** chia hệ thống thành nhiều bus với tần số tối ưu riêng (CPU vài GHz, RAM vài trăm–vài nghìn MHz, PCIe/AGP/PCI/USB/SATA có xung nhịp riêng), đảm bảo hiệu năng tối đa và tương thích thiết bị ngoại vi."
+    ],
+    "formulas": [],
+    "diagramId": "chipset_bridges",
+    "image": "",
+    "example": "Một máy tính Pentium II/III có CPU 500 MHz, Bus hệ thống/RAM 100 MHz, Bus AGP 66 MHz, Bus PCI 33 MHz và Bus ISA 8 MHz — tất cả làm việc ở các tần số khác nhau nhờ Chipset.",
+    "commonMistakes": [
+      "Đọc lướt câu hỏi thấy chữ 'không làm việc ở cùng 1 tần số' rồi trả lời nhầm thành 'Sai' (lưu ý `p4.pdf` Câu 6 hỏi khẳng định ngược 'làm việc ở cùng 1 tần số' thì là Sai, còn đề cương P1-16 có chữ **không** nên đáp án là **Đúng**!)."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Xem Câu liên quan: Phần 2 – Câu 16 (Cầu nối)",
+        "route": "#/outline?id=P2-16"
+      },
+      {
+        "label": "Xem Lý thuyết Chuyên đề 3 (Bus & Chipset)",
+        "route": "#/theory?topic=T3"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 1_BVXL_HTHT-3d.pdf",
+        "pages": "Trang 3",
+        "pageNum": 3
+      },
+      {
+        "file": "4_Chipset - Time.pdf",
+        "pages": "Slide 8–12, 24",
+        "pageNum": 8
+      },
+      {
+        "file": "p4.pdf",
+        "pages": "Trang 8–9 (Câu 6)",
+        "pageNum": 8
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P1-17",
+    "part": 1,
+    "number": 17,
+    "points": 3,
+    "level": "must_memorize",
+    "levelLabel": "Bắt buộc phải nhớ",
+    "topic": "Bộ nhớ ROM BIOS & Khởi động PC/XT",
+    "question": "Trên bản đồ bộ nhớ máy tính? Bộ nhớ ROM BIOS trong máy tính IBM PCXT nằm ở vùng địa chỉ nào? Nêu chức năng của bộ nhớ ROM BIOS trong máy tính IBM PCXT? Khi khởi động máy tính thì thanh ghi đoạn mã lệnh (CS) và con trỏ lệnh (IP) được khởi tạo giá trị bao nhiêu để vùng nhớ ROM BIOS sẽ được quy chiếu đầu tiên?",
+    "quickAnswer": "Vùng ROM chung của IBM PC/XT là `C0000h–FFFFFh` (256 KB), trong đó **ROM BIOS 8 KB** nằm ở **`FE000h–FFFFFh`** (vùng đoạn `F0000h–FFFFFh` chứa BIOS + BASIC). Chức năng ROM BIOS: kiểm tra phần cứng khi bật máy (POST), khởi tạo hệ thống, cung cấp các trình điều khiển/ngắt cơ sở vào-ra (BIOS interrupts), và nạp hệ điều hành (Bootstrap). Khi khởi động, CPU nạp **`CS = FFFFh`, `IP = 0000h`** → địa chỉ vật lý **`FFFF0h`** nằm ngay trong ROM BIOS.",
+    "detailedExplanation": [
+      "1. Vị trí vùng địa chỉ ROM BIOS trên bản đồ bộ nhớ IBM PC/XT:",
+      "   • Toàn bộ vùng ROM chiếm 256 KB ở địa chỉ `C0000h – FFFFFh` (4 đoạn cuối C, D, E, F).",
+      "   • Riêng **chip ROM BIOS (8 KB)** nằm ở vùng địa chỉ cao nhất: **`FE000h – FFFFFh`** (thuộc đoạn `F000:0000 – F000:FFFF`, trong đó `F6000h–FDFFFh` là 32 KB ROM dịch BASIC và `FE000h–FFFFFh` là 8 KB ROM BIOS).",
+      "2. Chức năng của ROM BIOS (Basic Input/Output System):",
+      "   • **POST (Power-On Self Test):** Tự kiểm tra phần cứng (CPU, RAM, bàn phím, card video, ổ đĩa) ngay khi bật nguồn.",
+      "   • **Khởi tạo hệ thống:** Thiết lập bảng vector ngắt (`00000h–003FFh`), vùng dữ liệu BIOS (`00400h–004FFh`), khởi tạo các chip hỗ trợ (8255, 8253, 8259, 8237).",
+      "   • **Cung cấp dịch vụ vào/ra cơ sở:** Chứa các chương trình con phục vụ ngắt phần cứng/phần mềm (`INT 10h` video, `INT 13h` đĩa, `INT 14h` COM, `INT 16h` bàn phím...).",
+      "   • **Bootstrap Loader:** Tìm và nạp sector khởi động của hệ điều hành (DOS) từ đĩa vào RAM.",
+      "3. Giá trị khởi tạo `CS` và `IP`: Khi cấp nguồn hoặc Reset, phần cứng CPU 8088/8086 tự động đặt **`CS = FFFFh`** và **`IP = 0000h`**, tạo địa chỉ vật lý `PA = FFFFh × 16 + 0000h = FFFF0h`. Ô nhớ `FFFF0h` nằm trong vùng `FE000h–FFFFFh` của ROM BIOS nên ROM BIOS chắc chắn được quy chiếu đầu tiên."
+    ],
+    "formulas": [
+      "\\text{PA}_{\\text{khởi động}} = \\text{FFFF}_h \\times 10_h + 0000_h = \\text{FFFF0}_h \\in [\\text{FE000}_h, \\text{FFFFF}_h]"
+    ],
+    "diagramId": "memory_map_pcxt",
+    "image": "",
+    "example": "Tại địa chỉ `FFFF0h` thường chứa lệnh nhảy dài `JMP FAR F000:E05Bh` để chuyển sang thực hiện toàn bộ quy trình POST và nạp DOS.",
+    "commonMistakes": [
+      "Chỉ ghi `C0000h–FFFFFh` (đó là cả vùng ROM 256KB) mà quên ghi chính xác vùng 8KB ROM BIOS là `FE000h–FFFFFh`.",
+      "Ghi nhầm `CS = F000h, IP = 0000h` (sai! Phải là `CS = FFFFh, IP = 0000h` → `FFFF0h`)."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Xem Lý thuyết Chuyên đề 4 (Bộ nhớ)",
+        "route": "#/theory?topic=T4"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 1_BVXL_HTHT-3d.pdf",
+        "pages": "Trang 3",
+        "pageNum": 3
+      },
+      {
+        "file": "5-6_Bonho - Time_2.pdf",
+        "pages": "Slide 12–14",
+        "pageNum": 12
+      },
+      {
+        "file": "p2.pdf",
+        "pages": "Trang 2 (Câu 1)",
+        "pageNum": 2
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P1-18",
+    "part": 1,
+    "number": 18,
+    "points": 3,
+    "level": "must_memorize",
+    "levelLabel": "Bắt buộc phải nhớ",
+    "topic": "Bộ nhớ bán dẫn DRAM & SRAM",
+    "question": "Tại sao bộ nhớ RAM chính của máy tính thường sử dụng vi mạch nhớ DRAM? Ưu, nhược điểm của vi mạch nhớ DRAM so với vi mạch nhớ SRAM? Khi máy vi tính IBM PC sử dụng loại vi mạch nhớ là loại DRAM thì CPU cần có thêm thao tác gì để bảo toàn dữ liệu trong bộ nhớ RAM trong quá trình làm việc?",
+    "quickAnswer": "RAM chính dùng **DRAM** vì mỗi ô nhớ chỉ cần 1 transistor + 1 tụ điện → mật độ tích hợp cao (dung lượng lớn), giá thành/bit rẻ và tiêu thụ ít điện năng hơn SRAM. Nhược điểm DRAM: tốc độ chậm hơn và phải **làm tươi (Refresh)** định kỳ do tụ điện tự phóng điện. Khi dùng DRAM, hệ thống IBM PC phải thực hiện thao tác **làm tươi bộ nhớ (DRAM Refresh)** định kỳ (trên PC/XT do bộ đếm 1 của 8253 phát xung `15 µs` kích kênh DMA 0 của 8237).",
+    "detailedExplanation": [
+      "1. Lý do RAM chính sử dụng DRAM: Bộ nhớ chính đòi hỏi dung lượng rất lớn với chi phí hợp lý. Mỗi bit DRAM chỉ cấu tạo từ **1 tụ điện + 1 transistor**, nhỏ gọn hơn rất nhiều so với SRAM (1 mạch lật Flip-Flop gồm 6 transistor), nên DRAM có dung lượng cao, giá thành trên mỗi bit rẻ và tiêu thụ điện năng thấp.",
+      "2. So sánh ưu, nhược điểm giữa DRAM và SRAM:",
+      "   • **Cấu tạo:** DRAM dùng tụ điện tích điện để nhớ 1 bit; SRAM dùng mạch lật Flip-Flop (4–6 transistor).",
+      "   • **Ưu điểm DRAM so với SRAM:** Mật độ tích hợp cao (dung lượng lớn), chi phí trên mỗi bit rẻ hơn, tiêu thụ công suất thấp hơn → phù hợp làm RAM chính.",
+      "   • **Nhược điểm DRAM so với SRAM:** Tốc độ truy cập chậm hơn; tụ điện bị rò/tự phóng điện nên mất dữ liệu sau vài mili-giây, bắt buộc phải làm tươi định kỳ; trong lúc đang làm tươi không thể đọc/ghi; mạch điều khiển phức tạp hơn (dồn kênh địa chỉ hàng/cột `RAS/CAS`).",
+      "   • **Ứng dụng SRAM:** Dùng nơi không cần dung lượng quá lớn nhưng đòi hỏi tốc độ cực nhanh như **Bộ nhớ đệm Cache** (L1, L2, L3) hoặc thanh ghi.",
+      "3. Thao tác bổ sung để bảo toàn dữ liệu DRAM trên IBM PC: Phải thực hiện **thao tác làm tươi (Refresh)** thường xuyên bằng cách đọc lại từng hàng của ma trận nhớ để nạp lại điện tích cho các tụ điện. Trên IBM PC/XT, bộ đếm 1 của 8253 tạo xung tuần hoàn `15 µs` (`66.278 kHz`) đưa tới kênh **DMA 0** của chip `8237` để thực hiện chu kỳ làm tươi DRAM định kỳ."
+    ],
+    "formulas": [],
+    "diagramId": "",
+    "image": "",
+    "example": "Trong PC/XT (`10_Dinhthoi_8253 - Time.pdf`, tr.43): Kênh 1 của 8253 nạp hệ số chia `N = 18` tạo xung `66.278 kHz` (`T ≈ 15 µs`) kích `DREQ0` của DMA 8237 làm tươi DRAM.",
+    "commonMistakes": [
+      "Nói sai rằng SRAM phải làm tươi (SRAM không cần làm tươi chừng nào còn cấp nguồn).",
+      "Quên giải thích nguyên nhân vật lý cần làm tươi là hiện tượng tự phóng điện của tụ điện."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Xem Lý thuyết Chuyên đề 4 (Bộ nhớ)",
+        "route": "#/theory?topic=T4"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 1_BVXL_HTHT-3d.pdf",
+        "pages": "Trang 3",
+        "pageNum": 3
+      },
+      {
+        "file": "5-6.bonho.pdf",
+        "pages": "Slide 12–18",
+        "pageNum": 15
+      },
+      {
+        "file": "10_Dinhthoi_8253 - Time.pdf",
+        "pages": "Slide 43",
+        "pageNum": 43
+      },
+      {
+        "file": "p2.pdf",
+        "pages": "Trang 2–3 (Câu 2)",
+        "pageNum": 2
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P1-19",
+    "part": 1,
+    "number": 19,
+    "points": 3,
+    "level": "must_memorize",
+    "levelLabel": "Bắt buộc phải nhớ",
+    "topic": "Bản đồ bộ nhớ IBM PC/XT",
+    "question": "Trình bày về bản đồ bộ nhớ trên máy tính IBM PC XT (độ lớn, không gian địa chỉ, các vùng chính của bản đồ nhớ ...). 1KB ở vùng nhớ có địa chỉ thấp nhất và 8KB ở vùng nhớ có địa chỉ cao nhất trong bản đồ nhớ được sử dụng vào mục đích gì?",
+    "quickAnswer": "IBM PC/XT (8088, 20 đường địa chỉ) quản lý **1 MB** (`00000h–FFFFFh`), chia thành **16 đoạn 64 KB** (`0–F`): Bộ nhớ quy ước `00000h–9FFFFh` (640 KB DRAM) và Bộ nhớ trên `A0000h–FFFFFh` (384 KB gồm 128 KB Video RAM `A0000h–BFFFFh` + 256 KB ROM `C0000h–FFFFFh`). **1 KB thấp nhất (`00000h–003FFh`)** lưu **Bảng Vector Ngắt (IVT)** (256 vector × 4 byte); **8 KB cao nhất (`FE000h–FFFFFh`)** lưu **ROM BIOS**.",
+    "detailedExplanation": [
+      "1. Độ lớn & không gian địa chỉ: Máy tính IBM PC/XT dùng CPU 8088 có 20 chân địa chỉ nên quản lý tổng cộng `2^20 = 1,048,576 byte = 1 MB`, dải địa chỉ vật lý từ `00000h` đến `FFFFFh`, chia làm 16 đoạn (mỗi đoạn 64 KB, đánh số `0..9, A..F`).",
+      "2. Các vùng chính của bản đồ bộ nhớ:",
+      "   • **Bộ nhớ quy ước (Conventional Memory, `00000h – 9FFFFh`, 640 KB, đoạn 0–9):** Vùng RAM chính chứa Bảng vector ngắt (`00000h–003FFh`), Vùng dữ liệu BIOS (`00400h–004FFh`), Vùng dữ liệu DOS (`00500h–005FFh`), hệ điều hành DOS và các chương trình ứng dụng.",
+      "   • **Bộ nhớ trên (Upper Memory Area, `A0000h – FFFFFh`, 384 KB, đoạn A–F):** Chia làm 2 khu vực:",
+      "     – **Video Display RAM (`A0000h – BFFFFh`, 128 KB, đoạn A–B):** Bộ nhớ hiển thị màn hình (EGA/VGA đồ họa từ `A0000h`, MDA từ `B0000h`, CGA/VGA văn bản màu từ `B8000h`).",
+      "     – **Bộ nhớ ROM (`C0000h – FFFFFh`, 256 KB, đoạn C–F):** Chứa ROM mở rộng/ROM điều khiển ổ đĩa (`C0000h–C9FFFh`), ROM mở rộng/người dùng (`CA000h–F5FFFh`), 32 KB ROM dịch BASIC (`F6000h–FDFFFh`) và 8 KB ROM BIOS (`FE000h–FFFFFh`).",
+      "3. Mục đích hai vùng đặc biệt:",
+      "   • **1 KB ở vùng địa chỉ thấp nhất (`00000h – 003FFh`, 1024 byte):** Dành cho **Bảng Vector Ngắt (IVT)** chứa địa chỉ đoạn và độ lệch (`CS:IP`) của 256 chương trình con phục vụ ngắt (`INT 00h – INT FFh`, mỗi vector 4 byte).",
+      "   • **8 KB ở vùng địa chỉ cao nhất (`FE000h – FFFFFh`):** Dành cho **vi mạch ROM BIOS** chứa các chương trình khởi động (POST, Bootstrap) và các ngắt điều khiển vào/ra cơ sở của hệ thống."
+    ],
+    "formulas": [
+      "\\text{Tổng không gian} = 2^{20}\\text{ B} = 1024\\text{ KB} = 640\\text{ KB (RAM)} + 128\\text{ KB (Video)} + 256\\text{ KB (ROM)}"
+    ],
+    "diagramId": "memory_map_pcxt",
+    "image": "",
+    "example": "Bảng vector ngắt chiếm `256 × 4 = 1024 byte = 1 KB` (`00000h..003FFh`). ROM BIOS chiếm `8 × 1024 = 8192 byte = 2000h byte` (`FE000h + 2000h - 1 = FFFFFh`).",
+    "commonMistakes": [
+      "Nhầm tổng bộ nhớ trên là 360KB thay vì 384KB (`128 + 256 = 384 KB`, `640 + 384 = 1024 KB = 1 MB`).",
+      "Viết sai địa chỉ kết thúc của 1KB đầu (đúng là `003FFh`, không phải `00400h`)."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Xem Lý thuyết Chuyên đề 4 (Bộ nhớ)",
+        "route": "#/theory?topic=T4"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 1_BVXL_HTHT-3d.pdf",
+        "pages": "Trang 3",
+        "pageNum": 3
+      },
+      {
+        "file": "5-6_Bonho - Time_2.pdf",
+        "pages": "Slide 12, 15",
+        "pageNum": 12
+      },
+      {
+        "file": "p2.pdf",
+        "pages": "Trang 3–4 (Câu 3)",
+        "pageNum": 3
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P1-20",
+    "part": 1,
+    "number": 20,
+    "points": 3,
+    "level": "practice",
+    "levelLabel": "Cần luyện tập",
+    "topic": "Chu kỳ Bus đọc bộ nhớ 8086",
+    "question": "Một chu kỳ truy cập đọc bộ nhớ của vi xử lý 8086 gồm mấy chu kỳ đồng hồ? Hãy cho biết ý nghĩa của tín hiệu ALE và chu kỳ nào nó tích cực, khi CPU truy cập bộ nhớ? Tín hiệu nào trong các tín hiệu sau tích cực: IOR, IOW, MEMR, MEMW, khi CPU thực hiện lệnh: MOV AL,[SI]",
+    "quickAnswer": "Một chu kỳ đọc bộ nhớ chuẩn của 8086 gồm **4 chu kỳ đồng hồ (`T1, T2, T3, T4`)** (có thể chèn thêm `TW` nếu `READY = 0`). Tín hiệu **`ALE`** (Address Latch Enable) dùng để báo trên bus `AD` đang có địa chỉ hợp lệ và kích chốt địa chỉ vào `74LS373`; **`ALE` tích cực (mức cao) tại chu kỳ `T1`**. Khi thực hiện lệnh `MOV AL, [SI]` (đọc byte từ ô nhớ `DS:SI` vào `AL`), tín hiệu tích cực là **`MEMR`** (tích cực mức thấp).",
+    "detailedExplanation": [
+      "1. Số chu kỳ đồng hồ của một chu kỳ đọc bộ nhớ 8086: Gồm **4 chu kỳ đồng hồ cơ bản: `T1, T2, T3, T4`** (nếu bộ nhớ chậm kéo chân `READY = 0` tại `T3`, CPU sẽ chèn thêm một hoặc nhiều trạng thái chờ `TW` giữa `T3` và `T4`).",
+      "2. Ý nghĩa và thời điểm tích cực của `ALE`:",
+      "   • **Ý nghĩa:** `ALE` (Address Latch Enable – cho phép chốt địa chỉ) thông báo thông tin đang xuất hiện trên các đường dồn kênh `AD0–AD15` là địa chỉ; sườn xuống của `ALE` kích mạch chốt `74LS373` giữ lại 20 bit địa chỉ trong suốt chu kỳ bus.",
+      "   • **Chu kỳ tích cực:** `ALE` tích cực mức cao trong **chu kỳ `T1`** và chuyển xuống mức thấp vào đầu `T2`.",
+      "3. Tín hiệu tích cực khi CPU thực hiện `MOV AL, [SI]`:",
+      "   • Lệnh `MOV AL, [SI]` đọc dữ liệu từ ô nhớ có địa chỉ `DS:SI` trong bộ nhớ RAM nạp vào thanh ghi `AL`.",
+      "   • Đây là thao tác **đọc bộ nhớ** (không phải I/O, không phải ghi) nên tín hiệu điều khiển tích cực là **`MEMR`** (Memory Read, tích cực mức thấp `/MEMR = 0`). Các tín hiệu `IOR, IOW, MEMW` ở mức không tích cực (`1`)."
+    ],
+    "formulas": [
+      "T_{\\text{đọc bộ nhớ}} = 4 \\times T_{\\text{CLK}} \\quad (+ k \\cdot T_W \\text{ nếu có chu kỳ chờ})"
+    ],
+    "diagramId": "bus_read_cycle",
+    "image": "",
+    "example": "Khi CPU nạp chính mã lệnh của `MOV AL, [SI]` từ bộ nhớ và khi thực thi đọc `[SI]`, cả hai chu kỳ bus đều kích hoạt tín hiệu `MEMR`.",
+    "commonMistakes": [
+      "Nhầm `ALE` tích cực ở `T2` hoặc tích cực mức thấp (thực tế `ALE` tích cực mức cao ở **`T1`**).",
+      "Nhầm chiều lệnh `MOV AL, [SI]` thành ghi bộ nhớ `MEMW` (trong Intel syntax, toán hạng bên trái `AL` là đích, bên phải `[SI]` là nguồn → đọc từ bộ nhớ)."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Mở Công cụ Chu kỳ Bus 8086",
+        "route": "#/tools?tool=bus"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 1_BVXL_HTHT-3d.pdf",
+        "pages": "Trang 3",
+        "pageNum": 3
+      },
+      {
+        "file": "02_8086 Time.pdf",
+        "pages": "Slide 85–90 (Hình 2.6)",
+        "pageNum": 86
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P1-21",
+    "part": 1,
+    "number": 21,
+    "points": 3,
+    "level": "practice",
+    "levelLabel": "Cần luyện tập",
+    "topic": "Chu kỳ Bus ghi bộ nhớ 8086",
+    "question": "Một chu kỳ truy cập ghi bộ nhớ của vi xử lý 8086 gồm mấy chu kỳ đồng hồ? Tín hiệu nào trong các tín hiệu sau tích cực: IOR, IOW, MEMR, MEMW, khi CPU thực hiện lệnh ghi bộ nhớ? Tính thời gian của một chu kỳ ghi bộ nhớ, nếu biết tần số đồng hồ của CPU là 10MHz?",
+    "quickAnswer": "Một chu kỳ ghi bộ nhớ chuẩn gồm **4 chu kỳ đồng hồ (`T1–T4`)**. Khi ghi bộ nhớ, tín hiệu tích cực là **`MEMW`** (tích cực mức thấp). Với `f = 10 MHz`: chu kỳ đồng hồ `T = 1/f = 100 ns` → thời gian 1 chu kỳ ghi bộ nhớ = `4 × 100 ns = 400 ns` (`0.4 µs`).",
+    "detailedExplanation": [
+      "1. Số chu kỳ đồng hồ của 1 chu kỳ ghi bộ nhớ 8086: Gồm **4 chu kỳ đồng hồ (`T1, T2, T3, T4`)** (giả sử không chèn trạng thái chờ `TW`).",
+      "2. Tín hiệu điều khiển tích cực: Khi CPU thực hiện lệnh ghi bộ nhớ (VD: `MOV [BX], AL`), tín hiệu tích cực là **`MEMW`** (Memory Write, tích cực mức thấp `/MEMW = 0`). Các tín hiệu `IOR, IOW, MEMR` không tích cực.",
+      "3. Tính thời gian một chu kỳ ghi bộ nhớ với `f = 10 MHz = 10 × 10^6 Hz`:",
+      "   • Thời gian 1 chu kỳ đồng hồ: `T_CLK = 1 / f = 1 / (10 × 10^6 Hz) = 10^-7 s = 100 ns`.",
+      "   • Thời gian 1 chu kỳ ghi bộ nhớ (4T): `T_ghi = 4 × T_CLK = 4 × 100 ns = 400 ns = 0.4 µs`."
+    ],
+    "formulas": [
+      "T_{\\text{CLK}} = \\frac{1}{f} = \\frac{1}{10\\text{ MHz}} = 100\\text{ ns}",
+      "T_{\\text{ghi}} = 4 \\times T_{\\text{CLK}} = 4 \\times 100\\text{ ns} = 400\\text{ ns} = 0.4\\,\\mu\\text{s}"
+    ],
+    "diagramId": "bus_read_cycle",
+    "image": "",
+    "example": "Nếu đổi sang tần số `f = 8 MHz`, `T_CLK = 125 ns` → `T_ghi = 4 × 125 = 500 ns`.",
+    "commonMistakes": [
+      "Đổi sai đơn vị giữa `MHz` và `ns`: nhớ mẹo nhanh `T(ns) = 1000 / f(MHz)` (10 MHz → 100 ns; 5 MHz → 200 ns).",
+      "Quên nhân với 4 chu kỳ đồng hồ."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Mở Công cụ Chu kỳ Bus 8086",
+        "route": "#/tools?tool=bus"
+      },
+      {
+        "label": "Luyện Bài tập Chu kỳ Bus",
+        "route": "#/exercises?type=EX-BUS"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 1_BVXL_HTHT-3d.pdf",
+        "pages": "Trang 3",
+        "pageNum": 3
+      },
+      {
+        "file": "02_8086 Time.pdf",
+        "pages": "Slide 91 (Hình 2.7)",
+        "pageNum": 91
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P1-22",
+    "part": 1,
+    "number": 22,
+    "points": 3,
+    "level": "understand",
+    "levelLabel": "Cần hiểu bản chất",
+    "topic": "Bộ nhớ quy ước & Kiểm tra lỗi Parity RAM",
+    "question": "Vẽ bản đồ bộ nhớ của máy tính PC/XT dùng vi xử lý 8088? Nêu chức năng, dung lượng, vùng địa chỉ của bộ nhớ qui ước (conventional memory)? Trong máy tính, để phát hiện lỗi đọc và ghi bộ nhớ, mỗi byte được bổ sung thêm thông tin gì? Giá trị của nó được xác định như thế nào?",
+    "quickAnswer": "Bộ nhớ quy ước (Conventional Memory) nằm từ **`00000h–9FFFFh`**, dung lượng **640 KB** (10 đoạn 64KB đầu tiên), dùng lưu bảng vector ngắt (`00000h–003FFh`), dữ liệu BIOS/DOS, hệ điều hành và chương trình ứng dụng. Để phát hiện lỗi đọc/ghi RAM, mỗi byte (8 bit) được bổ sung thêm **1 bit kiểm tra chẵn lẻ (Parity bit – bit thứ 9)**. Giá trị bit Parity được xác định (theo quy ước chẵn hoặc lẻ, trên IBM PC dùng chẵn lẻ lẻ – Odd Parity hoặc chẵn – Even Parity sao cho tổng số bit `1` của 9 bit luôn lẻ/chẵn nhất định); khi đọc lại nếu sai Parity sẽ phát sinh **ngắt không che được NMI** báo lỗi RAM.",
+    "detailedExplanation": [
+      "1. Bản đồ bộ nhớ PC/XT (1 MB = `00000h–FFFFFh`): Gồm Bộ nhớ quy ước `00000h–9FFFFh` (640 KB DRAM), Video RAM `A0000h–BFFFFh` (128 KB) và ROM `C0000h–FFFFFh` (256 KB).",
+      "2. Bộ nhớ quy ước (Conventional Memory):",
+      "   • **Vùng địa chỉ:** `00000h – 9FFFFh` (10 đoạn từ đoạn `0` đến đoạn `9`).",
+      "   • **Dung lượng:** Tối đa `640 KB` (`640 × 1024 = 655,360 byte`).",
+      "   • **Chức năng:** Chứa Bảng vector ngắt (`00000h–003FFh`, 1 KB), vùng dữ liệu BIOS (`00400h–004FFh`, 256 B), vùng dữ liệu DOS (`00500h–005FFh`, 256 B), nhân hệ điều hành DOS, trình điều khiển và các chương trình ứng dụng đang chạy.",
+      "3. Cơ chế phát hiện lỗi đọc/ghi bộ nhớ:",
+      "   • **Thông tin bổ sung:** Mỗi byte dữ liệu (8 bit) được bổ sung thêm **1 bit kiểm tra chẵn lẻ (Parity bit – bit thứ 9)**, lưu trong chip RAM thứ 9 trên thanh/dãy nhớ.",
+      "   • **Cách xác định giá trị bit Parity:** Khi CPU ghi 1 byte vào RAM, mạch tạo Parity đếm số bit `1` trong 8 bit dữ liệu và gán giá trị `0` hoặc `1` cho bit thứ 9 để tổng số bit `1` của cả 9 bit luôn là số chẵn (nếu dùng Parity chẵn) hoặc luôn là số lẻ (nếu dùng Parity lẻ — IBM PC/XT dùng Odd Parity, tổng số bit 1 của 9 bit là số lẻ). Ví dụ với Parity chẵn: byte `1011 0000` có 3 bit `1` (lẻ) → bit Parity = `1` để tổng là 4 (chẵn).",
+      "   • **Kiểm tra khi đọc:** Mạch kiểm tra tính lại Parity của 8 bit vừa đọc và so sánh với bit thứ 9 lưu trong RAM. Nếu khớp → dữ liệu hợp lệ; nếu sai → phát sinh **ngắt NMI** tới CPU báo lỗi bộ nhớ (Parity Error)."
+    ],
+    "formulas": [
+      "P_{\\text{chẵn}} = d_7 \\oplus d_6 \\oplus d_5 \\oplus d_4 \\oplus d_3 \\oplus d_2 \\oplus d_1 \\oplus d_0"
+    ],
+    "diagramId": "memory_map_pcxt",
+    "image": "",
+    "example": "Theo `5-6.bonho.pdf` slide 19 và `9.IO_8255 s1 - Time.pdf` slide 62–64: Bit PB4 cổng `61h` cho phép kiểm tra chẵn lẻ RAM và bit PC7 cổng `62h` phản ánh trạng thái lỗi chẵn lẻ RAM đưa vào NMI.",
+    "commonMistakes": [
+      "Quên nêu hậu quả khi phát hiện sai Parity là phát sinh **ngắt NMI** đến CPU.",
+      "Nhầm bit Parity có thể tự sửa lỗi (1 bit Parity chỉ **phát hiện** được lỗi 1 bit lẻ, muốn sửa lỗi phải dùng mã ECC như Hamming — *Kiến thức bổ sung*)."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Xem Lý thuyết Chuyên đề 4 (Bộ nhớ)",
+        "route": "#/theory?topic=T4"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 1_BVXL_HTHT-3d.pdf",
+        "pages": "Trang 3",
+        "pageNum": 3
+      },
+      {
+        "file": "5-6.bonho.pdf",
+        "pages": "Slide 19",
+        "pageNum": 19
+      },
+      {
+        "file": "5-6_Bonho - Time_2.pdf",
+        "pages": "Slide 12, 15",
+        "pageNum": 12
+      },
+      {
+        "file": "p2.pdf",
+        "pages": "Trang 11 (Câu 10)",
+        "pageNum": 11
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P1-23",
+    "part": 1,
+    "number": 23,
+    "points": 3,
+    "level": "practice",
+    "levelLabel": "Cần luyện tập",
+    "topic": "Video Display RAM (VDR)",
+    "question": "Vẽ bản đồ bộ nhớ của máy tính PC/XT dùng vi xử lý 8088? Nêu chức năng, dung lượng, vùng địa chỉ của bộ nhớ hiển thị VDR (Video Display RAM)? Xác định địa chỉ đoạn và độ lệch của ngăn nhớ trong bộ nhớ hiển thị VDR tương ứng với ký tự ở góc dưới cùng bên trái màn hình, nếu màn hình được thiết lập ở chế độ văn bản, độ phân giải 80 x 25?",
+    "quickAnswer": "Bộ nhớ hiển thị VDR (Video Display RAM) nằm tại **`A0000h–BFFFFh`**, dung lượng **128 KB** (đoạn A và B), dùng lưu mã ký tự/thuộc tính (chế độ văn bản) hoặc thông tin điểm ảnh/màu sắc (chế độ đồ họa) để card màn hình quét hiển thị. Ở chế độ văn bản màu `80×25` (bắt đầu tại `B8000h`, đánh số dòng `0..24`, cột `0..79`), ký tự góc dưới cùng bên trái là **dòng 24, cột 0** → `Offset = (24 × 80 + 0) × 2 = 3840 = 0F00h` → Địa chỉ logic: **`B800h:0F00h`** (byte ký tự) và **`B800h:0F01h`** (byte thuộc tính).",
+    "detailedExplanation": [
+      "1. Bản đồ bộ nhớ PC/XT: 640 KB DRAM (`00000h–9FFFFh`), 128 KB Video RAM (`A0000h–BFFFFh`), 256 KB ROM (`C0000h–FFFFFh`).",
+      "2. Bộ nhớ hiển thị VDR (Video Display RAM):",
+      "   • **Vùng địa chỉ:** `A0000h – BFFFFh` (2 đoạn 64 KB: đoạn `A` và đoạn `B`). Trong đó chế độ đồ họa EGA/VGA dùng từ `A0000h`, văn bản đơn sắc MDA từ `B0000h`, văn bản màu CGA/EGA/VGA từ `B8000h`.",
+      "   • **Dung lượng:** Tối đa `128 KB`.",
+      "   • **Chức năng:** Lưu trữ nội dung hiển thị lên màn hình (mã ASCII + byte thuộc tính ở chế độ văn bản, hoặc thông tin điểm ảnh ở chế độ đồ họa); được truy cập bởi cả CPU (ghi nội dung) và bộ điều khiển video (đọc quét ra màn hình).",
+      "3. Tính địa chỉ đoạn và độ lệch của ký tự ở góc dưới cùng bên trái màn hình `80 × 25` (chế độ văn bản màu chuẩn, địa chỉ cơ sở `B8000h` → đoạn **`B800h`**):",
+      "   • Màn hình có 25 dòng (đánh số từ `0` đến `24`) và 80 cột (đánh số từ `0` đến `79`). Góc dưới cùng bên trái ứng với **dòng cuối cùng (dòng 24, tức hàng thứ 25), cột đầu tiên (cột 0)**.",
+      "   • Số thứ tự ký tự (tính từ 0): `STT = 24 × 80 + 0 = 1920`.",
+      "   • Vì mỗi ký tự chiếm **2 byte** (1 byte mã ASCII ở địa chỉ chẵn, 1 byte thuộc tính ở địa chỉ lẻ): `Offset = 1920 × 2 = 3840 = 0F00h`.",
+      "   • **Kết quả:** Địa chỉ đoạn = `B800h`, độ lệch byte ký tự = `0F00h` (`B800:0F00h`), độ lệch byte thuộc tính = `0F01h` (`B800:0F01h`). *(Ghi chú: nếu là màn hình đơn sắc MDA thì đoạn là `B000h` → `B000:0F00h`)*."
+    ],
+    "formulas": [
+      "\\text{Offset}_{\\text{ký tự}} = (\\text{dòng} \\times 80 + \\text{cột}) \\times 2 = (24 \\times 80 + 0) \\times 2 = 3840_{10} = 0\\text{F00}_h",
+      "\\text{Địa chỉ logic: } \\text{B800:0F00}_h \\text{ (mã ASCII)},\\quad \\text{B800:0F01}_h \\text{ (thuộc tính)}"
+    ],
+    "diagramId": "memory_map_pcxt",
+    "image": "",
+    "example": "Kiểm tra nhanh ô cuối cùng góc dưới bên phải (dòng 24, cột 79): `(24×80 + 79) × 2 = 1999 × 2 = 3998 = 0F9Eh` (`B800:0F9Eh`).",
+    "commonMistakes": [
+      "Quên nhân 2 (vì mỗi ký tự gồm 2 byte: ASCII + thuộc tính).",
+      "Lấy `25 × 80 × 2 = 4000` (sai! 25 dòng đánh số 0..24 nên dòng dưới cùng là chỉ số 24, tức đã qua 24 dòng phía trên)."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Mở Công cụ tính địa chỉ Video RAM",
+        "route": "#/tools?tool=vram"
+      },
+      {
+        "label": "Luyện Bài tập Video RAM",
+        "route": "#/exercises?type=EX-VRAM"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 1_BVXL_HTHT-3d.pdf",
+        "pages": "Trang 3–4",
+        "pageNum": 3
+      },
+      {
+        "file": "5-6_Bonho - Time_2.pdf",
+        "pages": "Slide 11–12",
+        "pageNum": 11
+      },
+      {
+        "file": "13 video - Time.pdf",
+        "pages": "Slide 4, 15–17",
+        "pageNum": 15
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P1-24",
+    "part": 1,
+    "number": 24,
+    "points": 3,
+    "level": "must_memorize",
+    "levelLabel": "Bắt buộc phải nhớ",
+    "topic": "Bộ nhớ ROM trên IBM PC/XT",
+    "question": "Vẽ và giải thích bản đồ bộ nhớ của máy tính PC/XT dùng vi xử lý 8088? Nêu chức năng, dung lượng, vùng địa chỉ của bộ nhớ ROM? Hãy cho biết, vi mạch ROM BIOS có dung lượng 8KB, nằm ở vùng địa chỉ nào (từ... đến....)?",
+    "quickAnswer": "Bộ nhớ ROM trên IBM PC/XT nằm tại vùng địa chỉ **`C0000h–FFFFFh`**, dung lượng tối đa **256 KB** (4 đoạn C, D, E, F), dùng lưu ROM BIOS, ROM dịch BASIC, ROM điều khiển ổ đĩa cứng và ROM mở rộng của các card ngoại vi. Riêng vi mạch **ROM BIOS dung lượng 8 KB** nằm từ **`FE000h` đến `FFFFFh`** (`2000h` = 8192 byte).",
+    "detailedExplanation": [
+      "1. Bản đồ bộ nhớ PC/XT (1 MB): 640 KB bộ nhớ quy ước DRAM (`00000h–9FFFFh`), 128 KB Video RAM (`A0000h–BFFFFh`), 256 KB bộ nhớ ROM (`C0000h–FFFFFh`).",
+      "2. Bộ nhớ ROM trên IBM PC/XT:",
+      "   • **Vùng địa chỉ:** `C0000h – FFFFFh` (các đoạn C, D, E, F).",
+      "   • **Dung lượng tối đa:** `256 KB` (`4 × 64 KB`).",
+      "   • **Chức năng:** Lưu trữ bền vững (không mất khi tắt nguồn) các chương trình hệ thống cơ bản: ROM mở rộng (`C0000h–C7FFFh`), ROM điều khiển đĩa cứng (`C8000h–C9FFFh`), vùng ROM mở rộng/người dùng (`CA000h–F5FFFh`), 32 KB trình dịch ngôn ngữ BASIC (`F6000h–FDFFFh`) và 8 KB ROM BIOS (`FE000h–FFFFFh`).",
+      "3. Xác định chính xác vùng địa chỉ của vi mạch ROM BIOS 8 KB:",
+      "   • Dung lượng `8 KB = 8 × 1024 = 8192 byte = 2000h` byte.",
+      "   • Kết thúc tại địa chỉ cuối cùng của không gian 1 MB là `FFFFFh` → địa chỉ bắt đầu = `FFFFFh - 2000h + 1 = FE000h`.",
+      "   • Vậy ROM BIOS 8 KB nằm từ **`FE000h` đến `FFFFFh`** (tương ứng đầu ra `Y7` của mạch giải mã `74LS138` khi `A19..A13 = 1111111`)."
+    ],
+    "formulas": [
+      "8\\text{ KB} = 8192_{10} = 2000_h \\Rightarrow \\text{Vùng ROM BIOS: } \\text{FFFFF}_h - 2000_h + 1 = \\text{FE000}_h \\rightarrow \\text{FFFFF}_h"
+    ],
+    "diagramId": "rom_decode_74ls138",
+    "image": "",
+    "example": "Trong `5-6.bonho.pdf` slide 31: `Y7` chọn chip ROM BIOS (`FE000h–FFFFFh`), `Y6–Y3` chọn 4 chip ROM 8KB cho BASIC (`F6000h–FDFFFh`), `Y2` cho ROM User (`F4000h–F5FFFh`).",
+    "commonMistakes": [
+      "Tính nhầm `FFFFFh - 8000h` (nhầm 8KB hệ 10 sang `8000h`! Đúng là `8KB = 2000h`, nên bắt đầu tại `FE000h`)."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Xem Lý thuyết Chuyên đề 4 (Bộ nhớ)",
+        "route": "#/theory?topic=T4"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 1_BVXL_HTHT-3d.pdf",
+        "pages": "Trang 4",
+        "pageNum": 4
+      },
+      {
+        "file": "5-6_Bonho - Time_2.pdf",
+        "pages": "Slide 12",
+        "pageNum": 12
+      },
+      {
+        "file": "5-6.bonho.pdf",
+        "pages": "Slide 31",
+        "pageNum": 31
+      },
+      {
+        "file": "p2.pdf",
+        "pages": "Trang 9 (Câu 8)",
+        "pageNum": 9
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P1-25",
+    "part": 1,
+    "number": 25,
+    "points": 3,
+    "level": "practice",
+    "levelLabel": "Cần luyện tập",
+    "topic": "Chu kỳ Bus & Trạng thái chờ Wait-State (TW)",
+    "question": "Tín hiệu nào trong các tín hiệu sau tích cực: IOR, IOW, MEMR, MEMW, khi CPU thực hiện lệnh đọc mã lệnh? Tính thời gian của một chu kỳ ghi bộ nhớ, nếu biết tần số đồng hồ của CPU là 10MHz? Nếu chip nhớ RAM có thời gian truy cập là 200ns, thì CPU có cần chèn thêm trạng thái chờ vào chu kỳ ghi không? Tại sao?",
+    "quickAnswer": "Khi đọc mã lệnh, tín hiệu tích cực là **`MEMR`**. Ở `f = 10 MHz`, `T = 100 ns` → 1 chu kỳ ghi bộ nhớ chuẩn (4T) = **`400 ns`**. Với chip RAM có thời gian truy cập `200 ns`: **không cần chèn trạng thái chờ `TW`** vì thời gian truy cập cho phép của 8086 trong chu kỳ 4T ở 10 MHz (từ khi chốt xong địa chỉ đến cuối T3 / đầu T4, khoảng `2.5T–3T ≈ 250–300 ns`, tổng chu kỳ `400 ns`) lớn hơn `200 ns`.",
+    "detailedExplanation": [
+      "1. Tín hiệu tích cực khi CPU đọc mã lệnh: Mã lệnh nằm trong bộ nhớ chính, nên quá trình đọc mã lệnh kích hoạt tín hiệu **`MEMR`** (tích cực mức thấp).",
+      "2. Thời gian 1 chu kỳ ghi bộ nhớ (4T) với `f = 10 MHz`:",
+      "   • Chu kỳ xung nhịp: `T_CLK = 1 / (10 × 10^6) = 100 ns`.",
+      "   • Một chu kỳ bus ghi bộ nhớ chuẩn (4T): `T_ghi = 4 × 100 ns = 400 ns`.",
+      "3. Kiểm tra có cần chèn trạng thái chờ `TW` với RAM có `t_acc = 200 ns` không:",
+      "   • Trong một chu kỳ bus 4T (`T1–T4`), địa chỉ được đưa ra từ đầu `T1` và ổn định sau chốt `ALE` cuối `T1`; dữ liệu ghi có mặt và tín hiệu `MEMW` tích cực suốt `T2` và `T3` đến đầu `T4` (khoảng thời gian truy cập hiệu dụng từ khi có địa chỉ ổn định tới lúc kết thúc ghi xấp xỉ `2.5T–3T ≈ 250–300 ns`, và tổng chu kỳ là `400 ns`).",
+      "   • Vì thời gian truy cập của chip RAM `t_acc = 200 ns < 250–300 ns` (nhỏ hơn nhiều so với `400 ns`), RAM hoàn toàn đáp ứng kịp trước `T4` nên **CPU KHÔNG cần chèn thêm trạng thái chờ (`TW`)** (chân `READY` giữ mức cao `1`).",
+      "   • *(Lưu ý mở rộng: Nếu giả sử chip RAM chậm có `t_acc = 350 ns` hoặc `450 ns` vượt quá ngưỡng cho phép, mạch điều khiển sẽ kéo `READY = 0` tại `T3` để CPU chèn thêm `k` trạng thái chờ `TW`, mỗi `TW` kéo dài thêm `1T = 100 ns`)*."
+    ],
+    "formulas": [
+      "T_{\\text{CLK}} = \\frac{1}{10\\text{ MHz}} = 100\\text{ ns}, \\quad T_{\\text{bus}} = 4 T_{\\text{CLK}} = 400\\text{ ns}",
+      "t_{\\text{acc}} = 200\\text{ ns} < t_{\\text{cho phép}} \\approx 2.5 T_{\\text{CLK}} \\text{ đến } 3 T_{\\text{CLK}} \\; (250\\text{–}300\\text{ ns}) \\Rightarrow \\text{Không cần } T_W"
+    ],
+    "diagramId": "bus_read_cycle",
+    "image": "",
+    "example": "Nếu chip RAM có `t_acc = 350 ns` ở `10 MHz` (ngưỡng hiệu dụng ~250 ns), cần chèn ít nhất `1` trạng thái chờ `TW` (+100 ns) để đạt ~350 ns.",
+    "commonMistakes": [
+      "Quên kiểm tra cả 3 ý của câu hỏi (1. `MEMR`, 2. `400 ns`, 3. Không cần `TW` + giải thích rõ vì sao)."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Mở Công cụ Chu kỳ Bus & Wait-State",
+        "route": "#/tools?tool=bus"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 1_BVXL_HTHT-3d.pdf",
+        "pages": "Trang 4",
+        "pageNum": 4
+      },
+      {
+        "file": "02_8086 Time.pdf",
+        "pages": "Slide 87–91",
+        "pageNum": 87
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P1-26",
+    "part": 1,
+    "number": 26,
+    "points": 3,
+    "level": "must_memorize",
+    "levelLabel": "Bắt buộc phải nhớ",
+    "topic": "Bản đồ bộ nhớ PC/XT & Khởi động",
+    "question": "Vẽ bản đồ bộ nhớ máy tính IBM PC/XT? Nêu chức năng của các vùng nhớ? Sau khởi động, CPU thực hiện lệnh đầu tiên nằm trong vùng nhớ nào? Điều đó có liên quan gì với giá trị của thanh ghi đoạn mã lệnh và con trỏ lệnh?",
+    "quickAnswer": "Bản đồ 1MB PC/XT gồm: Bộ nhớ quy ước `00000h–9FFFFh` (640KB DRAM), Video RAM `A0000h–BFFFFh` (128KB), ROM `C0000h–FFFFFh` (256KB). Sau khởi động, lệnh đầu tiên nằm trong vùng **ROM BIOS (`FE000h–FFFFFh`)** tại **`FFFF0h`**, vì mạch Reset cứng bên trong CPU tự động nạp **`CS = FFFFh`** và **`IP = 0000h`** → `PA = FFFFh × 16 + 0000h = FFFF0h`.",
+    "detailedExplanation": [
+      "1. Bản đồ bộ nhớ IBM PC/XT (1 MB = `00000h–FFFFFh`) và chức năng 3 vùng chính:",
+      "   • **Bộ nhớ quy ước (`00000h – 9FFFFh`, 640 KB DRAM):** Lưu Bảng vector ngắt (`00000h–003FFh`), vùng dữ liệu BIOS (`00400h–004FFh`), vùng dữ liệu DOS (`00500h–005FFh`), hệ điều hành và chương trình ứng dụng.",
+      "   • **Bộ nhớ hiển thị Video RAM (`A0000h – BFFFFh`, 128 KB):** Lưu dữ liệu ký tự/thuộc tính hoặc điểm ảnh để xuất ra màn hình.",
+      "   • **Bộ nhớ ROM (`C0000h – FFFFFh`, 256 KB):** Lưu ROM mở rộng/điều khiển đĩa, ROM dịch BASIC (`F6000h–FDFFFh`) và ROM BIOS (`FE000h–FFFFFh`).",
+      "2. Vùng nhớ chứa lệnh đầu tiên sau khi khởi động: Nằm trong vùng **ROM BIOS** (`FE000h – FFFFFh`), cụ thể tại địa chỉ vật lý **`FFFF0h`**.",
+      "3. Mối liên hệ với `CS` và `IP`: Khi máy tính bật nguồn hoặc nhận tín hiệu `RESET`, phần cứng CPU 8088/8086 tự động khởi tạo **`CS = FFFFh`** và **`IP = 0000h`**. Do CPU luôn lấy lệnh tại `CS:IP`, địa chỉ vật lý đầu tiên được đưa lên bus là `FFFFh × 16 + 0000h = FFFF0h`, trỏ đúng vào vùng nhớ ROM BIOS để khởi chạy chương trình POST và nạp hệ điều hành."
+    ],
+    "formulas": [
+      "\\text{Reset} \\Rightarrow \\text{CS} = \\text{FFFF}_h,\\; \\text{IP} = 0000_h \\Rightarrow \\text{PA} = \\text{FFFF0}_h"
+    ],
+    "diagramId": "memory_map_pcxt",
+    "image": "",
+    "example": "Vì RAM mất dữ liệu khi tắt điện nên CPU không thể khởi động từ vùng `00000h–9FFFFh`; việc đặt `CS:IP = FFFF:0000` ép CPU chạy mã bất biến trong ROM BIOS trước.",
+    "commonMistakes": [
+      "Nêu thiếu mối liên hệ toán học `CS × 16 + IP = FFFF0h ∈ [FE000h, FFFFFh]`."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Xem Lý thuyết Chuyên đề 4 (Bộ nhớ)",
+        "route": "#/theory?topic=T4"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 1_BVXL_HTHT-3d.pdf",
+        "pages": "Trang 4",
+        "pageNum": 4
+      },
+      {
+        "file": "5-6_Bonho - Time_2.pdf",
+        "pages": "Slide 12–13",
+        "pageNum": 12
+      },
+      {
+        "file": "p2.pdf",
+        "pages": "Trang 2, 11 (Câu 1, 10)",
+        "pageNum": 2
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P1-27",
+    "part": 1,
+    "number": 27,
+    "points": 3,
+    "level": "practice",
+    "levelLabel": "Cần luyện tập",
+    "topic": "Bus hệ thống & Chu kỳ truy cập 8088",
+    "question": "Số bit địa chỉ và dữ liệu của Bus hệ thống trên máy tính có liên quan gì đến dung lượng và độ rộng từ nhớ của bộ nhớ trên máy tính? Một chu kỳ bus đọc hay ghi bộ nhớ của vi xử lý 8088 gồm mấy chu kỳ đồng hồ? Tính thời gian mà bộ vi xử lý truy cập ngăn nhớ, nếu tần số của đồng hồ là 5MHz (giả sử không có chu kỳ đợi khi truy cập)?",
+    "quickAnswer": "Số bit bus địa chỉ (`n`) quy định số ngăn nhớ tối đa (`2^n` ngăn) → quyết định **dung lượng bộ nhớ cực đại** (`2^n × độ rộng từ nhớ`). Số bit bus dữ liệu (`m`) quy định **độ rộng từ nhớ** trao đổi trong 1 lần truy cập (`m` bit = `m/8` byte). Một chu kỳ bus đọc/ghi của 8088 gồm **4 chu kỳ đồng hồ (`T1–T4`)**. Với `f = 5 MHz`: `T = 1/(5×10^6) = 200 ns` → thời gian truy cập ngăn nhớ = `4 × 200 ns = 800 ns` (`0.8 µs`).",
+    "detailedExplanation": [
+      "1. Liên hệ giữa số bit Bus với bộ nhớ:",
+      "   • **Số bit Bus địa chỉ (`n`):** Quy định số lượng ngăn nhớ tối đa mà CPU có thể định địa chỉ là `2^n` ngăn nhớ → quyết định **dung lượng tối đa** của không gian nhớ (VD: 8088 có `n = 20` → `2^20 = 1 MB`).",
+      "   • **Số bit Bus dữ liệu (`m`):** Quy định **độ rộng từ nhớ** (số bit truyền song song trong một chu kỳ truy cập bộ nhớ, thường là 8, 16, 32, 64 bit), quyết định tốc độ trao đổi dữ liệu giữa CPU và bộ nhớ.",
+      "2. Số chu kỳ đồng hồ của 1 chu kỳ bus đọc/ghi của 8088: Gồm **4 chu kỳ đồng hồ (`T1, T2, T3, T4`)** khi không có trạng thái chờ `TW`.",
+      "3. Tính thời gian truy cập ngăn nhớ ở `f = 5 MHz`:",
+      "   • Chu kỳ đồng hồ: `T_CLK = 1 / f = 1 / (5 × 10^6 Hz) = 200 ns`.",
+      "   • Thời gian 1 chu kỳ bus (4T): `T_truy_cập = 4 × 200 ns = 800 ns = 0.8 µs`."
+    ],
+    "formulas": [
+      "\\text{Dung lượng tối đa} = 2^{n} \\times \\frac{m}{8} \\text{ (byte, nếu định địa chỉ theo từ } m\\text{-bit)}",
+      "T_{\\text{CLK}} = \\frac{1}{5\\text{ MHz}} = 200\\text{ ns} \\Rightarrow T_{\\text{truy cập}} = 4 \\times 200\\text{ ns} = 800\\text{ ns}"
+    ],
+    "diagramId": "bus_read_cycle",
+    "image": "",
+    "example": "Với 8088 (`m = 8 bit`, `n = 20 bit`), mỗi chu kỳ đọc ở `5 MHz` đọc được 1 byte trong `800 ns` → tốc độ đọc đỉnh lý thuyết `1 B / 0.8 µs = 1.25 MB/s`.",
+    "commonMistakes": [
+      "Tính sai `1 / 5 MHz = 0.2 µs = 200 ns` thành `20 ns` hoặc `500 ns`."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Mở Công cụ tính Chu kỳ Bus",
+        "route": "#/tools?tool=bus"
+      },
+      {
+        "label": "Luyện Bài tập Chu kỳ Bus",
+        "route": "#/exercises?type=EX-BUS"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 1_BVXL_HTHT-3d.pdf",
+        "pages": "Trang 4",
+        "pageNum": 4
+      },
+      {
+        "file": "02_8086 Time.pdf",
+        "pages": "Slide 86–91",
+        "pageNum": 86
+      },
+      {
+        "file": "p2.pdf",
+        "pages": "Trang 12 (Câu 11)",
+        "pageNum": 12
+      }
+    ],
+    "isSupplementary": false
+  },
+  {
+    "id": "P1-28",
+    "part": 1,
+    "number": 28,
+    "points": 3,
+    "level": "practice",
+    "levelLabel": "Cần luyện tập",
+    "topic": "Giải mã địa chỉ bộ nhớ RAM",
+    "question": "Máy tính IBM PC XT có 20 bits địa chỉ. Nếu bộ nhớ RAM (có địa chỉ từ 00000 – 9FFFF) sử dụng vi mạch nhớ có dung lượng 4x8 kbits, thì có bao nhiêu vi mạch nhớ được sử dụng? Giải mã địa chỉ được tổ chức mấy cấp? Những bit địa chỉ nào được dùng để chọn vi mạch nhớ, những bit địa chỉ nào được dùng để chọn ngăn nhớ trong vi mạch nhớ?",
+    "quickAnswer": "Vùng RAM `00000h–9FFFFh` có dung lượng **640 KB**. Mỗi vi mạch nhớ `4 × 8 kbits = 4K × 8 bit = 4 KB`. Số vi mạch nhớ cần dùng = `640 KB / 4 KB = 160` vi mạch. Mỗi chip `4K = 2^12` ngăn nhớ → dùng **12 bit thấp `A0–A11`** chọn ngăn nhớ trong chip; dùng **8 bit cao `A12–A19`** giải mã chọn vi mạch nhớ. Giải mã địa chỉ tổ chức **2 cấp** (hoặc **3 cấp** nếu dùng toàn bộ IC giải mã 3→8 `74LS138`, giải thích rõ số cấp tùy theo loại IC giải mã!).",
+    "detailedExplanation": [
+      "1. Tính dung lượng vùng RAM `00000h – 9FFFFh`:",
+      "   • Số byte = `9FFFFh - 00000h + 1 = A0000h = 10 × 16^4 = 10 × 65,536 = 655,360 byte = 640 KB`.",
+      "2. Tính số vi mạch nhớ cần dùng:",
+      "   • Mỗi chip có tổ chức `4K × 8 bit` (`4 × 8 kbits` = `4096` ngăn nhớ × `8 bit` = `4 KB`). Vì bus dữ liệu 8088 là 8 bit (mỗi ô 1 byte) nên không cần ghép song song mở rộng độ rộng từ.",
+      "   • Số vi mạch nhớ = `640 KB / 4 KB = 160` vi mạch nhớ.",
+      "3. Phân bổ các đường địa chỉ (trong 20 đường `A0–A19`):",
+      "   • **Bit chọn ngăn nhớ bên trong vi mạch nhớ:** Mỗi chip có `4K = 4096 = 2^12` ngăn nhớ → cần **12 bit địa chỉ thấp `A0 – A11`** nối song song tới tất cả các chip nhớ.",
+      "   • **Bit chọn vi mạch nhớ (đưa vào mạch giải mã địa chỉ):** Phần còn lại là **8 bit địa chỉ cao `A12 – A19`** (tạo được `2^8 = 256` nhánh, trong đó 160 nhánh đầu ứng với `A19..A16` từ `0000` đến `1001`, tức `00000h–9FFFFh`).",
+      "4. Số cấp giải mã địa chỉ:",
+      "   • **Giải mã 2 cấp** (theo tổ chức chuẩn ghép tầng giải mã 4→16 / chọn khối đoạn 64KB + chọn chip): Cấp 1 dùng 4 bit `A19–A16` (bộ giải mã 4→16 như `74LS154`) chọn 1 trong 10 đoạn 64KB (`0..9`); Cấp 2 dùng 4 bit `A15–A12` (mỗi đoạn 1 bộ 4→16) chọn 1 trong 16 chip 4KB trong đoạn đó (`10 × 16 = 160` chip).",
+      "   • *(Ghi chú thêm nếu dùng thuần IC `74LS138` 3→8 theo slide bài giảng: với 8 bit `A12–A19` sẽ cần **3 cấp** `74LS138`: cấp 1 dùng `A19–A18` chọn cụm 256KB, cấp 2 dùng `A17–A15` chọn cụm 32KB, cấp 3 dùng `A14–A12` chọn 1 trong 8 chip 4KB. Trình bày cả cấu trúc 2 cấp theo đoạn 64KB và lưu ý nếu dùng 74LS138 là 3 cấp sẽ đảm bảo chặt chẽ tối đa!)*"
+    ],
+    "formulas": [
+      "\\text{Dung lượng RAM} = \\text{A0000}_h = 640\\text{ KB},\\quad \\text{Chip} = 4\\text{K} \\times 8\\text{ bit} = 4\\text{ KB}",
+      "\\text{Số chip} = \\frac{640\\text{ KB}}{4\\text{ KB}} = 160 \\text{ vi mạch}",
+      "4\\text{K} = 2^{12} \\Rightarrow A_0\\text{–}A_{11} \\text{ (chọn ô nhớ)},\\quad A_{12}\\text{–}A_{19} \\text{ (chọn chip nhớ)}"
+    ],
+    "diagramId": "rom_decode_74ls138",
+    "image": "",
+    "example": "Mỗi đoạn 64 KB gồm `64 KB / 4 KB = 16` chip nhớ. 10 đoạn quy ước (`0..9`) có `10 × 16 = 160` chip nhớ.",
+    "commonMistakes": [
+      "Đọc nhầm `4×8 kbits` thành `32 KB` (sai! `32 kbits = 32 / 8 = 4 KB`!).",
+      "Nhầm `A0–A12` (13 bit là cho 8KB, còn 4KB chỉ cần 12 bit `A0–A11`)."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Mở Công cụ Giải mã Chip nhớ",
+        "route": "#/tools?tool=mem"
+      },
+      {
+        "label": "Luyện Bài tập Giải mã Chip nhớ",
+        "route": "#/exercises?type=EX-MEM"
+      }
+    ],
+    "sources": [
+      {
+        "file": "Phan 1_BVXL_HTHT-3d.pdf",
+        "pages": "Trang 4",
+        "pageNum": 4
+      },
+      {
+        "file": "5-6.bonho.pdf",
+        "pages": "Slide 28–31",
+        "pageNum": 29
+      },
+      {
+        "file": "p2.pdf",
+        "pages": "Trang 8–9 (Câu 7, 8)",
+        "pageNum": 8
+      }
+    ],
+    "isSupplementary": false
+  }
+]
